@@ -27,3 +27,15 @@
 {"ok": true, "D": 56, "p0": 1.3057705190448783, "ms_per_task": 18.664, "compile_s": 0.0, "key": "85ceb77b", "tag": "r2a5", "turn": 0, "model": "prime-intellect/intellect-4:free"}
 {"ok": true, "D": 56, "p0": 1.4431610284397285, "ms_per_task": 15.668, "compile_s": 0.0, "key": "2a445391", "tag": "r2a0", "turn": 0, "model": "prime-intellect/intellect-4:free"}
 {"ok": true, "D": 56, "p0": 1.768809749025384, "ms_per_task": 25.636, "compile_s": 0.0, "key": "92f2d5a6", "tag": "r2a3", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": false, "why": "no code block", "key": "", "tag": "r3a3", "turn": 0, "model": "nvidia/nemotron-3.5-super-vl:free"}
+{"ok": true, "D": 56, "p0": 0.9722627187748936, "ms_per_task": 14.622, "compile_s": 0.0, "key": "2ce491d8", "tag": "r3a2", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": true, "D": 56, "p0": 1.6644808660494743, "ms_per_task": 15.589, "compile_s": 0.0, "key": "1e133ccd", "tag": "r3a0", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": true, "D": 56, "p0": 1.6928898657004643, "ms_per_task": 16.466, "compile_s": 0.0, "key": "e0535b76", "tag": "r4a0", "turn": 0, "model": "particle-ai/particle-1:free"}
+{"ok": true, "D": 16, "p0": 1.8714048044615834, "ms_per_task": 17.68, "compile_s": 0.0, "key": "6fff14a0", "tag": "r4a2", "turn": 0, "model": "particle-ai/particle-1:free"}
+{"ok": false, "why": "TypingError: No implementation of function Function(<built-in function isub>) found for signature: | >>> isub(float64, array(float64, 1d, C)) | There are 12 candidate implementations: | File \"<improver>\", line 45:", "key": "10e44328", "tag": "r4a1", "turn": 0, "model": "nvidia/nemotron-3.5-super-vl:free"}
+{"ok": false, "why": "no code block", "key": "", "tag": "r4a3", "turn": 0, "model": "nvidia/nemotron-3.5-super-vl:free"}
+{"ok": true, "D": 8, "p0": 0.5021729851139095, "ms_per_task": 19.207, "compile_s": 0.0, "key": "c22a26fe", "tag": "r4a4", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": true, "D": 15, "p0": 1.9952804433845617, "ms_per_task": 18.932, "compile_s": 0.0, "key": "4a91f168", "tag": "r4a1", "turn": 1, "model": "nvidia/nemotron-3.5-super-vl:free"}
+{"ok": false, "why": "TypingError: NameError: name 'PV' is not defined", "key": "38a63f87", "tag": "r4a5", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": true, "D": 56, "p0": 1.5527279522370296, "ms_per_task": 21.236, "compile_s": 0.0, "key": "e5fb5cb1", "tag": "r4a5", "turn": 1, "model": "nvidia/nemotron-3.5-super-vl:free"}
+{"ok": true, "D": 16, "p0": 2.3745386574383285, "ms_per_task": 20.006, "compile_s": 0.0, "key": "c87e7052", "tag": "r5a4", "turn": 0, "model": "particle-ai/particle-1:free"}

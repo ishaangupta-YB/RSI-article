@@ -1,11 +1,14 @@
 """Run a list of jobs on local cores and, if asked, on E2B sandboxes. Results append to a JSONL file."""
 import json, os, sys, time, io, tarfile
 from pathlib import Path
-from multiprocessing import Pool
-from concurrent.futures import ThreadPoolExecutor
+from multiprocessing import get_context
+from threading import Lock
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor, as_completed
+from concurrent.futures.process import BrokenProcessPool
 ROOT = Path(__file__).resolve().parents[1]
 
 
+LOCK = Lock()
 PIP = ""        # extra packages for the baselines
 
 
@@ -20,10 +23,41 @@ def do(job):
         return dict(job=job["id"], error=repr(e)[:400], sec=round(time.time() - t, 1))
 
 
+def _group(jobs, outfile, procs):
+    """One world per process tree. The first job compiles the world, then workers are forked and share that memory."""
+    def put(r):
+        with open(outfile, "a") as f:
+            f.write(json.dumps(r) + "\n")
+    put(do(jobs[0]))
+    left = {j["id"]: j for j in jobs[1:]}
+    for n in (procs, 1, 1):              # a killed worker breaks the pool instead of hanging it; retry with one
+        if not left:
+            break
+        with ProcessPoolExecutor(n, mp_context=get_context("fork")) as p:
+            fut = {p.submit(do, j): i for i, j in left.items()}
+            for x in as_completed(fut):
+                try:
+                    put(x.result())
+                    left.pop(fut[x])
+                except BrokenProcessPool:
+                    pass
+
+
 def local(jobs, outfile, procs):
-    with Pool(procs) as p, open(outfile, "a") as f:
-        for r in p.imap_unordered(do, jobs, chunksize=1):
-            f.write(json.dumps(r) + "\n"); f.flush()
+    """Groups of at most 16 jobs that share a compiled world."""
+    g = {}
+    for j in jobs:
+        g.setdefault((j["mod"], str(j["args"].get("G")), str(j["args"].get("source"))), []).append(j)
+    parts = [v[i:i + 16] for v in g.values() for i in range(0, len(v), 16)]
+    many = [v for v in parts if len(v) > 2]
+    for v in many:
+        q = get_context("spawn").Process(target=_group, args=(v, outfile, procs)); q.start(); q.join()
+    few, live = [v for v in parts if len(v) <= 2], []
+    while few or live:                   # small groups: one process each, side by side
+        live = [q for q in live if q.is_alive()]
+        while few and len(live) < procs:
+            q = get_context("spawn").Process(target=_group, args=(few.pop(0), outfile, 1)); q.start(); live.append(q)
+        time.sleep(0.2)
 
 
 def _bundle():
@@ -39,16 +73,31 @@ def _sandbox(a):
     from e2b import Sandbox
     s = None
     try:
-        s = Sandbox.create(api_key=os.environ["SANDBOX_KEY"], timeout=3000)
+        s = Sandbox.create(api_key=os.environ["SANDBOX_KEY"], timeout=3500)
         s.files.write("/home/user/b.tgz", _bundle())
         s.files.write("/home/user/jobs.json", json.dumps(jobs))
         s.commands.run(f"cd /home/user && tar xzf b.tgz && pip install -q numpy numba {PIP} 2>&1 | tail -1", timeout=300)
-        s.commands.run("cd /home/user/rsi && python -m tabletop.farm /home/user/jobs.json /home/user/out.jsonl 2",
-                       timeout=2900)
-        txt = s.files.read("/home/user/out.jsonl")
-        with open(outfile, "a") as f:
-            f.write(txt)
-        return k, len(txt.splitlines())
+        s.commands.run("cd /home/user/rsi && touch /home/user/out.jsonl && (python -m tabletop.farm /home/user/jobs.json /home/user/out.jsonl 2 > /home/user/log 2>&1; touch /home/user/done)",
+                       background=True, timeout=0)
+        seen, last, fails, end = 0, time.time(), 0, False
+        while not end and time.time() - last < 900:       # results come home as they finish
+            time.sleep(15)
+            try:
+                end = s.files.exists("/home/user/done")
+                txt = s.files.read("/home/user/out.jsonl")
+                fails = 0
+            except Exception:
+                fails += 1
+                if fails > 8:
+                    raise
+                end = False
+                continue
+            txt = txt[:txt.rfind("\n") + 1]
+            if len(txt) > seen:
+                with LOCK, open(outfile, "a") as f:
+                    f.write(txt[seen:])
+                seen, last = len(txt), time.time()
+        return k, f"{seen} bytes, finished {end}"
     except Exception as e:
         return k, f"FAILED {type(e).__name__} {str(e)[:200]}"
     finally:
@@ -68,7 +117,8 @@ def run(jobs, outfile, sandboxes=0, local_procs=4):
     share = local_procs / (local_procs + 2 * sandboxes)
     nl = max(int(len(jobs) * share), 1 if local_procs else 0)
     mine, rest = jobs[:nl], jobs[nl:]
-    chunks = [(k, rest[k::sandboxes], str(outfile)) for k in range(sandboxes)] if sandboxes else []
+    size = -(-len(rest) // sandboxes) if sandboxes else 0
+    chunks = [(k, rest[k * size:(k + 1) * size], str(outfile)) for k in range(sandboxes)] if rest and sandboxes else []
     with ThreadPoolExecutor(max(len(chunks), 1)) as ex:
         fut = [ex.submit(_sandbox, c) for c in chunks if c[1]]
         if mine:
