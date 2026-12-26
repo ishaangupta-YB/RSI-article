@@ -21,3 +21,5 @@
 {"ok": false, "why": "TypingError: Cannot bind 'args=(Array(float64, 1, 'C', False, aligned=True), int64, Literal[int](8), Array(float64, 1, 'C', False, aligned=True), Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), Array(int64, 1, 'C', False, aligned=True)) kws={}' to signature '(S, n, L, u, X, f)' due to \"TypeError: too many positional arguments\".", "key": "2adcdca1", "tag": "b11", "turn": 1, "model": "nvidia/nemotron-3.5-super-vl:free"}
 {"ok": true, "D": 20, "p0": 0.6346550366646289, "ms_per_task": 13.663, "compile_s": 0.0, "key": "84409ec3", "tag": "b11", "turn": 2, "model": "particle-ai/particle-1:free"}
 {"ok": true, "D": 16, "p0": 0.7247706813646553, "ms_per_task": 19.088, "compile_s": 0.0, "key": "8d577d5c", "tag": "b13", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": true, "D": 56, "p0": 1.432587000370529, "ms_per_task": 15.883, "compile_s": 0.0, "key": "b6599243", "tag": "r2a2", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": false, "why": "no code block", "key": "", "tag": "r2a4", "turn": 0, "model": "nvidia/nemotron-3.5-super-vl:free"}

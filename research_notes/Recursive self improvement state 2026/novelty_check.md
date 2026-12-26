@@ -137,3 +137,10 @@ For the LLM phase, also separate a better tuner from better LLM proposals: cross
 
 ### Gaps
 - I found no published power analysis for this design, so the seeds needed per cell must come from a pilot.
+
+## Refresh, 26 December 2026
+- Burtsev, "Recursive Criticality of AI Self-Improvement" (https://arxiv.org/abs/2609.00137): theory only. Recursive reproduction number, compares feedback with local "hardening" of the frontier, including headroom 1 - x. Says use "requires estimates of recursive gain and frontier hardening across successive development cycles". Our assay measures both in a toy loop.
+- Bobadilla-Suarez et al. (https://arxiv.org/abs/2609.34924): a loop with a fixed set of reachable changes hits diminishing returns, escape needs the set to grow. "we propose, but do not run, the experiment".
+- Recurva (https://arxiv.org/abs/2612.29132): nested loops on LLM harnesses. "headroom acts on its own", acts as a ceiling. Prior evidence for a headroom law, no production function, no forecast.
+- RSI-Harness (preprints.org 202612.0332): improver of harness improver, transfers across models. Page could not be read from here, only the search summary.
+- No study found that fits an idea production function on a transplant factorial and tests a frozen forecast on new lineages.

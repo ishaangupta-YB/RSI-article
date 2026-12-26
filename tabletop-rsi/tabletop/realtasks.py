@@ -23,7 +23,7 @@ def _ard(name):
     X, y = getattr(datasets, "load_" + name)(return_X_y=True); X = scale(X)[:240]; Y = np.eye(3)[y[:240]] if name == "wine" else scale(y)[:240, None]
     folds = [(a, b) for a, b in KFold(4, shuffle=True, random_state=0).split(X)]
     def f(x):
-        Z = X * np.exp(clip(x[:-1])) / np.sqrt(X.shape[1]); D = ((Z[:, None] - Z[None]) ** 2).sum(-1); K = np.exp(-D / 2); lam = 10 ** clip(x[-1] - 1, -6, 4)
+        Z = X * np.exp(clip(x[:-1])) / np.sqrt(X.shape[1]); q = (Z ** 2).sum(1); D = np.maximum(q[:, None] + q[None] - 2 * Z @ Z.T, 0); K = np.exp(-D / 2); lam = 10 ** clip(x[-1] - 1, -6, 4)
         return np.mean([((K[np.ix_(b, a)] @ np.linalg.solve(K[np.ix_(a, a)] + lam * np.eye(len(a)), Y[a]) - Y[b]) ** 2).mean() for a, b in folds])
     return X.shape[1] + 1, f
 
@@ -79,7 +79,7 @@ def baseline(name, f, n, budget, seed):
             while not es.stop() and len(out) < budget: X = es.ask(); es.tell(X, [g(x) for x in X])
     elif name == "tpe":
         import optuna; optuna.logging.set_verbosity(optuna.logging.ERROR)
-        s = optuna.create_study(sampler=optuna.samplers.TPESampler(seed=seed, multivariate=True)); s.optimize(lambda t: g([t.suggest_float(str(i), -4, 4) for i in range(n)]), n_trials=budget)
+        s = optuna.create_study(sampler=optuna.samplers.TPESampler(seed=seed, multivariate=True)); s.enqueue_trial({str(i): 0.0 for i in range(n)}); s.optimize(lambda t: g([t.suggest_float(str(i), -4, 4) for i in range(n)]), n_trials=budget)
     elif name == "nelder-mead":
         from scipy.optimize import minimize as m
         r = np.random.default_rng(seed); x = np.zeros(n)

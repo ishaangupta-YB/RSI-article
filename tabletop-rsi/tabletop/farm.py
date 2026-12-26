@@ -6,6 +6,9 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = Path(__file__).resolve().parents[1]
 
 
+PIP = ""        # extra packages for the baselines
+
+
 def do(job):
     sys.path.insert(0, str(ROOT))
     import importlib
@@ -39,7 +42,7 @@ def _sandbox(a):
         s = Sandbox.create(api_key=os.environ["SANDBOX_KEY"], timeout=3000)
         s.files.write("/home/user/b.tgz", _bundle())
         s.files.write("/home/user/jobs.json", json.dumps(jobs))
-        s.commands.run("cd /home/user && tar xzf b.tgz && pip install -q numpy numba 2>&1 | tail -1", timeout=300)
+        s.commands.run(f"cd /home/user && tar xzf b.tgz && pip install -q numpy numba {PIP} 2>&1 | tail -1", timeout=300)
         s.commands.run("cd /home/user/rsi && python -m tabletop.farm /home/user/jobs.json /home/user/out.jsonl 2",
                        timeout=2900)
         txt = s.files.read("/home/user/out.jsonl")
