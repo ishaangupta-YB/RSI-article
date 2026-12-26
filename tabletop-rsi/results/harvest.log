@@ -1,0 +1,13 @@
+prime-intellect/intellect-4:free 54.6 13636 {'prompt_tokens': 1900, 'completion_tokens': 9146, 'cost': 0}
+prime-intellect/intellect-4:free 40.1 6270 {'prompt_tokens': 1875, 'completion_tokens': 7033, 'cost': 0}
+particle-ai/particle-1:free 266.8 4894 {'prompt_tokens': 1936, 'completion_tokens': 13273, 'cost': 0}
+recursive/flint-v1.1:free 521.5 1956 {'prompt_tokens': 1812, 'completion_tokens': 13304, 'cost': 0}
+nvidia/nemotron-3.5-super-vl:free 312.3 0 {'prompt_tokens': 1914, 'completion_tokens': 24000, 'cost': 0}
+prime-intellect/intellect-4:free 45.6 5234 {'prompt_tokens': 1869, 'completion_tokens': 6704, 'cost': 0}
+prime-intellect/intellect-4:free 102.2 34211 {'prompt_tokens': 1900, 'completion_tokens': 20066, 'cost': 0}
+prime-intellect/intellect-4:free 33.0 5214 {'prompt_tokens': 1875, 'completion_tokens': 5851, 'cost': 0}
+recursive/flint-v1.1:free 563.3 2673 {'prompt_tokens': 1808, 'completion_tokens': 14562, 'cost': 0}
+recursive/flint-v1.1:free 829.9 3470 {'prompt_tokens': 1812, 'completion_tokens': 21104, 'cost': 0}
+particle-ai/particle-1:free 309.9 5728 {'prompt_tokens': 1935, 'completion_tokens': 16046, 'cost': 0}
+nvidia/nemotron-3.5-super-vl:free 321.1 0 {'prompt_tokens': 1917, 'completion_tokens': 24000, 'cost': 0}
+remaining, usd (20, 0)
