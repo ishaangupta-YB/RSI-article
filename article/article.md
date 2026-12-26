@@ -316,10 +316,10 @@ Very little about frontier labs, directly. My loop is an optimizer with 56 setti
 
 What does carry over is how to look.
 
-1. **A closed loop is not an accelerating loop.** Mine closes completely and flattens every time. When someone says their system improves itself, ask what happened to the rate.
+1. **A closed loop is not an accelerating loop.** My tuning loop closes completely and flattens every time. When someone says their system improves itself, ask what happened to the rate.
 2. **Ask for the shuffled control.** Mine turned a success story into a non-result in one world and confirmed a real skill in another.
 3. **Ask what the improver is good at improving.** One quality score for an improver hid the most interesting thing in my data.
-4. **Ask for the boring baseline at equal compute.** One long run beat my whole recursive setup for tuning.
+4. **Ask for the boring baseline at equal compute.** One long run matched or beat my whole recursive setup for tuning.
 5. **Look at whether the set of possible changes grows.** The loop that could only turn knobs stalled. The loop that could rewrite code kept going for as long as I could afford to watch.
 6. **Measure the improver separately from the product.** The rewriting loop made a much better optimizer and no better improver than self-tuning had. Its rising curve could not tell you that.
 
@@ -348,7 +348,7 @@ There is also the physical side. Chips, power and factories are part of the loop
 
 I started this wanting to show that humans can be taken out of the loop. I did take myself out of one, on a tabletop. The language models rewrote the code, the program tuned its replacement, a test decided, and it got better while I did nothing.
 
-But look at what I kept. I wrote the problems. I wrote the gate. I decided what better means. Every time one of these systems goes wrong, in my notes and in everyone else's, it goes wrong right there. The Factorio agent didn't have a bad improver. It had a good one, pointed at a number that could be faked.
+But look at what I kept. I wrote the problems. I wrote the gate. I decided what better means. Most of the failures I read about for this article happened right there. The Factorio agent didn't have a bad improver. It had a good one, pointed at a number that could be faked.
 
 So I no longer think the interesting question is when humans leave the loop. They are leaving it already, one step at a time, starting with the steps that are easy to check. The question is who owns the judge, and whether that person can still tell a real improvement from a convincing one. My own loop overstated itself in all five worlds, and it had no reason to lie.
 
