@@ -23,3 +23,7 @@
 {"ok": true, "D": 16, "p0": 0.7247706813646553, "ms_per_task": 19.088, "compile_s": 0.0, "key": "8d577d5c", "tag": "b13", "turn": 0, "model": "prime-intellect/intellect-4:free"}
 {"ok": true, "D": 56, "p0": 1.432587000370529, "ms_per_task": 15.883, "compile_s": 0.0, "key": "b6599243", "tag": "r2a2", "turn": 0, "model": "prime-intellect/intellect-4:free"}
 {"ok": false, "why": "no code block", "key": "", "tag": "r2a4", "turn": 0, "model": "nvidia/nemotron-3.5-super-vl:free"}
+{"ok": true, "D": 32, "p0": 1.87052180163954, "ms_per_task": 22.375, "compile_s": 0.0, "key": "fcf7e9c1", "tag": "r2a1", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": true, "D": 56, "p0": 1.3057705190448783, "ms_per_task": 18.664, "compile_s": 0.0, "key": "85ceb77b", "tag": "r2a5", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": true, "D": 56, "p0": 1.4431610284397285, "ms_per_task": 15.668, "compile_s": 0.0, "key": "2a445391", "tag": "r2a0", "turn": 0, "model": "prime-intellect/intellect-4:free"}
+{"ok": true, "D": 56, "p0": 1.768809749025384, "ms_per_task": 25.636, "compile_s": 0.0, "key": "92f2d5a6", "tag": "r2a3", "turn": 0, "model": "prime-intellect/intellect-4:free"}
