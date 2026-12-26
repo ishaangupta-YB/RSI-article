@@ -33,10 +33,11 @@ def lineage(G, arm, seed, gens=20, K=80, source=None):
     u0 = np.zeros(w["D"])
     u = u0.copy()
     r = np.random.default_rng(10_000 + seed)
+    fixed = np.random.default_rng(20_000 + seed).permutation(w["D"])
     p, claims, accepted, genomes = [truth(w, u)], [], [], [u.tolist()]
     for g in range(gens):
         sd = 1_000_000 * (seed + 1) + g          # same task draws for every arm: paired comparison
-        imp = {"recursive": u, "ungated": u, "frozen": u0, "scrambled": r.permutation(u)}[arm]
+        imp = {"recursive": u, "ungated": u, "frozen": u0, "scrambled": r.permutation(u), "static": u[fixed]}[arm]
         path, claimed = step(w, imp, u, K, sd)
         ok = arm == "ungated" or gate(w, path[-1], u, sd)
         claims.append(-claimed[-1])
