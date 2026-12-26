@@ -1,6 +1,7 @@
 """LLM inventors: free models rewrite the improver's source code. Every call is logged.
 
-Hard rules enforced in code: only model ids ending in ':free', a daily call cap, a ledger entry
+Hard rules enforced in code: only model ids ending in ':free', a stop when the free quota is used up
+or any money has been spent, a ledger entry
 for every attempt including failures, and an AST whitelist before anything is compiled.
 """
 import ast, json, os, re, threading, time, urllib.request, urllib.error
@@ -20,6 +21,9 @@ def quota():
 
 def call(model, prompt, tag, max_tokens=24000, timeout=900):
     assert model.endswith(":free"), "free models only"
+    left, usd = quota()
+    if left <= 0 or usd > 0:
+        return dict(ok=False, error="daily quota used up", text="")
     body = dict(model=model, messages=[{"role": "user", "content": prompt}], max_tokens=max_tokens,
                 temperature=0.9, reasoning={"effort": "low"})
     req = urllib.request.Request(URL + "chat/completions", json.dumps(body).encode(),
