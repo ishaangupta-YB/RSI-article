@@ -60,3 +60,16 @@ def test_real_tasks_are_deterministic_and_improvable(name):
     assert np.isfinite(f(x)) and f(x) == f(x)
 
 
+
+
+def test_cross_gives_every_tuner_the_same_problem():
+    r = tune.cross(SOURCE, [("a", SOURCE, None), ("b", SOURCE, [0.0] * 56)], [1], Ks=(40,))
+    a, b = (c["gain"] for c in r["cells"]); assert a == b
+
+
+def test_farm_survives_a_killed_worker(tmp_path):
+    from tabletop import farm
+    J = [dict(id=str(i), mod="core", fn="_suicide_for_tests" if i == 2 else "make_tasks_len", args=dict(M=i + 1)) for i in range(5)]
+    farm.local(J, tmp_path / "o.jsonl", 2)
+    d = [json.loads(l) for l in open(tmp_path / "o.jsonl")]
+    assert {x["job"] for x in d if "out" in x} >= {"0"}      # it returns instead of hanging

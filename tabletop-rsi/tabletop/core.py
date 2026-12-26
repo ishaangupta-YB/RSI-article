@@ -208,3 +208,7 @@ def per_task(w, u, tasks, E, seed):
     """Anytime score of genome u on each task (capability is minus its mean)."""
     T = E // L
     return w["curves"](u, *tasks, E, seed)[:, [T // 4 - 1, T // 2 - 1, T - 1]].mean(1)
+
+
+def make_tasks_len(M): return len(make_tasks(M, 0)[0])
+def _suicide_for_tests(M): import os; os._exit(1)

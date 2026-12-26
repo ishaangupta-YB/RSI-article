@@ -37,6 +37,22 @@ def duel(a, b, seed, M=1000):
                 by_family=[[float(-x[T[0] == k].mean()) for k in range(5)] for x in s])
 
 
+def cross(target, tuners, seeds, Ks=(80, 240)):
+    """Several tuners, one target program, same task draws. True gain over the target's own defaults."""
+    b = world(G, target, boundscheck=True)
+    u0, out = np.zeros(b["D"]), []
+    base = truth(b, u0, salt=6)
+    for name, src, u in tuners:
+        a = world(G, src, boundscheck=True)
+        imp = a["improve"] if src == target else build_selfapply(a["ns"], b["score"], boundscheck=True)
+        ut = np.zeros(a["D"]) if u is None else np.array(u, float)
+        for s in seeds:
+            sd = 8_500_000_000 + 1000 * s
+            path, _ = imp(ut, u0, max(Ks), *make_tasks(M_SEARCH, sd), E, sd % (2**31 - 1))
+            out += [dict(tuner=name, seed=s, K=K, gain=truth(b, path[K // 8 - 1], salt=6) - base) for K in Ks]
+    return dict(p0=base, D=b["D"], cells=out)
+
+
 if __name__ == "__main__":
     j = json.load(sys.stdin)
     f = j.pop("fn")

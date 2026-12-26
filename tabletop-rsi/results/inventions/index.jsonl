@@ -39,3 +39,6 @@
 {"ok": false, "why": "TypingError: NameError: name 'PV' is not defined", "key": "38a63f87", "tag": "r4a5", "turn": 0, "model": "prime-intellect/intellect-4:free"}
 {"ok": true, "D": 56, "p0": 1.5527279522370296, "ms_per_task": 21.236, "compile_s": 0.0, "key": "e5fb5cb1", "tag": "r4a5", "turn": 1, "model": "nvidia/nemotron-3.5-super-vl:free"}
 {"ok": true, "D": 16, "p0": 2.3745386574383285, "ms_per_task": 20.006, "compile_s": 0.0, "key": "c87e7052", "tag": "r5a4", "turn": 0, "model": "particle-ai/particle-1:free"}
+{"ok": true, "D": 17, "p0": 1.2106831229673642, "ms_per_task": 21.676, "compile_s": 0.0, "key": "3f5fd1ca", "tag": "r5a3", "turn": 0, "model": "nvidia/nemotron-3.5-super-vl:free"}
+{"ok": true, "D": 16, "p0": 2.0388966396656154, "ms_per_task": 20.076, "compile_s": 0.0, "key": "065f1102", "tag": "r5a2", "turn": 0, "model": "particle-ai/particle-1:free"}
+{"ok": true, "D": 19, "p0": 1.9524992166078676, "ms_per_task": 21.393, "compile_s": 0.0, "key": "27fab056", "tag": "r5a0", "turn": 0, "model": "nvidia/nemotron-3.5-super-vl:free"}
