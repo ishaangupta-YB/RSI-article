@@ -12,15 +12,22 @@ if __name__ == "__main__":
     v0u = [t for t in tr if t["event"] == "selftune" and t["key"] == "v0"][-1]["u"]
     T = [("original", SOURCE, None), ("self-tuned", SOURCE, v0u), ("champion", ch["src"], ch["u"])]
     rnd = {t["key"]: t["round"] for t in tr if t["event"] == "candidate" and "p_raw" in t}; keys = [k for k in rnd if k != ch["key"]]
-    J = [dict(id=f"X_{k}_{s}", mod="tune", fn="cross", args=dict(target=(R0 / f"results/inventions/{k}.py").read_text(), tuners=T, seeds=[s, s + 1])) for k in keys for s in range(0, 8, 2)]
-    r = farm.run(J, "results/cross.jsonl", sandboxes=int(sys.argv[1]), local_procs=2)
+    path = R0 / "results/cross.jsonl"; done = {(j.split("_")[1], c["tuner"], c["seed"]) for j, v in farm.load(path).items() for c in v["cells"]}
+    J = []                                                         # one job is one tuner on one program, all missing seeds, so it compiles once
+    for k in keys:
+        for t in T:
+            m = [s for s in range(8) if (k, t[0], s) not in done]
+            if m: J.append(dict(id=f"Z_{k}_{t[0]}_{m[0]}{len(m)}", mod="tune", fn="cross", args=dict(target=(R0 / f"results/inventions/{k}.py").read_text(), tuners=[t], seeds=m)))
+    print(len(J), "jobs", flush=True)
+    r = farm.run(J, path, local_procs=int(sys.argv[1]))
     ix = {n: i for i, (n, *_) in enumerate(T)}; out = {}
     for K in (80, 240):
         A = np.full((len(keys), 8, 3), np.nan)
         for i, k in enumerate(keys):
-            for s in range(0, 8, 2):
-                for c in r[f"X_{k}_{s}"]["cells"]:
-                    if c["K"] == K: A[i, c["seed"], ix[c["tuner"]]] = c["gain"]
+            for j, v in r.items():
+                if j.split("_")[1] == k:
+                    for c in v["cells"]:
+                        if c["K"] == K: A[i, c["seed"], ix[c["tuner"]]] = c["gain"]
         assert np.isfinite(A).all(); g = np.random.default_rng(0)
         def ci(B): x = [B[g.integers(0, len(B), len(B))][:, g.integers(0, 8, 8)].mean() for _ in range(4000)]; return [round(float(v), 4) for v in (B.mean(), *np.percentile(x, [2.5, 97.5]))]
         r1 = np.array([rnd[k] == 1 for k in keys])

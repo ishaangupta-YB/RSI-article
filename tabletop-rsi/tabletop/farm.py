@@ -5,10 +5,12 @@ from multiprocessing import get_context
 from threading import Lock
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor, as_completed
 from concurrent.futures.process import BrokenProcessPool
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"): os.environ.setdefault(_v, "1")    # workers fighting over BLAS threads ran 200x slower
 ROOT = Path(__file__).resolve().parents[1]
 
 
 LOCK = Lock()
+REMOTE_PROCS = 2    # sandboxes have 473 MB; use 1 when jobs compile several programs
 PIP = ""        # extra packages for the baselines
 
 
@@ -77,7 +79,7 @@ def _sandbox(a):
         s.files.write("/home/user/b.tgz", _bundle())
         s.files.write("/home/user/jobs.json", json.dumps(jobs))
         s.commands.run(f"cd /home/user && tar xzf b.tgz && pip install -q numpy numba {PIP} 2>&1 | tail -1", timeout=300)
-        s.commands.run("cd /home/user/rsi && touch /home/user/out.jsonl && (python -m tabletop.farm /home/user/jobs.json /home/user/out.jsonl 2 > /home/user/log 2>&1; touch /home/user/done)",
+        s.commands.run(f"cd /home/user/rsi && touch /home/user/out.jsonl && (python -m tabletop.farm /home/user/jobs.json /home/user/out.jsonl {REMOTE_PROCS} > /home/user/log 2>&1; touch /home/user/done)",
                        background=True, timeout=0)
         seen, last, fails, end = 0, time.time(), 0, False
         while not end and time.time() - last < 900:       # results come home as they finish

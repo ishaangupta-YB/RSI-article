@@ -20,11 +20,11 @@ if __name__ == "__main__":
     M = {"v0": dict(method="v0", src=SOURCE), "v0 self-tuned": dict(method="v0", src=SOURCE, u=v0u), "cma-es": dict(method="cma-es"), "cma-es tuned": dict(method="cma-es", opts=best),
          "random": dict(method="random"), "nelder-mead": dict(method="nelder-mead"), "tpe": dict(method="tpe")}
     if st["key"] != "v0": M["champion"] = dict(method="champion", src=st["src"], u=st["u"]); M["champion untuned"] = dict(method="champion", src=st["src"])
-    farm.PIP = "cma optuna scipy scikit-learn"; sb = int(sys.argv[1])
+    farm.REMOTE_PROCS = 1; farm.PIP = "cma optuna scipy scikit-learn"; sb = int(sys.argv[1])
     J = [dict(id=f"{sp}|{m}|{c}", mod="holdout", fn="exam", args=dict(split=sp, chunk=c, **a)) for sp in SPLITS for c in range(10) for m, a in M.items()]
-    r = farm.run(J, "results/exam_synthetic.jsonl", sandboxes=sb, local_procs=2)
+    r = farm.run(J, "results/exam_synthetic.jsonl", sandboxes=sb, local_procs=4)
     J = [dict(id=f"{t}|{m}|{s}", mod="realtasks", fn="one", args=dict(task=t, method=a["method"], src=a.get("src"), u=a.get("u"), seeds=list(range(s, s + 5)))) for t in TASKS for s in range(0, 20, 5) for m, a in M.items() if m != "cma-es tuned"]
-    q = farm.run(J, "results/exam_real.jsonl", sandboxes=sb, local_procs=2)
+    q = farm.run(J, "results/exam_real.jsonl", sandboxes=sb, local_procs=4)
     print("champion:", st["key"])
     for sp in SPLITS: print(sp, {m: round(-float(np.mean([r[f"{sp}|{m}|{c}"] for c in range(10)])), 2) for m in M})
     for t in TASKS: print(t, {m: round(float(np.mean([x[2] for s in range(0, 20, 5) for x in q[f"{t}|{m}|{s}"]["runs"]])), 4) for m in M if m != "cma-es tuned"})

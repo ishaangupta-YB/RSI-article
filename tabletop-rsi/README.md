@@ -8,6 +8,17 @@ compute (frozen, scrambled, ungated) show what recursion adds. A swap of old and
 targets separates "the tool got better" from "the problem got harder". A second loop lets free language models rewrite
 the optimizer's code, with a statistical gate deciding what survives.
 
+## What came out
+
+- Every self-tuning loop improves and flattens. The feedback ratio is between -0.08 and 0.05. Takeoff needs more than 1.
+- Of seven frozen predictions, one held fully, one held on two worlds of three, one held by its rule with tiny effects, and four failed.
+- The recursion gain at G = 0.03 is matched by shuffled settings, so it does not show learned self-improvement.
+- At G = 0.15 evolved improvers help 13 of 13 unseen programs, and part of that gain survives the shuffled control (exploratory).
+- Rewriting the code moved capability from 2.22 to 2.97. The final champion is a better improver than the original (+0.083, 95% CI
+  0.041 to 0.152) and no better than the original after self-tuning (-0.021, CI -0.050 to 0.006).
+- On sealed synthetic problems the champion beats tuned CMA-ES and is level with Nelder-Mead, except on larger problems where it leads. On eight
+  real tasks it is first on the four with 11 or more inputs and ordinary on the four small ones.
+
 ## Run it
 
 ```bash
@@ -30,6 +41,10 @@ python experiments/discover.py
 | Score the seven predictions | `experiments/analyze.py` | `verdict.json` |
 | Code-rewriting loop | `experiments/evolve.py ROUNDS AGENTS` | `evolve/trace.jsonl`, `inventions/` |
 | Final exam against standard optimizers | `experiments/exam.py SANDBOXES` | `exam_synthetic.jsonl`, `exam_real.jsonl` |
+| Why shuffled settings did as well (exploratory) | `experiments/why_scrambled.py SANDBOXES` | `why_scrambled.json` |
+| Shuffled improvers on foreign programs (exploratory) | `experiments/foreign_control.py SANDBOXES` | `foreign_control.json` |
+| Improver effect by frontier (exploratory) | `experiments/interaction.py` | `interaction.json` |
+| Did rewriting make a better improver (`PREREGISTRATION_2.md`) | `experiments/cross.py LOCAL_PROCS` | `cross.jsonl`, `cross_verdict.json` |
 
 `SANDBOXES` can be 0 to use local cores only. Sandboxes need `SANDBOX_KEY` (E2B). The rewriting loop needs
 `OPENROUTER_API_KEY` and refuses any model whose name does not end in `:free`. Every prompt and call is in

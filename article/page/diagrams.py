@@ -39,7 +39,7 @@ SWAP = fig("The swap that separates better tools from harder problems", svg(760,
     + lab(20, 200, "Down a column, only", "start") + lab(20, 219, "the tool changes.", "start") + lab(320, 280, "Along a row, only the problem changes. Blue is all that an ordinary run ever shows you.", "start")
     ).replace('x="320" y="280"', 'x="180" y="280"'), "An ordinary self-improvement run walks the diagonal, where both things change at once. Filling in the rest of the grid costs extra compute and separates them.")
 
-GATE = fig("The second loop, where the code itself changes", svg(760, 230, "Champion program, language models rewrite it, champion tunes the rewrites, gate tests on fresh tasks, winner becomes champion.",
+GATE = fig("How a rewrite earns its place", svg(760, 230, "Champion program, language models rewrite it, champion tunes the rewrites, gate tests on fresh tasks, winner becomes champion.",
     box(10, 60, 150, 80, "Champion", ["current optimizer"]) + box(205, 60, 150, 80, "Rewrite", ["language models", "edit its code"]) + box(400, 60, 150, 80, "Tune", ["champion tunes", "each rewrite"]) + box(595, 60, 155, 80, "Gate", ["must win twice", "on fresh tasks"], stroke="var(--b)")
     + arr("M160,100 L201,100") + arr("M355,100 L396,100") + arr("M550,100 L591,100") + arr("M672,140 C672,212 86,212 85,144", "var(--a)") + lab(380, 216, "winner becomes the champion and tunes the next round")
     + lab(672, 48, "fixed by me")), "Nobody approves anything by hand. The gate, the tasks and the budget are the only parts I set, and the loop cannot touch them.")

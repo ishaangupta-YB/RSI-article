@@ -1,1 +1,13 @@
 cma-es tuned: {'sigma': 0.5, 'pop': 6} 2.27 default 2.07
+champion: a0bd6993
+train {'v0': 1.47, 'v0 self-tuned': 2.33, 'cma-es': 2.24, 'cma-es tuned': 2.33, 'random': 0.7, 'nelder-mead': 2.96, 'tpe': 1.45, 'champion': 3.03, 'champion untuned': 2.12}
+sealed {'v0': 1.62, 'v0 self-tuned': 2.69, 'cma-es': 2.57, 'cma-es tuned': 2.6, 'random': 0.69, 'nelder-mead': 3.47, 'tpe': 1.7, 'champion': 3.67, 'champion untuned': 2.41}
+sealed_big {'v0': 0.8, 'v0 self-tuned': 0.98, 'cma-es': 0.86, 'cma-es tuned': 0.96, 'random': 0.16, 'nelder-mead': 1.15, 'tpe': 0.36, 'champion': 1.49, 'champion untuned': 0.53}
+svc cancer {'v0': 0.0184, 'v0 self-tuned': 0.019, 'cma-es': 0.0178, 'random': 0.0206, 'nelder-mead': 0.0191, 'tpe': 0.0188, 'champion': 0.0198, 'champion untuned': 0.0194}
+svc wine {'v0': 0.0056, 'v0 self-tuned': 0.0056, 'cma-es': 0.0056, 'random': 0.007, 'nelder-mead': 0.0068, 'tpe': 0.0062, 'champion': 0.0059, 'champion untuned': 0.0056}
+svc digits {'v0': 0.0375, 'v0 self-tuned': 0.0375, 'cma-es': 0.0377, 'random': 0.0397, 'nelder-mead': 0.0385, 'tpe': 0.0375, 'champion': 0.0379, 'champion untuned': 0.0375}
+svr diabetes {'v0': 0.4782, 'v0 self-tuned': 0.4812, 'cma-es': 0.4785, 'random': 0.4827, 'nelder-mead': 0.4789, 'tpe': 0.4808, 'champion': 0.479, 'champion untuned': 0.4804}
+ard diabetes {'v0': 0.4977, 'v0 self-tuned': 0.499, 'cma-es': 0.4984, 'random': 0.5507, 'nelder-mead': 0.4943, 'tpe': 0.5145, 'champion': 0.4923, 'champion untuned': 0.5046}
+ard wine {'v0': 0.0143, 'v0 self-tuned': 0.0143, 'cma-es': 0.0148, 'random': 0.0242, 'nelder-mead': 0.0136, 'tpe': 0.0181, 'champion': 0.0134, 'champion untuned': 0.0199}
+net iris {'v0': 0.1685, 'v0 self-tuned': 0.2233, 'cma-es': 0.2373, 'random': 0.5917, 'nelder-mead': 0.7915, 'tpe': 0.2529, 'champion': 0.1327, 'champion untuned': 0.2817}
+net wine {'v0': 0.1698, 'v0 self-tuned': 0.3131, 'cma-es': 0.2949, 'random': 0.7721, 'nelder-mead': 0.5592, 'tpe': 0.4467, 'champion': 0.1335, 'champion untuned': 0.3714}
