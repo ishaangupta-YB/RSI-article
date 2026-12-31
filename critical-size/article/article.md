@@ -287,10 +287,10 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 | Without a judge, stronger brains gain more, and weak ones lose or die out | Right. Rank correlation 0.67, p = 0.03 |
 | A judge helps on average | Right. It is worth 12 points, 95% interval 3 to 23 |
 | Recursion adds nothing on the sealed exam | Wrong by my own rule in the main run, 4.2 points, 95% interval 1.6 to 6.9 |
-| My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 | Gains carry over to sealed kinds, but shrink | Right. 34 points on the judge's kinds, 21 on the sealed ones |
 | Most of the gain comes early | Right. 84% in the first three of eight calls |
 | Skill predicts the gain better than size does | Right so far, over 11 brains |
+| My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 
 Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host four small ones myself in compressed form. The first five rows cover the 9 main brains whose runs and skill test are complete, and 4 are not. None of those has improved a judged agent so far, and Gemma 4 12B never got to start. Everything I changed is dated, and I kept the discarded data.
 

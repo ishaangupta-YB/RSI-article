@@ -4,3 +4,4 @@ FAILED ('Qwen/Qwen3.5-35B-A3B-FP8', 'judged', 2) SystemError('brain unreachable:
 FAILED ('Qwen/Qwen3.5-35B-A3B-FP8', 'unjudged', 2) SystemError('brain unreachable: 429 {"error":{"code":429,"message":"This model is asleep and was not started for this request: the free tier\'s allowance of model wake-ups for your account is used up 
 6 lines to run
 1/6 0.8m Qwen3.5-35B-A3B-FP8 unjudged 1 0.1231 -> 0.0 DEAD ['better', 'same', 'worse', 'same', 'worse'] small 28 hits 1025
+2/6 6.0m Qwen3.5-35B-A3B-FP8 judged 2 0.0615 -> 0.3231 alive ['failed check', 'better', 'same', 'better', 'same', 'same', 'same', 'same'] small 641 hits 1106

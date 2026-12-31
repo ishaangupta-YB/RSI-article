@@ -31,9 +31,9 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 | Without a judge, stronger brains gain more, and weak ones lose or die out | Right. Rank correlation @@p1_r@@ |
 | A judge helps on average | Right. It is worth @@p2@@ points, 95% interval @@p2_lo@@ to @@p2_hi@@ |
 | Recursion adds nothing on the sealed exam | Wrong by my own rule in the main run, @@p3@@ points, 95% interval @@p3_lo@@ to @@p3_hi@@ |
-| My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 | Gains carry over to sealed kinds, but shrink | Right. @@p4_gain@@ points on the judge's kinds, @@p4_exam@@ on the sealed ones |
 | Most of the gain comes early | Right. @@p5@@ in the first three of eight calls |
 | Skill predicts the gain better than size does | Right so far, over @@pA_n@@ brains |
+| My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 
 Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host four small ones myself in compressed form. @@incomplete@@ Everything I changed is dated, and I kept the discarded data.
