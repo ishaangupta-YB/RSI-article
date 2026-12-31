@@ -16,7 +16,7 @@ Now the grey dots, where nobody judges. Below the line this is von Neumann's deg
 
 ### One idea makes the difference
 
-I expected the line to be about coding skill. It is more specific than that. I read the code of every child, and almost everything comes down to one idea.
+I expected the line to be about coding skill in general. It is more specific than that. A script went through the code of every child, I read a good number of them, and almost everything comes down to one idea.
 
 > Ask the worker to write a program, then run the program.
 
@@ -26,13 +26,13 @@ The worker can't do arithmetic or count letters. It can write a short script tha
 
 Out of @@without@@ children that lack the idea, none got past @@best_without@@. The idea was never hidden. My tool description says that the worker is "decent at writing short Python programs". Every brain read that sentence every time. The strong ones acted on it almost at once. The weak ones patched the examples in front of them.
 
-{{fig:code|Two first rewrites of the same seed|Mistral Nemo 12B. Still at 11%=3a49863af8@def solve@def improve;Gemma 4 26B. Up to 48%=6b5f8a338a@def solve@    # Attempt 2|Both brains saw the seed, the tool description and four mistakes. Left, a rule for each mistake. Right, a method for any task. The right one goes on with two fallbacks that I left out here.}}
+{{fig:code|Two first rewrites of the same seed|Mistral Nemo 12B. Still at 11%=3a49863af8@def solve(task@def improve;Gemma 4 26B. Up to 48%=6b5f8a338a@def solve(task@    # Attempt 2|Both brains saw the seed, the tool description and four mistakes. Left, a rule for each mistake. Right, a method for any task. The right one goes on with two fallbacks that I left out here.}}
 
 {{fig:share|How often each brain has the idea|Births straight from the seed, where the idea is still missing.}}
 
 Two brains spoil the simple story that size decides.
 
-**Nemotron 3 Nano** has 33 billion parameters and had the idea once in @@nemo_of@@ births. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in @@mini_of@@. That one child jumped to 43%.
+**Nemotron 3 Nano** has 33 billion parameters and had the idea once in @@nemo_of@@ births. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in @@mini_of@@. That one child jumped to 43%. Qwen3.5 with 9 billion may sit right on the line. It had the idea in @@q9_had@@ of @@q9_of@@ births, but most of those children carried it out badly, and the provider switched the model off before I could finish its lines.
 
 ### It is a cliff
 
@@ -48,7 +48,7 @@ Skill also places the line better than size does. Nemotron has more parameters t
 
 ### What the judge is worth
 
-The judge looks harmless in the first chart. It isn't. Take two brains above the line, Gemma 4 26B and MiMo. With a judge their agents gained @@gemma_j@@ and @@mimo_j@@ points. Without one they ended @@gemma_u@@ and @@mimo_u@@ points down, and @@fragile_dead@@ of those 6 lines died.
+The judge looks harmless in the first chart. It isn't. Take two brains above the line, Gemma 4 26B and MiMo. With a judge the agents of both gained @@gemma_j@@ points on average. Without one they ended @@gemma_u@@ and @@mimo_u@@ points down, and @@fragile_dead@@ of those 6 lines died.
 
 {{fig:fates|What the births looked like|Every birth of every brain, judged on 65 hidden tasks against its parent. "No usable file" means that the file did not load or that its improve() could not hand back a file.}}
 

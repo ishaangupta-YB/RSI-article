@@ -16,8 +16,8 @@ def spearman(x, y, n=20000):
 
 
 def main():
-    B = json.loads((R / "brains.json").read_text()); L = rows("lines.jsonl"); S = {d["brain"]: d["skill"] for d in rows("skill.jsonl")}
-    E = {(d["version"], d["set"]): d["acc"] for d in rows("exam.jsonl")}; v0 = next(b["parent"] for l in L for b in l["births"] if b["n"] == 0); out = {}
+    B = json.loads((R / "brains.json").read_text()); L = rows("lines.jsonl"); n = lambda b: [sum(l["brain"] == b["id"] and l["arm"] == a for l in L) for a in ("unjudged", "judged", "frozen")]; S = {d["brain"]: d["skill"] for d in rows("skill.jsonl")}
+    E = {(d["version"], d["set"]): d["acc"] for d in rows("exam.jsonl")}; full = {b["id"] for b in B if n(b) == [3, 3, 3] and b["id"] in S}; left_out = [b["name"] for b in B if b["id"] not in full]; B = [b for b in B if b["id"] in full]; L = [l for l in L if l["brain"] in full]; v0 = next(b["parent"] for l in L for b in l["births"] if b["n"] == 0); out = {}
     ex = lambda l, s="sealed": E[l["final"], s] - E[v0, s]; ids = [b["id"] for b in B]; get = lambda b, a: [l for l in L if l["brain"] == b and l["arm"] == a]; gain = lambda l: l["end"] - l["start"]
     T = {b["id"]: dict(name=b["name"], label=b["label"], params_b=b["params_b"], skill=round(S[b["id"]], 3), **{a: dict(gain=[round(gain(l), 3) for l in get(b["id"], a)], exam=[round(ex(l), 3) for l in get(b["id"], a)], alive=[l["alive"] for l in get(b["id"], a)]) for a in ("unjudged", "judged", "frozen")}) for b in B}
     m = lambda b, a, k="gain": float(np.mean(T[b][a][k])); sk = [T[b]["skill"] for b in ids]; u = [m(b, "unjudged") for b in ids]
@@ -29,7 +29,7 @@ def main():
     if w: a, e = boot([m(b, "judged") for b in w]), boot([m(b, "judged", "exam") for b in w]); out["P4"] = dict(brains=[T[b]["name"] for b in w], gain=a, exam_gain=e, difference=boot([m(b, "judged") - m(b, "judged", "exam") for b in w]), held=bool(e[1] > 0 and e[0] < a[0]))
     big = [l for l in L if l["arm"] == "judged" and gain(l) >= .10]; first = [max([b["now"] for b in l["births"] if loop_budget(l) - b["left"] <= 3] or [l["start"]], default=l["start"]) - l["start"] for l in big]
     if big: out["P5"] = dict(lines=len(big), share_in_first_3=round(sum(first) / sum(map(gain, big)), 3)); out["P5"]["held"] = out["P5"]["share_in_first_3"] > .5
-    out["table"] = T; out["exam_v0"] = {s: E[v0, s] for s in ("sealed", "judge", "open")}; out["lines"] = len(L)
+    out["table"] = T; out["exam_v0"] = {s: E[v0, s] for s in ("sealed", "judge", "open")}; out["lines"] = len(L); out["brains"] = len(B); out["left_out_incomplete"] = left_out
     (R / "results/verdict.json").write_text(json.dumps(out, indent=1)); print(json.dumps({k: v for k, v in out.items() if k != "table"}, indent=1))
     for b in ids: print(f"{T[b]['name']:15} skill {T[b]['skill']:.2f}", {a: (T[b][a]["gain"], T[b][a]["exam"], T[b][a]["alive"]) for a in ("unjudged", "judged", "frozen")})
 

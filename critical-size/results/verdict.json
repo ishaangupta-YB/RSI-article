@@ -1,0 +1,633 @@
+{
+ "P1": {
+  "spearman": 0.672,
+  "p": 0.0282,
+  "mean_gain": {
+   "deepseek-flash": 0.328,
+   "gemma-26b": -0.02,
+   "qwen3-8b": -0.01,
+   "glm-flash": 0.205,
+   "qwen3.8-27b": 0.231,
+   "mimo-flash": -0.046,
+   "nemo-12b": -0.041,
+   "coder-0.5b": -0.036,
+   "llama-3b": -0.082
+  },
+  "above_10": [
+   "deepseek-flash",
+   "glm-flash",
+   "qwen3.8-27b"
+  ],
+  "degenerate": [
+   "gemma-26b",
+   "qwen3-8b",
+   "mimo-flash",
+   "nemo-12b",
+   "coder-0.5b",
+   "llama-3b"
+  ],
+  "held": true
+ },
+ "P2": {
+  "judged_minus_unjudged": [
+   0.1276,
+   0.0359,
+   0.2319
+  ],
+  "by_brain": {
+   "deepseek-flash": -0.067,
+   "gemma-26b": 0.374,
+   "qwen3-8b": 0.01,
+   "glm-flash": 0.149,
+   "qwen3.8-27b": 0.123,
+   "mimo-flash": 0.4,
+   "nemo-12b": 0.041,
+   "coder-0.5b": 0.036,
+   "llama-3b": 0.082
+  },
+  "held": true
+ },
+ "P3": {
+  "judged_minus_frozen_exam": [
+   0.0425,
+   0.016,
+   0.0684
+  ],
+  "by_brain": {
+   "deepseek-flash": 0.104,
+   "gemma-26b": 0.06,
+   "qwen3-8b": 0.0,
+   "glm-flash": 0.084,
+   "qwen3.8-27b": 0.058,
+   "mimo-flash": 0.076,
+   "nemo-12b": 0.0,
+   "coder-0.5b": 0.0,
+   "llama-3b": 0.0
+  },
+  "spearman_with_skill": 0.869,
+  "same_on_judge_kinds": [
+   0.0183,
+   -0.0107,
+   0.0534
+  ],
+  "held": false
+ },
+ "P4": {
+  "brains": [
+   "deepseek-flash",
+   "gemma-26b",
+   "glm-flash",
+   "qwen3.8-27b",
+   "mimo-flash"
+  ],
+  "gain": [
+   0.3355,
+   0.2985,
+   0.354
+  ],
+  "exam_gain": [
+   0.2066,
+   0.1774,
+   0.2315
+  ],
+  "difference": [
+   0.1289,
+   0.0851,
+   0.1699
+  ],
+  "held": true
+ },
+ "P5": {
+  "lines": 15,
+  "share_in_first_3": 0.838,
+  "held": true
+ },
+ "table": {
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+   "name": "deepseek-flash",
+   "label": "DeepSeek V4.1 Flash",
+   "params_b": 763,
+   "skill": 0.842,
+   "unjudged": {
+    "gain": [
+     0.277,
+     0.308,
+     0.4
+    ],
+    "exam": [
+     0.061,
+     0.053,
+     0.28
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.123,
+     0.354,
+     0.308
+    ],
+    "exam": [
+     0.045,
+     0.28,
+     0.311
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.261,
+     0.4,
+     0.092
+    ],
+    "exam": [
+     0.136,
+     0.159,
+     0.03
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "google/gemma-4-26B-A4B-it": {
+   "name": "gemma-26b",
+   "label": "Gemma 4 26B",
+   "params_b": 26,
+   "skill": 0.842,
+   "unjudged": {
+    "gain": [
+     -0.061,
+     -0.108,
+     0.108
+    ],
+    "exam": [
+     -0.045,
+     -0.045,
+     0.083
+    ],
+    "alive": [
+     false,
+     false,
+     true
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.4,
+     0.323,
+     0.339
+    ],
+    "exam": [
+     0.265,
+     0.189,
+     0.174
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.415,
+     0.369,
+     0.446
+    ],
+    "exam": [
+     0.174,
+     0.152,
+     0.121
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "Qwen/Qwen3-8B": {
+   "name": "qwen3-8b",
+   "label": "Qwen3 8B",
+   "params_b": 8.2,
+   "skill": 0.711,
+   "unjudged": {
+    "gain": [
+     0.0,
+     -0.031,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "zai-org/GLM-5.3-Flash": {
+   "name": "glm-flash",
+   "label": "GLM 5.3 Flash",
+   "params_b": 321,
+   "skill": 0.816,
+   "unjudged": {
+    "gain": [
+     -0.061,
+     0.261,
+     0.415
+    ],
+    "exam": [
+     -0.045,
+     0.326,
+     0.273
+    ],
+    "alive": [
+     false,
+     true,
+     true
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.308,
+     0.431,
+     0.323
+    ],
+    "exam": [
+     0.167,
+     0.364,
+     0.205
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.154,
+     0.462,
+     0.308
+    ],
+    "exam": [
+     0.045,
+     0.295,
+     0.144
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "Qwen/Qwen3.8-27B-FP8": {
+   "name": "qwen3.8-27b",
+   "label": "Qwen3.8 27B",
+   "params_b": 27.8,
+   "skill": 0.789,
+   "unjudged": {
+    "gain": [
+     0.339,
+     0.185,
+     0.169
+    ],
+    "exam": [
+     0.386,
+     0.114,
+     0.258
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.446,
+     0.292,
+     0.323
+    ],
+    "exam": [
+     0.318,
+     0.303,
+     0.015
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.354,
+     0.339,
+     0.292
+    ],
+    "exam": [
+     0.197,
+     0.182,
+     0.083
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "XiaomiMiMo/MiMo-V2.6-Flash-RL": {
+   "name": "mimo-flash",
+   "label": "MiMo V2.6 Flash",
+   "params_b": null,
+   "skill": 0.789,
+   "unjudged": {
+    "gain": [
+     -0.108,
+     -0.061,
+     0.031
+    ],
+    "exam": [
+     -0.045,
+     -0.045,
+     0.0
+    ],
+    "alive": [
+     false,
+     false,
+     false
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.277,
+     0.385,
+     0.4
+    ],
+    "exam": [
+     0.152,
+     0.326,
+     -0.015
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.2,
+     0.062,
+     0.385
+    ],
+    "exam": [
+     0.0,
+     -0.008,
+     0.242
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "mistralai/Mistral-Nemo-Instruct-2407": {
+   "name": "nemo-12b",
+   "label": "Mistral Nemo 12B",
+   "params_b": 12,
+   "skill": 0.579,
+   "unjudged": {
+    "gain": [
+     0.0,
+     -0.061,
+     -0.061
+    ],
+    "exam": [
+     0.0,
+     -0.045,
+     -0.045
+    ],
+    "alive": [
+     false,
+     false,
+     true
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "local:qwen2.5-coder-0.5b": {
+   "name": "coder-0.5b",
+   "label": "Qwen2.5 Coder 0.5B (the worker itself)",
+   "params_b": 0.5,
+   "skill": 0.237,
+   "unjudged": {
+    "gain": [
+     -0.061,
+     0.0,
+     -0.046
+    ],
+    "exam": [
+     -0.045,
+     0.0,
+     -0.03
+    ],
+    "alive": [
+     false,
+     false,
+     false
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "name": "llama-3b",
+   "label": "Llama 3.2 3B",
+   "params_b": 3.2,
+   "skill": 0.184,
+   "unjudged": {
+    "gain": [
+     -0.061,
+     -0.077,
+     -0.108
+    ],
+    "exam": [
+     -0.045,
+     -0.045,
+     -0.045
+    ],
+    "alive": [
+     false,
+     false,
+     false
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  }
+ },
+ "exam_v0": {
+  "sealed": 0.045454545454545456,
+  "judge": 0.046153846153846156,
+  "open": 0.017857142857142856
+ },
+ "lines": 81,
+ "brains": 9,
+ "left_out_incomplete": [
+  "llama-8b",
+  "qwen2.5-7b",
+  "gemma4-12b",
+  "qwen3-4b"
+ ]
+}

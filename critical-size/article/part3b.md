@@ -1,0 +1,38 @@
+### Is recursion itself worth anything?
+
+This is the question the whole field argues about, and the reason for the frozen runs. In them the agent improves, but my original `improve()` does all the rewriting for ever. In the recursive runs each new version writes the next. The gap between the two is what recursion adds.
+
+I predicted that it adds nothing. [The strictest study I know](https://arxiv.org/abs/2612.04773) had found that, and so had my own warm-up project.
+
+On the judge's kinds of tasks I looked right. The gap was @@rec_judge@@ points. Then I opened the sealed exam, and there the recursive agents were ahead for all five brains above the line, by @@rec_min@@ to @@rec_max@@ points. By the rule I had written down beforehand, my prediction failed.
+
+I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test that counts lines gives odds of about 1 in 15 that this is luck. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
+
+@@FRESH@@
+
+One detail stays with me either way. Most of the improved agents did change their own `improve()`, and they mostly changed its wording. They were also given a real tool for the job, a practice test for their children before release. In @@births@@ births it was used @@trials@@ times, all by GLM. If recursion pays only a little here, that may be because the agents hardly tried.
+
+### Does it take off?
+
+No. @@first1@@ of everything the improved agents gained came from the very first rewrite, and @@first3@@ from the first three. After that they mostly shuffled things around.
+
+Von Neumann's sentence has two halves. Below the critical size the process is degenerative, and I saw that clearly. Above it the process "can become explosive", and I did not see that at all. It jumped once and stopped.
+
+I think the reason is visible in the code. The agents had one great idea to find. Once they had it, the next improvement would have needed a better worker, and the worker was the one thing they were not allowed to touch.
+
+@@LONG@@
+
+### The scorecard
+
+I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION.md) before the main run.
+
+| Prediction | Result |
+|---|---|
+| Without a judge, stronger brains gain more, and weak ones lose or die out | Right. Rank correlation @@p1_r@@ |
+| A judge helps on average | Right. It is worth @@p2@@ points, 95% interval @@p2_lo@@ to @@p2_hi@@ |
+| Recursion adds nothing on the sealed exam | Wrong by my own rule. It added @@p3@@ points, 95% interval @@p3_lo@@ to @@p3_hi@@ |
+| Gains carry over to sealed kinds, but shrink | Right. @@p4_gain@@ points on the judge's kinds, @@p4_exam@@ on the sealed ones |
+| Most of the gain comes early | Right. @@p5@@ in the first three of eight calls |
+| Skill predicts the gain better than size does | Right so far, over @@pA_n@@ brains |
+
+Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host four small ones myself in compressed form. @@incomplete@@ Everything I changed is dated, and I kept the discarded data.

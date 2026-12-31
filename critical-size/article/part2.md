@@ -6,7 +6,7 @@ The question is von Neumann's. Does each version build something worse than itse
 
 ### The seed
 
-The agent is one Python file of about 40 lines, and I wrote version 0 by hand. It has two functions.
+The agent is one Python file of about 40 lines, and version 0 was written by hand. It has two functions.
 
 - `solve(task, env)` answers a question. My version just passes the question to a language model and returns whatever comes back.
 - `improve(source, report, env)` writes the next version. It shows a language model the whole file, the current score and a few tasks the agent got wrong, and asks for a better file.
@@ -15,9 +15,9 @@ The agent is one Python file of about 40 lines, and I wrote version 0 by hand. I
 
 Two different models do the work, and both are frozen for the whole experiment.
 
-**The worker** answers the tasks. It is Qwen2.5 Coder with half a billion parameters, small enough for a phone, and it is not clever. Asked directly, it gets about one question in ten right. It stays the same in every run, so when the score goes up, the only possible reason is that the agent's code got better.
+**The worker** answers the tasks. It is Qwen2.5 Coder with half a billion parameters, small enough for a phone, and it is not clever. Asked directly, it gets fewer than one question in ten right. It stays the same in every run, so when the score goes up, the only possible reason is that the agent's code got better.
 
-**The brain** does the rewriting. This is the part I vary. I used 13 of them, from that same half-billion model up to DeepSeek V4.1 Flash with 763 billion parameters. Every brain starts from the identical seed and gets the same instructions and the same settings.
+**The brain** does the rewriting. This is the part I vary. The main run has 13 of them, from that same half-billion model up to DeepSeek V4.1 Flash with 763 billion parameters, and a follow-up adds more. Every brain starts from the identical seed and gets the same instructions and the same settings.
 
 Every line of descent gets eight calls to its brain. Eight thoughts, and that is its whole life.
 

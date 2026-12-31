@@ -1,0 +1,66 @@
+# Critical size: how smart must a model be before its agent can improve itself?
+
+A small LLM agent owns its source code. It can rewrite all of it, including the function that does the rewriting. A person wrote version 0 (`seed/agent.py`, 36 lines). After that nobody helps.
+
+The agent answers puzzles with a frozen half-billion-parameter model, the **worker**. It rewrites itself with a second model, the **brain**, which is what this project varies, from 0.5 to 763 billion parameters.
+The question goes back to John von Neumann, who argued in 1949 that machines which build machines have a "critical size". Below it each one builds something worse than itself. Above it things can take off.
+
+The write-up is in `article/`. Open `article/page/index.html` for the version with figures.
+
+## What came out
+
+The current numbers are always in `results/facts.json`, `results/verdict.json` and `results/verdict_more.json`.
+
+- **There is a line.** With a judge that only accepts better children, no agent of a weaker brain gained anything. Every agent of a stronger brain gained 12 points or more on kinds of tasks it never saw.
+- **It is a cliff.** All brains above the line solve at least 79% of the tasks alone, all below at most 71%. Above it, more parameters bought nothing extra.
+- **One idea explains it.** "Let the worker write a program, then run it." No child without that idea ever solved more than 12% of the hidden tasks (`experiments/ideas.py`, exploratory).
+- **Without a judge** agents of weak brains decay or die out, and so do some of the capable ones.
+- **It does not take off.** Most of the gain comes from the first rewrite.
+- **Recursion** beat a fixed rewriter on the sealed exam in the main run, against my prediction. A fresh test with 60 new lines decides whether that was luck (`PREREGISTRATION_3.md`, `results/verdict_recursion.json` once it is done).
+
+## How it works
+
+| Part | File |
+|---|---|
+| The agent a person wrote | `seed/agent.py` |
+| Tasks, split by kind into open, judge and sealed | `lab/tasks.py` |
+| The jail for model-written code, tool limits, the tool description | `lab/jail.py`, `lab/inmate.py` |
+| One family line, with or without a judge | `lab/loop.py` |
+| Worker and brain clients, cache, ledger | `lab/models.py` |
+| Worker servers on this machine or in E2B sandboxes | `lab/fleet.py` |
+
+Three ways of living: `unjudged` (every child replaces its parent), `judged` (only better ones do), `frozen` (judged, but the seed's `improve()` does all the rewriting).
+
+## Run it
+
+```bash
+pip install numpy scipy e2b reasoning-gym pytest
+```
+```bash
+python -m pytest -q tests
+```
+
+You need Linux with root rights for the jail (`unshare`, `setpriv`), at least one llama.cpp server with Qwen2.5-Coder-0.5B-Instruct Q8_0, and an API with the brains. List worker addresses in `/tmp/critical-size-pool.extra`
+or start sandboxes with `python lab/fleet.py keep 8` (needs `SANDBOX_KEY`). The Sybil API used here was free until 1 January 2027. Any OpenAI-compatible API works after a change of the address in `lab/models.py`.
+
+| Step | Script | Result |
+|---|---|---|
+| Main run and follow-up A | `experiments/sweep.py` | `lines*.jsonl`, `*.trace.jsonl`, `versions/` |
+| Skill of each brain | `experiments/skill.py` | `skill.jsonl` |
+| Sealed final exam | `experiments/exam.py` | `exam.jsonl` |
+| Score the predictions | `experiments/analyze.py`, `analyze_more.py`, `analyze_recursion.py` | `verdict*.json` |
+| Which children had the idea, what outputs they lose (exploratory) | `experiments/ideas.py`, `one_line.py` | `ideas.json`, `one_line.json` |
+| Numbers quoted in the article | `experiments/facts.py` | `facts.json` |
+| Graded worker programs for SFT or GRPO | `experiments/harvest.py` | `worker_training_data.jsonl` |
+
+## What to know before you trust it
+
+- One worker, one task library, one tool description. Where the line sits will move with all three. The tool description even hints at the winning idea.
+- Three lines per brain and way of living in the main run. The skill scores rest on 38 tasks each.
+- "Above the line" is defined by the result, so comparisons inside that group are descriptive.
+- The provider was free but unreliable. Runs were stopped and resumed, some brains were replaced because they were switched off, and four small ones ran on my own servers in 4 or 8 bits. All of it is dated in the two amendments of
+  `PREREGISTRATION.md` and in `PREREGISTRATION_2.md`. Discarded data are in `results/pilot/`.
+- The worker gives slightly different answers on different processors. Each question is asked once and cached, so comparisons inside a run are fair, but a rerun will differ by a task here and there.
+- Every prompt and reply of every brain is in the `*.ledger.jsonl` files, and every version of every agent is in `results/versions/`.
+
+An AI system wrote most of this code, ran the experiments and drafted the texts, under the direction of the author.
