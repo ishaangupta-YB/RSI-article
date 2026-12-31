@@ -42,6 +42,8 @@ I also tested the brains themselves. Each one got 38 fresh tasks and wrote one p
 
 Every brain that improved its agent solves at least @@skill_above_min@@ of the tasks alone. Every brain that didn't solves at most @@skill_below_max@@. Von Neumann's critical size, for this agent and these tasks, lies somewhere in that gap.
 
+One dot looks odd. Llama 3.1 8B solves nothing alone. It can write the programs, but it makes them print "The final answer is 42" where the task asks for 42, and my grader takes only the bare answer. So I graded every recorded program again and forgave the extra words. Llama 3.1 8B goes from 0% to @@l8_soft@@ and Llama 3.2 3B from @@l3@@ to @@l3_soft@@. No other brain changes, and the line stays where it was.
+
 What surprises me is the shape. Qwen3 8B solves @@q8@@ of the tasks alone. It can write exactly the kind of program its agent needs. In @@q8_of@@ births it never told its agent to do that, and its agent gained nothing. Skill rises gradually from brain to brain. The ability to improve does not. It is absent, and then it is there.
 
 Skill also places the line better than size does. Nemotron has more parameters than Gemma 4 26B and sits below it on both counts.

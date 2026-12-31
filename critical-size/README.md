@@ -12,11 +12,11 @@ The write-up is in `article/`. Open `article/page/index.html` for the version wi
 The current numbers are always in `results/facts.json`, `results/verdict.json` and `results/verdict_more.json`.
 
 - **There is a line.** With a judge that only accepts better children, no agent of a weaker brain gained anything. Every agent of a stronger brain gained 12 points or more on kinds of tasks it never saw.
-- **It is a cliff.** All brains above the line solve at least 79% of the tasks alone, all below at most 71%. Above it, more parameters bought nothing extra.
+- **It is a cliff.** All brains above the line solve at least 79% of the tasks alone, all below at most 71%. That stays true if the grader forgives extra words around the answer (`results/skill_lenient.json`). Above it, more parameters bought nothing extra.
 - **One idea explains it.** "Let the worker write a program, then run it." No child without that idea ever solved more than 12% of the hidden tasks (`experiments/ideas.py`, exploratory).
 - **Without a judge** agents of weak brains decay or die out, and so do some of the capable ones.
 - **It does not take off.** Most of the gain comes from the first rewrite.
-- **Recursion** was not shown to pay. It beat a fixed rewriter by about 4 points on the sealed exam in the main run, and by -0.2 points (95% interval -4.0 to +3.6) in a fresh test with 60 new lines (`PREREGISTRATION_3.md`, `results/verdict_recursion.json`). All 60 of those lines did improve the agent.
+- **Recursion** was not shown to pay. It beat a fixed rewriter by about 3 points on the sealed exam in the main run, and by -0.2 points (95% interval -4.0 to +3.6) in a fresh test with 60 new lines (`PREREGISTRATION_3.md`, `results/verdict_recursion.json`). All 60 of those lines did improve the agent. Rewriters taken from improved agents also did no better than the original one, -0.3 points over 144 tries (`experiments/improver.py`).
 
 ## How it works
 
@@ -50,6 +50,7 @@ or start sandboxes with `python lab/fleet.py keep 8` (needs `SANDBOX_KEY`). The 
 | Sealed final exam | `experiments/exam.py` | `exam.jsonl` |
 | Score the predictions | `experiments/analyze.py`, `analyze_more.py`, `analyze_recursion.py` | `verdict*.json` |
 | Which children had the idea, what outputs they lose (exploratory) | `experiments/ideas.py`, `one_line.py` | `ideas.json`, `one_line.json` |
+| Skill test graded with a more forgiving format rule (exploratory) | `experiments/skill_lenient.py` | `skill_lenient.json` |
 | Numbers quoted in the article | `experiments/facts.py` | `facts.json` |
 | Graded worker programs for SFT or GRPO | `experiments/harvest.py` | `worker_training_data.jsonl` |
 
@@ -58,7 +59,7 @@ or start sandboxes with `python lab/fleet.py keep 8` (needs `SANDBOX_KEY`). The 
 - One worker, one task library, one tool description. Where the line sits will move with all three. The tool description even hints at the winning idea.
 - Three lines per brain and way of living in the main run. The skill scores rest on 38 tasks each.
 - "Above the line" is defined by the result, so comparisons inside that group are descriptive.
-- The provider was free but unreliable. Runs were stopped and resumed, some brains were replaced because they were switched off, and four small ones ran on my own servers in 4 or 8 bits. All of it is dated in the two amendments of
+- The provider was free but unreliable. Runs were stopped and resumed, some brains were replaced because they were switched off, and seven small ones ran on my own servers, some only in part, in 4 or 8 bits. All of it is dated in the amendments of
   `PREREGISTRATION.md` and in `PREREGISTRATION_2.md`. Discarded data are in `results/pilot/`.
 - The worker gives slightly different answers on different processors. Each question is asked once and cached, so comparisons inside a run are fair, but a rerun will differ by a task here and there.
 - Every prompt and reply of every brain is in the `*.ledger.jsonl` files, and every version of every agent is in `results/versions/`.

@@ -8,3 +8,5 @@
 6/9 90.4m Qwen3-4B-Instruct-2507 judged 2 0.0615 -> 0.0615 alive ['same', 'same', 'failed check', 'same', 'same', 'same', 'same', 'same'] small 487 hits 4187
 7/9 92.3m Qwen3-4B-Instruct-2507 judged 0 0.0769 -> 0.0769 alive ['failed check', 'same', 'same', 'same', 'same', 'worse', 'same', 'failed check'] small 487 hits 4266
 8/9 92.9m Qwen3-4B-Instruct-2507 unjudged 1 0.1231 -> 0.0 DEAD ['same', 'same', 'same', 'same', 'worse'] small 487 hits 4266
+9/9 105.8m Qwen3-4B-Instruct-2507 frozen 0 0.0769 -> 0.0769 alive ['same', 'same', 'failed check', 'failed check', 'same', 'same', 'same', 'worse'] small 527 hits 4266
+qwen3-4b 0.579 errors 0

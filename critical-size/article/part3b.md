@@ -14,6 +14,8 @@ One detail may explain it. Most of the improved agents did change their own `imp
 
 There was a more direct way to ask. I took the rewriting code out of nine improved agents, three each from DeepSeek, GLM and Gemma 4 26B, and set it against the rewriting code I wrote on day one. Both got the same parents, the same brain and the same tasks, 144 tries in all. Children of the evolved rewriters solved @@c_evo@@ of the judge's tasks and children of mine solved @@c_seed@@. The difference is @@c_gap@@ points, with a 95% interval from @@c_lo@@ to @@c_hi@@. The agents had become much better solvers and not measurably better rewriters. I had predicted that, and it is the most direct reason I have for why recursion did not pay.
 
+{{fig:improver|Did rewriting make a better rewriter?|Average score of the children on the judge's tasks, 12 tries per dot, 95% intervals. The evolved code looks better with DeepSeek and GLM and worse with Gemma. All six pairs of intervals overlap, and it evens out overall.}}
+
 ### Does it take off?
 
 No. @@first1@@ of everything the improved agents gained came from the very first rewrite, and @@first3@@ from the first three. After that they mostly shuffled things around.
@@ -35,7 +37,7 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 | Recursion adds nothing on the sealed exam | Wrong by my own rule in the main run, @@p3@@ points, 95% interval @@p3_lo@@ to @@p3_hi@@ |
 | Gains carry over to sealed kinds, but shrink | Right. @@p4_gain@@ points on the judge's kinds, @@p4_exam@@ on the sealed ones |
 | Most of the gain comes early | Right. @@p5@@ in the first three of eight calls |
-| Skill predicts the gain better than size does | Right so far, over @@pA_n@@ brains |
+| Skill predicts the gain better than size does | Right, but not by much. Rank correlation @@pA_s@@ for skill and @@pA_z@@ for size, over @@pA_n@@ brains |
 | Evolved rewriters do no better than the one I wrote | Right. @@c_gap@@ points, 95% interval @@c_lo@@ to @@c_hi@@ |
 | My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 

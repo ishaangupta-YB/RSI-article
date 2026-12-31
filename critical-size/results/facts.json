@@ -1,68 +1,68 @@
 {
- "births": 845,
- "lines_finished": 109,
- "brains_with_finished_lines": 16,
+ "births": 956,
+ "lines_finished": 130,
+ "brains_with_finished_lines": 18,
  "brains_with_births": 18,
- "versions": 772,
+ "versions": 882,
  "below_unjudged": {
-  "lines": 23,
-  "brains": 10,
-  "dead": 14,
-  "mean_gain": -4.9,
+  "lines": 29,
+  "brains": 11,
+  "dead": 18,
+  "mean_gain": -5.3,
   "min": -12.3,
   "max": 0.0,
   "gained_10": 0,
-  "lost": 16,
-  "start": 7.6,
+  "lost": 20,
+  "start": 8.0,
   "end": 2.7
  },
  "below_judged": {
-  "lines": 20,
-  "brains": 7,
+  "lines": 27,
+  "brains": 9,
   "dead": 0,
   "mean_gain": 0.0,
   "min": 0.0,
   "max": 0.0,
   "gained_10": 0,
   "lost": 0,
-  "start": 8.0,
-  "end": 8.0
+  "start": 8.1,
+  "end": 8.1
  },
  "below_frozen": {
-  "lines": 15,
-  "brains": 5,
+  "lines": 21,
+  "brains": 7,
   "dead": 0,
-  "mean_gain": 0.2,
+  "mean_gain": 0.1,
   "min": 0.0,
   "max": 3.1,
   "gained_10": 0,
   "lost": 0,
-  "start": 7.9,
-  "end": 8.1
+  "start": 8.1,
+  "end": 8.2
  },
  "above_unjudged": {
-  "lines": 18,
-  "brains": 6,
-  "dead": 6,
-  "mean_gain": 14.8,
-  "min": -10.8,
+  "lines": 19,
+  "brains": 7,
+  "dead": 7,
+  "mean_gain": 13.4,
+  "min": -12.3,
   "max": 41.5,
   "gained_10": 11,
-  "lost": 6,
-  "start": 7.8,
-  "end": 22.6
+  "lost": 7,
+  "start": 8.0,
+  "end": 21.4
  },
  "above_judged": {
-  "lines": 18,
-  "brains": 6,
+  "lines": 19,
+  "brains": 7,
   "dead": 0,
-  "mean_gain": 34.8,
+  "mean_gain": 34.3,
   "min": 12.3,
   "max": 46.2,
-  "gained_10": 18,
+  "gained_10": 19,
   "lost": 0,
-  "start": 7.8,
-  "end": 42.6
+  "start": 7.7,
+  "end": 42.0
  },
  "above_frozen": {
   "lines": 15,
@@ -303,25 +303,31 @@
    }
   },
   "qwen2.5-7b": {
-   "skill": null,
+   "skill": 39.5,
    "unjudged": {
     "gain": [
-     -7.7
+     -7.7,
+     0.0,
+     0.0
     ],
-    "mean": -7.7,
+    "mean": -2.6,
     "dead": 1,
     "exam": [
-     0.0
+     0.0,
+     4.5,
+     4.5
     ]
    },
    "judged": {
     "gain": [
+     0.0,
      0.0,
      0.0
     ],
     "mean": 0.0,
     "dead": 0,
     "exam": [
+     4.5,
      4.5,
      4.5
     ]
@@ -521,18 +527,93 @@
     ]
    }
   },
+  "qwen3-4b": {
+   "skill": 57.9,
+   "unjudged": {
+    "gain": [
+     -6.2,
+     -7.7,
+     -12.3
+    ],
+    "mean": -8.7,
+    "dead": 3,
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "dead": 0,
+    "exam": [
+     4.5,
+     4.5,
+     4.5
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "dead": 0,
+    "exam": [
+     4.5,
+     4.5,
+     4.5
+    ]
+   }
+  },
   "llama-3b": {
    "skill": 18.4,
    "unjudged": {
     "gain": [
      -6.2,
-     -7.7
+     -7.7,
+     -12.3
     ],
-    "mean": -6.9,
-    "dead": 2,
+    "mean": -8.7,
+    "dead": 3,
     "exam": [
      0.0,
+     0.0,
      0.0
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "dead": 0,
+    "exam": [
+     4.5,
+     4.5,
+     4.5
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.0,
+    "dead": 0,
+    "exam": [
+     4.5,
+     4.5,
+     4.5
     ]
    }
   },
@@ -590,6 +671,29 @@
     "dead": 1,
     "exam": [
      0.0
+    ]
+   }
+  },
+  "qwen3.5-35b": {
+   "skill": null,
+   "unjudged": {
+    "gain": [
+     -12.3
+    ],
+    "mean": -12.3,
+    "dead": 1,
+    "exam": [
+     0.0
+    ]
+   },
+   "judged": {
+    "gain": [
+     26.2
+    ],
+    "mean": 26.2,
+    "dead": 0,
+    "exam": [
+     24.2
     ]
    }
   },
@@ -666,8 +770,8 @@
    "judge": 49.2
   },
   "above_judged_mean": {
-   "sealed": 24.7,
-   "judge": 42.1
+   "sealed": 24.6,
+   "judge": 41.9
   },
   "best_sealed": [
    43.2,
@@ -677,40 +781,40 @@
    "4375ce36d1"
   ],
   "families": {
-   "basic_arithmetic": 65.4,
-   "pool_matrix": 0.3,
+   "basic_arithmetic": 66.4,
+   "pool_matrix": 0.2,
    "binary_matrix": 0.0,
    "manipulate_matrix": 0.5,
-   "chain_sum": 58.8,
-   "largest_island": 15.4,
-   "simple_equations": 17.2,
-   "decimal_arithmetic": 29.8,
+   "chain_sum": 60.0,
+   "largest_island": 15.2,
+   "simple_equations": 16.7,
+   "decimal_arithmetic": 30.1,
    "complex_arithmetic": 1.5,
    "rotate_matrix": 0.0,
-   "products": 47.0
+   "products": 46.1
   }
  },
- "share_of_gain_in_first_3_calls": 0.855,
- "share_in_first_call": 0.641,
+ "share_of_gain_in_first_3_calls": 0.84,
+ "share_in_first_call": 0.616,
  "births_with_a_trial": 4,
  "brains_that_used_trials": [
   "glm-flash"
  ],
  "ideas": {
-  "children_with_idea": 376,
-  "mean_score_with": 0.301,
-  "children_without": 272,
-  "mean_score_without": 0.063,
+  "children_with_idea": 385,
+  "mean_score_with": 0.298,
+  "children_without": 339,
+  "mean_score_without": 0.066,
   "best_without": 0.1231,
   "above_20_without": 0,
-  "below_10_with": 55
+  "below_10_with": 59
  },
  "own_share_of_calls": {
-  "improver.ledger.jsonl": 0,
-  "lines.ledger.jsonl": 861,
-  "lines_long.ledger.jsonl": 38,
-  "lines_more.ledger.jsonl": 218,
+  "improver.ledger.jsonl": 144,
+  "lines.ledger.jsonl": 962,
+  "lines_long.ledger.jsonl": 53,
+  "lines_more.ledger.jsonl": 228,
   "lines_recursion.ledger.jsonl": 499,
-  "skill.ledger.jsonl": 519
+  "skill.ledger.jsonl": 595
  }
 }

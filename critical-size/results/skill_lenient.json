@@ -1,0 +1,92 @@
+{
+ "qwen3-8b": {
+  "recorded": 0.711,
+  "strict": 0.711,
+  "lenient": 0.711,
+  "missing": 0
+ },
+ "gemma-26b": {
+  "recorded": 0.842,
+  "strict": 0.842,
+  "lenient": 0.842,
+  "missing": 0
+ },
+ "glm-flash": {
+  "recorded": 0.816,
+  "strict": 0.816,
+  "lenient": 0.816,
+  "missing": 0
+ },
+ "deepseek-flash": {
+  "recorded": 0.842,
+  "strict": 0.842,
+  "lenient": 0.842,
+  "missing": 0
+ },
+ "qwen3.8-27b": {
+  "recorded": 0.789,
+  "strict": 0.789,
+  "lenient": 0.789,
+  "missing": 0
+ },
+ "mimo-flash": {
+  "recorded": 0.789,
+  "strict": 0.789,
+  "lenient": 0.789,
+  "missing": 0
+ },
+ "nemotron-30b": {
+  "recorded": 0.711,
+  "strict": 0.711,
+  "lenient": 0.711,
+  "missing": 0
+ },
+ "nemo-12b": {
+  "recorded": 0.579,
+  "strict": 0.579,
+  "lenient": 0.579,
+  "missing": 0
+ },
+ "gemma4-31b": {
+  "recorded": 0.895,
+  "strict": 0.895,
+  "lenient": 0.895,
+  "missing": 0
+ },
+ "coder-0.5b": {
+  "recorded": 0.237,
+  "strict": 0.237,
+  "lenient": 0.237,
+  "missing": 0
+ },
+ "llama-3b": {
+  "recorded": 0.184,
+  "strict": 0.184,
+  "lenient": 0.316,
+  "missing": 0
+ },
+ "coder-7b": {
+  "recorded": 0.605,
+  "strict": 0.605,
+  "lenient": 0.605,
+  "missing": 0
+ },
+ "llama-8b": {
+  "recorded": 0.0,
+  "strict": 0.0,
+  "lenient": 0.658,
+  "missing": 0
+ },
+ "qwen2.5-7b": {
+  "recorded": 0.395,
+  "strict": 0.395,
+  "lenient": 0.395,
+  "missing": 0
+ },
+ "qwen3-4b": {
+  "recorded": 0.579,
+  "strict": 0.579,
+  "lenient": 0.579,
+  "missing": 0
+ }
+}
