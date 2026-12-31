@@ -81,3 +81,5 @@ BrokenPipeError: [Errno 32] Broken pipe
 34/38 50.1m MiMo-V2.6-Flash-RL judged 0 0.0769 -> 0.3231 alive ['better', 'same', 'same', 'same', 'same', 'better', 'same', 'same'] small 5191 hits 8323
 35/38 58.3m gemma-4-26B-A4B-it frozen 5 0.0769 -> 0.4769 alive ['failed check', 'same', 'better', 'same', 'better', 'same', 'worse', 'worse'] small 5652 hits 8480
 36/38 58.8m GLM-5.3-Flash judged 0 0.0769 -> 0.4154 alive ['same', 'failed check', 'better', 'better', 'same', 'worse', 'same', 'same'] small 5683 hits 8490
+37/38 61.2m MiMo-V2.6-Flash-RL frozen 1 0.1231 -> 0.4 alive ['better', 'worse', 'worse', 'same', 'same', 'failed check', 'same', 'same'] small 5795 hits 8511
+38/38 61.6m Qwen3.8-27B-FP8 judged 5 0.0769 -> 0.3538 alive ['worse', 'same', 'better', 'same', 'failed check', 'failed check', 'failed check', 'worse'] small 5840 hits 8524
