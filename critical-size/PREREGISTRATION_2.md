@@ -29,6 +29,6 @@ Thinking is switched off on my servers too. MiniCPM5 2B lost 15 births to the wa
 ## Third amendment, 31 December 2026, 13:40 UTC
 
 - When my paid server hours run out, the 24-call lines go on with the one worker on this machine. It is slower, so I raised the time limit per task from 15 to 60 minutes and the wait for one worker reply from
-  3 to 15 minutes. Otherwise slow hardware could count as a mistake of the agent. So far no scoring round had come near the old limits. The longest took four minutes.
+  3 to 15 minutes. Otherwise slow hardware could count as a mistake of the agent. No scoring round of these lines had come near the old limit. The longest took six minutes, queue included.
 - If the provider's free period ends before all 18 lines are done, B is reported with the number of finished, living and dead lines, separately for judged and unjudged. Dead lines finish first, so finished
   unjudged lines alone say nothing about how often lines die.
