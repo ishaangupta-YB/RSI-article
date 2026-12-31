@@ -15,3 +15,9 @@ per line, so 60 new lines. No line from the main run is used. If the provider be
 the two labels within each brain.
 
 **Prediction.** I expect the gap to shrink but stay above zero, and I give it an even chance that the interval excludes zero. If it includes zero, I will say that recursion was not shown to pay.
+
+## Amendment, 31 December 2026, 08:25 UTC, before the sealed exam was run
+
+The clock killed `improve()` in 2 of the 416 births so far while it was still waiting for the provider (see the third amendment of `PREREGISTRATION.md`). Both were in frozen lines, MiMo replicate 1 and Gemma replicate 5,
+so leaving them in would have favoured recursion. They and the 3 births after them are taken back, and the two lines go on from there. Design, measure and test are unchanged. I have seen the judge's scores of single
+births while watching the run, but no comparison of the two groups and no sealed score.

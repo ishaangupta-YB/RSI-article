@@ -43,3 +43,4 @@ BrokenPipeError: [Errno 32] Broken pipe
 19/60 141.4m GLM-5.3-Flash judged 3 0.0769 -> 0.5077 alive ['better', 'same', 'better', 'same', 'worse', 'same', 'same', 'worse'] small 25083 hits 14527
 20/60 142.3m DeepSeek-V4.1-Flash-1214 frozen 0 0.0769 -> 0.2154 alive ['better', 'worse', 'better', 'worse', 'same', 'same', 'same', 'same'] small 25168 hits 14587
 21/60 144.3m Qwen3.8-27B-FP8 judged 3 0.0769 -> 0.5231 alive ['better', 'better', 'same', 'worse', 'no child', 'better', 'same', 'worse'] small 25314 hits 14598
+22/60 152.2m MiMo-V2.6-Flash-RL judged 2 0.0923 -> 0.4154 alive ['worse', 'better', 'better', 'same', 'same', 'same', 'failed check', 'same'] small 25979 hits 14644

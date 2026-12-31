@@ -130,12 +130,12 @@ class Big:
         self.log(dict(tag=tag, brain=brain, error=err)); raise SystemError(f"brain unreachable: {err}")
 
     def own(self, brain, body, tag):
-        """A brain on our own servers. Four at a time on each."""
-        with self.lock: turn = self.mine.setdefault(brain, Turns(4 * len(json.loads(fleet.HOSTS.read_text())[brain]))); self.count[brain] = n = self.count.get(brain, -1) + 1
+        """A brain on our own servers. A server lives for an hour, so a request that loses its server is sent again to another."""
+        with self.lock: turn = self.mine.setdefault(brain, Turns(fleet.OWN[brain][1] * fleet.OWN[brain][2])); self.count[brain] = n = self.count.get(brain, -1) + 1
         with turn:
-            for a in range(20):
+            for a in range(120):
                 try:
-                    H = json.loads(fleet.HOSTS.read_text())[brain]; t = time.time(); d = _post(H[(n + a) % len(H)] + "/v1/chat/completions", dict(body, max_tokens=5000), 3600); c = d["choices"][0]; v = c["message"].get("content") or ""
+                    H = json.loads(fleet.HOSTS.read_text())[brain]; t = time.time(); d = _post(H[(n + a) % len(H)] + "/v1/chat/completions", dict(body, max_tokens=5000, chat_template_kwargs=self.OFF), 2400); c = d["choices"][0]; v = c["message"].get("content") or ""
                     self.log(dict(tag=tag, brain=brain, own=True, sec=round(time.time() - t, 1), tries=a + 1, usage=d.get("usage"), finish=c.get("finish_reason"), prompt=body["messages"][0]["content"], reply=v)); return v
                 except Exception as e: err = repr(e)[:200]; time.sleep(15)
         self.log(dict(tag=tag, brain=brain, error=err)); raise SystemError(f"brain unreachable: {err}")

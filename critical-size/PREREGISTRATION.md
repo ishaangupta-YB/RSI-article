@@ -57,3 +57,13 @@ The provider limits how often a free account may wake a sleeping model, and my a
   They are set aside in `results/pilot/mimo_glitch.trace.jsonl`, and the client now reads the answer from where it is.
 - Between about 03:00 and 03:10 UTC part of my worker servers dropped out. No score was recorded from a failed call, but to be safe every birth after 02:58:30 was discarded
   (`results/pilot/outage.trace.jsonl`) and its line went on from the birth before.
+
+## Third amendment, 31 December 2026, 08:25 UTC, before any birth it affects
+
+- **A fault of mine.** `improve()` had a wall limit of 3000 seconds, and waiting for a brain counted against it. When the provider was full or a server of mine had expired, the clock killed
+  `improve()` before the brain had answered, and I counted that as a rewrite that failed. 30 births were lost this way: 13 in the main run (Qwen3 4B and Qwen2.5 7B), 15 in the follow-up (MiniCPM5 2B)
+  and 2 in the recursion test. The limit is now ten hours. The CPU limit of 60 seconds stays, and that is what stops a runaway `improve()`.
+  `experiments/void.py` takes back each of these births and every later birth of the same line, 35 in all, by the clock alone. They are in `results/pilot/waited*`, and the lines go on from the birth before.
+- **An outage that did no harm.** Around 08:00 UTC my sandbox account reached its spending limit, and for a while only the worker server on this machine was left. Worker calls got slower but none failed.
+  I scored all 42 scored births since 07:50 again, and one earlier slow one (`experiments/rescore.py`). All 43 came out identical, so they stay. The outage at 03:00 was handled more strictly, without such a check.
+- **More brains on my own servers**, because they are still asleep at the provider: Gemma 4 12B in Google's own 4 bit build (QAT q4_0) for all its lines, and Llama 3.1 8B in 4 bits for the skill test only.

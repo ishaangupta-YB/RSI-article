@@ -15,6 +15,7 @@ RULES
 - Only the Python standard library is available. There is no network. Nothing is remembered between tasks."""
 QUEUE = threading.Lock()
 WALL = 900
+IMPROVE_WALL = 10 * 3600      # waiting for a brain is not the agent's fault. CPU time is what limits a runaway improve()
 GATE = threading.BoundedSemaphore(360)      # processes solving at the same time, over all jails
 
 
@@ -106,7 +107,7 @@ def improve(driver, target, rep, big, trial, budget):
             used["big"] += 1; return big(m["prompt"][:120000], m["temperature"])
         if op == "trial": used["trial"] += 1; return trial(m["source"], used["trial"])
         raise PermissionError(f"env.{op} works only inside solve()")
-    r = _run(dict(mode="improve", tasks=[], target=target, report=rep, doc=DOC, parallel=1, cpu=60, wall=3000), driver, h, wall=3100)
+    r = _run(dict(mode="improve", tasks=[], target=target, report=rep, doc=DOC, parallel=1, cpu=60, wall=IMPROVE_WALL), driver, h, wall=IMPROVE_WALL + 100)
     x = r.get(0, {"error": r.get("stderr") or "killed: too slow or crashed"}); return dict(out=x.get("out"), error=x.get("error"), **used)
 
 

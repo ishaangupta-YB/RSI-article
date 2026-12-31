@@ -20,3 +20,8 @@ The middling parent is the version with the median score among all first accepte
 The provider will not wake sleeping models for my account today. The list for A changed for that reason alone. Awake and added: Nemotron 3 Nano 30B, Qwen3.5 35B, Gemma 4 31B, Qwen3 VL 4B. Kept: Qwen3.5 9B.
 Hosted by myself: MiniCPM5 2B in 8 bits, Qwen2.5 Coder 7B in 4 bits. Dropped: Granite 3B and 30B, Coder 14B, Gemma 3 27B, Qwen3 30B. Granite 3B had three finished lines without
 a judge. They are set aside in `results/pilot/granite.jsonl`, and not analysed. No old large model is left, so A can show whether a new small brain does better than an old small one, but not whether an old large one keeps up.
+
+## Second amendment, 31 December 2026, 08:25 UTC
+
+Qwen3.5 9B (4 bits) and Qwen3 VL 4B (8 bits) now run on my own servers, because the provider keeps them asleep. The first 17 births of Qwen3.5 9B ran at the provider, so its lines are mixed.
+Thinking is switched off on my servers too. MiniCPM5 2B lost 15 births to the waiting fault described in the third amendment of `PREREGISTRATION.md`.

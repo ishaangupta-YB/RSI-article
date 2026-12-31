@@ -63,7 +63,7 @@ def keep(n, life=3000):
 
     def add():
         try: one()
-        except Exception as e: print("fleet:", repr(e)[:150], flush=True); time.sleep(20)
+        except Exception as e: print(time.strftime("%H:%M:%S", time.gmtime()), "fleet:", repr(e)[:150], flush=True); time.sleep(20)
         finally:
             with lock: coming[0] -= 1
 
@@ -90,28 +90,53 @@ def keep(n, life=3000):
 
 
 HOSTS = Path("/tmp/critical-size-hosts.json")
-OWN = {   # small brains that the provider has put to sleep. Open weights, served by ourselves in 8 or 4 bits
-    "meta-llama/Llama-3.2-3B-Instruct": ("unsloth/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf", 2),
-    "Qwen/Qwen3-4B-Instruct-2507": ("unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf", 3),
-    "Qwen/Qwen2.5-7B-Instruct": ("bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf", 1),
-    "meta-llama/Llama-3.1-8B-Instruct": ("bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf", 1),     # only for the skill test, its lines ran at the provider
-    "openbmb/MiniCPM5-2B": ("openbmb/MiniCPM5-2B-GGUF/resolve/main/MiniCPM5-2B-Q8_0.gguf", 1),
-    "Qwen/Qwen2.5-Coder-7B-Instruct": ("bartowski/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf", 1),
+OWN = {   # small brains that the provider has put to sleep. Open weights, served by ourselves in 8 or 4 bits. File, servers, requests at once on each
+    "meta-llama/Llama-3.2-3B-Instruct": ("unsloth/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf", 2, 4),
+    "Qwen/Qwen3-4B-Instruct-2507": ("unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf", 3, 4),
+    "Qwen/Qwen2.5-7B-Instruct": ("bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf", 1, 4),
+    "meta-llama/Llama-3.1-8B-Instruct": ("bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf", 1, 4),     # only for the skill test, its lines ran at the provider
+    "openbmb/MiniCPM5-2B": ("openbmb/MiniCPM5-2B-GGUF/resolve/main/MiniCPM5-2B-Q8_0.gguf", 1, 4),
+    "Qwen/Qwen2.5-Coder-7B-Instruct": ("bartowski/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf", 1, 4),
+    "google/gemma-4-12B-it": ("google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf", 4, 2),
+    "Qwen/Qwen3.5-9B": ("unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf", 2, 3),
+    "Qwen/Qwen3-VL-4B-Instruct": ("unsloth/Qwen3-VL-4B-Instruct-GGUF/resolve/main/Qwen3-VL-4B-Instruct-Q8_0.gguf", 2, 4),
 }
+WANT = Path("/tmp/critical-size-hosts.want")
 
 
-def host(only=()):
-    """Start servers for the brains in OWN and write their addresses to HOSTS. They live for one hour."""
+def _host(b):
     from e2b import Sandbox
-    def go(b):
-        s = Sandbox.create(NAME, api_key=os.environ["SANDBOX_KEY"], timeout=3600, metadata={"job": NAME, "brain": b})
-        _detach(s, f"curl -sL -o /home/user/m.gguf https://huggingface.co/{OWN[b][0]} && exec /srv/llama.cpp/build/bin/llama-server -m /home/user/m.gguf -c 32768 -np 4 -t 8 --jinja --cache-ram 0 --host 0.0.0.0 --port 8080 --no-webui")
-        u = f"https://{s.get_host(8080)}"; return b, u if ready(u, 200) else None
-    J = [b for b in OWN if not only or b in only for _ in range(OWN[b][1])]; H = json.loads(HOSTS.read_text()) if HOSTS.exists() and only else {}
-    for b in only: H[b] = []
-    with ThreadPoolExecutor(12) as ex:
-        for b, u in ex.map(go, J): H.setdefault(b, []).append(u) if u else print("failed", b)
-    HOSTS.write_text(json.dumps(H)); print({b: len(v) for b, v in H.items()})
+    f, _, n = OWN[b]; s = Sandbox.create(NAME, api_key=os.environ["SANDBOX_KEY"], timeout=3600, metadata={"job": NAME, "brain": b})
+    _detach(s, f"curl -sL -o /home/user/m.gguf https://huggingface.co/{f} && exec /srv/llama.cpp/build/bin/llama-server -m /home/user/m.gguf -c {8192 * n} -np {n} -t 8 --jinja --cache-ram 0 --host 0.0.0.0 --port 8080 --no-webui")
+
+
+def tend():
+    """Run as its own process. Keeps the servers of the brains named in WANT up, replaces each before its hour ends, and lists the ones that answer in HOSTS. An empty WANT stops them all."""
+    from datetime import datetime, timezone
+    from e2b import Sandbox, SandboxQuery
+    key = os.environ["SANDBOX_KEY"]; last = {}
+    while True:
+        try:
+            q, L = Sandbox.list(api_key=key, query=SandboxQuery(metadata={"job": NAME}), limit=100), []
+            while q.has_next: L += q.next_items()
+            now = datetime.now(timezone.utc); age = lambda b: (now - b.started_at).total_seconds(); want = [b for b in (WANT.read_text().split() if WANT.exists() else []) if b in OWN]; H = {}; total = len(L)
+            for b in L:
+                n = (b.metadata or {}).get("brain")
+                if n and n not in want: Sandbox.kill(b.sandbox_id, api_key=key)
+            for n in want:
+                S = sorted((b for b in L if (b.metadata or {}).get("brain") == n), key=age); H[n] = []; fresh = 0
+                for b in S:
+                    u = f"https://8080-{b.sandbox_id}.e2b.app"
+                    try: up = b"ok" in urllib.request.urlopen(u + "/health", timeout=8).read()
+                    except Exception: up = False
+                    if up and age(b) < 3000: H[n].append(u)                       # the last ten minutes only finish what they have
+                    if not up and age(b) > 600: Sandbox.kill(b.sandbox_id, api_key=key); print("killed", n, round(age(b)), flush=True); continue
+                    fresh += age(b) < 2700
+                for _ in range(OWN[n][1] - fresh):
+                    if total < 20: _host(n); total += 1; print(time.strftime("%H:%M:%S", time.gmtime()), "started", n, flush=True)
+            if H != last: HOSTS.with_suffix(".tmp").write_text(json.dumps(H)); HOSTS.with_suffix(".tmp").replace(HOSTS); last = H; print(time.strftime("%H:%M:%S", time.gmtime()), {k: len(v) for k, v in H.items()}, flush=True)
+        except Exception as e: print(time.strftime("%H:%M:%S", time.gmtime()), "tend:", repr(e)[:150], flush=True)
+        time.sleep(10)
 
 
 class Follow:
@@ -139,5 +164,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "build": print(build())
     if sys.argv[1] == "start": print("\n".join(start(int(sys.argv[2]))))
     if sys.argv[1] == "keep": keep(int(sys.argv[2]))
-    if sys.argv[1] == "host": host(sys.argv[2:])
+    if sys.argv[1] == "tend": tend()
     if sys.argv[1] == "stop": print("stopped", stop())

@@ -1,6 +1,6 @@
 """Follow-up C. The same parents, rewritten by the seed's improve() and by evolved ones, with the same brain."""
 import json, statistics, sys, warnings
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 warnings.filterwarnings("ignore")
 R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R))
@@ -20,7 +20,9 @@ if __name__ == "__main__":
     v0, mid, E = setup(); small = models.Small(); keep = fleet.Follow(small); big = models.Big(ledger=R / "results/improver.ledger.jsonl"); judge = tasks.make("judge", 61_000, loop.JUDGE_PER)
     # the seed's improve() runs as often as all evolved ones of the same brain together
     J = [(b, d, p, k) for p in (v0, mid) for b in BRAINS for d, ks in [(v0, range(TRIES * sum(e[0] == b for e in E)))] + [(e[1], range(TRIES)) for e in E if e[0] == b] for k in ks]
-    J = [j for j in J if j not in done]; print("mid parent", mid, len(J), "tries", flush=True); acc = lambda r: sum(x["correct"] for x in r) / len(r)
+    J = [j for j in J if j not in done]
+    if not J: print("all tries done"); (R / "results/improver.done").touch(); raise SystemExit
+    print("mid parent", mid, len(J), "tries", flush=True); acc = lambda r: sum(x["correct"] for x in r) / len(r)
     base = {p: acc(jail.solve(src(p), judge, small)) for p in (v0, mid)}
 
     def one(j):
@@ -32,7 +34,9 @@ if __name__ == "__main__":
         if c is not None: loop.keep(c)
         return dict(brain=b, driver=d, evolved=d != v0, parent=p, mid=p == mid, k=k, base=round(base[p], 4), score=round(s, 4), child=loop.sha(c) if c is not None else None, big=o["big"], trial=o["trial"], error=o["error"])
     with ThreadPoolExecutor(16) as ex:
-        for r in ex.map(one, J):
+        for f in as_completed([ex.submit(one, j) for j in J]):
+            try: r = f.result()
+            except BaseException as e: print("FAILED", repr(e)[:200], flush=True); continue
             with open(out, "a") as f: f.write(json.dumps(r) + "\n")
             print(r["brain"].split("/")[-1], "evolved" if r["evolved"] else "seed", "mid" if r["mid"] else "v0", r["base"], "->", r["score"], "calls", r["big"], "trials", r["trial"], r["error"] or "", flush=True)
     keep.on = False
