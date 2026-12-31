@@ -30,3 +30,8 @@ BrokenPipeError: [Errno 32] Broken pipe
 6/60 109.0m MiMo-V2.6-Flash-RL judged 3 0.0769 -> 0.5077 alive ['failed check', 'better', 'worse', 'worse', 'worse', 'worse', 'worse', 'same'] small 19425 hits 13585
 7/60 110.9m MiMo-V2.6-Flash-RL judged 4 0.1077 -> 0.1846 alive ['better', 'same', 'worse', 'worse', 'worse', 'worse', 'same', 'worse'] small 19980 hits 13807
 8/60 116.6m DeepSeek-V4.1-Flash-1214 judged 2 0.0923 -> 0.3692 alive ['same', 'better', 'same', 'same', 'same', 'worse', 'same', 'same'] small 21415 hits 13903
+9/60 122.1m DeepSeek-V4.1-Flash-1214 frozen 1 0.1231 -> 0.3846 alive ['same', 'better', 'worse', 'same', 'better', 'same', 'same', 'same'] small 22195 hits 13954
+10/60 122.6m DeepSeek-V4.1-Flash-1214 judged 1 0.1231 -> 0.4615 alive ['better', 'worse', 'same', 'same', 'same', 'same', 'same', 'worse'] small 22260 hits 13964
+11/60 123.8m Qwen3.8-27B-FP8 judged 2 0.0923 -> 0.3846 alive ['same', 'worse', 'better', 'no child', 'worse', 'same', 'failed check', 'better'] small 22530 hits 13980
+12/60 125.9m GLM-5.3-Flash frozen 2 0.0923 -> 0.4769 alive ['better', 'worse', 'same', 'same', 'same', 'worse', 'better', 'worse'] small 23022 hits 14023
+13/60 127.4m gemma-4-26B-A4B-it frozen 1 0.1231 -> 0.4462 alive ['better', 'same', 'same', 'same', 'failed check', 'better', 'same', 'worse'] small 23379 hits 14048
