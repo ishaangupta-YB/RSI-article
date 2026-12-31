@@ -1,1 +1,6 @@
 5 lines to run
+FAILED ('openbmb/MiniCPM5-2B', 'judged', 1) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('openbmb/MiniCPM5-2B', 'judged', 2) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('openbmb/MiniCPM5-2B', 'judged', 0) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('openbmb/MiniCPM5-2B', 'unjudged', 1) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('openbmb/MiniCPM5-2B', 'unjudged', 2) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
