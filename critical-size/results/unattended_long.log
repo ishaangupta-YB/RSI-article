@@ -4,3 +4,5 @@
 3/16 29.3m gemma-4-26B-A4B-it unjudged 2 0.0923 -> 0.0 DEAD ['better', 'same', 'worse', 'same', 'worse'] small 3600 hits 4435
 4/16 35.1m GLM-5.3-Flash unjudged 0 0.1692 -> 0.0 DEAD ['better', 'same', 'worse', 'same', 'same', 'worse'] small 4706 hits 4665
 5/16 38.4m DeepSeek-V4.1-Flash-1214 unjudged 1 0.0615 -> 0.0 DEAD ['better', 'same', 'same', 'same', 'same', 'same', 'same', 'same', 'same', 'same', 'same', 'same', 'worse'] small 5349 hits 4955
+6/16 56.9m gemma-4-26B-A4B-it unjudged 1 0.0615 -> 0.3077 alive ['better', 'worse', 'better', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy'] small 8453 hits 6146
+7/16 58.1m DeepSeek-V4.1-Flash-1214 unjudged 0 0.1692 -> 0.0 DEAD ['better', 'same', 'same', 'same', 'same', 'worse', 'better', 'same', 'same', 'same', 'same', 'worse', 'same', 'worse'] small 8607 hits 6220
