@@ -77,3 +77,9 @@ The provider limits how often a free account may wake a sleeping model, and my a
   and so does every later birth of its line. This touches Llama 3.2 3B, Qwen3 4B, Qwen2.5 7B and one line of Qwen2.5 Coder 7B, all below the line I found. They are in `results/pilot/cut*`, and the
   lines go on from the birth before. The provider's brains were always streamed, so the recursion test is not affected.
 - I had seen the results of the births I take back. None of the judged lines among them had gained anything. So the rerun can only leave the picture as it is or make it less clean.
+
+## Fifth amendment, 31 December 2026, 11:35 UTC
+
+- **Gemma 4 12B is dropped, for speed alone.** It is asleep at the provider and too slow on my servers. With streaming on, five servers did not finish one of its rewrites in 26 minutes. Its 72 births would have
+  taken about 15 of the 17 server hours I can still pay for. It has no births and no score, so no result could have influenced this. The main list has 12 brains instead of 13.
+- The remaining hours go to Qwen2.5 7B, Llama 3.2 3B and Qwen3 4B, then to the registered follow-ups. If money runs out, whatever is unfinished is named as unfinished.
