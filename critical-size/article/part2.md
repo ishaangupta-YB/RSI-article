@@ -17,7 +17,7 @@ Two different models do the work, and both are frozen for the whole experiment.
 
 **The worker** answers the tasks. It is Qwen2.5 Coder with half a billion parameters, small enough for a phone, and it is not clever. Asked directly, it gets fewer than one question in ten right. It stays the same in every run, so when the score goes up, the only possible reason is that the agent's code got better.
 
-**The brain** does the rewriting. This is the part I vary. The main run has 13 of them, from that same half-billion model up to DeepSeek V4.1 Flash with 763 billion parameters, and a follow-up adds more. Every brain starts from the identical seed and gets the same instructions and the same settings.
+**The brain** does the rewriting. This is the part I vary. The main run has 12 of them, from that same half-billion model up to DeepSeek V4.1 Flash with 763 billion parameters, and a follow-up adds more. Every brain starts from the identical seed and gets the same instructions and the same settings.
 
 Every line of descent gets eight calls to its brain. Eight thoughts, and that is its whole life.
 

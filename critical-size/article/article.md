@@ -162,7 +162,7 @@ Two different models do the work, and both are frozen for the whole experiment.
 
 **The worker** answers the tasks. It is Qwen2.5 Coder with half a billion parameters, small enough for a phone, and it is not clever. Asked directly, it gets fewer than one question in ten right. It stays the same in every run, so when the score goes up, the only possible reason is that the agent's code got better.
 
-**The brain** does the rewriting. This is the part I vary. The main run has 13 of them, from that same half-billion model up to DeepSeek V4.1 Flash with 763 billion parameters, and a follow-up adds more. Every brain starts from the identical seed and gets the same instructions and the same settings.
+**The brain** does the rewriting. This is the part I vary. The main run has 12 of them, from that same half-billion model up to DeepSeek V4.1 Flash with 763 billion parameters, and a follow-up adds more. Every brain starts from the identical seed and gets the same instructions and the same settings.
 
 Every line of descent gets eight calls to its brain. Eight thoughts, and that is its whole life.
 
@@ -216,7 +216,7 @@ Out of 339 children that lack the idea, none got past 12%. The idea was never hi
 
 Two brains spoil the simple story that size decides.
 
-**Nemotron 3 Nano** has 33 billion parameters and had the idea once in 27 births. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in 11. That one child jumped to 43%. Qwen3.5 with 9 billion may sit right on the line. It had the idea in 7 of 13 births, but most of those children carried it out badly, and the provider switched the model off before I could finish its lines.
+**Nemotron 3 Nano** has 33 billion parameters and had the idea once in 27 births straight from the seed. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in 11 such births. That one child jumped to 43%. Qwen3.5 with 9 billion may sit right on the line. It had the idea in 7 of 13 such births, but most of those children carried it out badly, and the provider switched the model off before I could finish its lines.
 
 ### It is a cliff
 
@@ -228,7 +228,7 @@ Every brain that improved its agent solves at least 79% of the tasks alone. Ever
 
 One dot looks odd. Llama 3.1 8B solves nothing alone. It can write the programs, but it makes them print "The final answer is 42" where the task asks for 42, and my grader takes only the bare answer. So I graded every recorded program again and forgave the extra words. Llama 3.1 8B goes from 0% to 66% and Llama 3.2 3B from 18% to 32%. No other brain changes, and the line stays where it was.
 
-What surprises me is the shape. Qwen3 8B solves 71% of the tasks alone. It can write exactly the kind of program its agent needs. In 51 births it never told its agent to do that, and its agent gained nothing. Skill rises gradually from brain to brain. The ability to improve does not. It is absent, and then it is there.
+What surprises me is the shape. Qwen3 8B solves 71% of the tasks alone. It can write exactly the kind of program its agent needs. In 51 births straight from the seed it never told its agent to do that, and its agent gained nothing. Skill rises gradually from brain to brain. The ability to improve does not. It is absent, and then it is there.
 
 Skill also places the line better than size does. Nemotron has more parameters than Gemma 4 26B and sits below it on both counts.
 
@@ -260,7 +260,7 @@ I predicted that it adds nothing. [The strictest study I know](https://arxiv.org
 
 On the judge's kinds of tasks I looked right. The gap was 1.3 points. Then I opened the sealed exam, and there the recursive agents were ahead for all five brains above the line, by 6 to 10 points. By the rule I had written down beforehand, my prediction failed.
 
-I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test counts lines. If recursion did nothing, a gap this large would still turn up about once in 15 tries. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
+I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test counts lines. If recursion did nothing, a gap this large in either direction would still turn up about once in 15 tries. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
 
 **The answer came on 31 December 2026, and it is no.** Over 60 new lines the recursive agents scored 22.1% on the new exam and the frozen ones 22.3%. The gap is -0.2 points, with a 95% interval from -4.0 to +3.6. I had written down that I would say this plainly if the interval included zero, so here it is. **Recursion was not shown to pay.** The lead in the first run may well have been luck.
 
@@ -294,7 +294,7 @@ I had predicted that the later calls would bring less than half as much each as 
 
 ### The scorecard
 
-I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION.md) before the main run.
+I wrote these five down [before the main run](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION.md).
 
 | Prediction | Result |
 |---|---|
@@ -303,12 +303,17 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 | Recursion adds nothing on the sealed exam | Wrong by my own rule in the main run, 3.2 points, 95% interval 1.1 to 5.5 |
 | Gains carry over to sealed kinds, but shrink | Right. 34 points on the judge's kinds, 21 on the sealed ones |
 | Most of the gain comes early | Right. 84% in the first three of eight calls |
+
+The other four came later, so they deserve less credit. I wrote the first three [while the main run was going](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION_2.md), after I had seen its first 54 births. I wrote the last one [when most of the main results were in](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION_3.md). In each case I committed the prediction before the new runs began. The skill row also counts the main brains, which were already running.
+
+| Later prediction | Result |
+|---|---|
 | Skill predicts the gain better than size does | Right, but not by much. Rank correlation 0.84 for skill and 0.66 for size, over 14 brains |
 | Evolved rewriters do no better than the one I wrote | Right. -0.3 points, 95% interval -6.5 to 5.7 |
 | With 24 rewrites it does not take off. Calls 9 to 24 bring less than half as much per call as calls 1 to 8 | Right. -0.2 points per call after the eighth, 1.9 before, with and without a judge together |
-| My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
+| On 60 fresh lines, the gap from recursion shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 
-Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host seven small ones myself in compressed form. The first five rows cover the 12 main brains. A thirteenth, Gemma 4 12B, was so slow on my servers that I dropped it before it finished one rewrite. In the follow-up, Qwen3.5 9B, MiniCPM5 2B and Qwen3.5 35B have unfinished lines, so the averages leave them out. Qwen3 VL 4B was on the list too and never ran. The provider had put Qwen3.5 35B to sleep, although the one judged line it finished went up by 26 points. Everything I changed is dated, and I kept the discarded data.
+Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host seven small ones myself in compressed form. The first table covers the 12 main brains. A thirteenth, Gemma 4 12B, was so slow on my servers that I dropped it before it finished one rewrite. In the follow-up, Qwen3.5 9B, MiniCPM5 2B and Qwen3.5 35B have unfinished lines, so the averages leave them out. Qwen3 VL 4B was on the list too and never ran. The provider had put Qwen3.5 35B to sleep, although the one judged line it finished went up by 26 points. Everything I changed is dated, and I kept the discarded data.
 
 ## The warm-up that taught me what to measure
 

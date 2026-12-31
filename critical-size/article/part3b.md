@@ -6,7 +6,7 @@ I predicted that it adds nothing. [The strictest study I know](https://arxiv.org
 
 On the judge's kinds of tasks I looked right. The gap was @@rec_judge@@ points. Then I opened the sealed exam, and there the recursive agents were ahead for all five brains above the line, by @@rec_min@@ to @@rec_max@@ points. By the rule I had written down beforehand, my prediction failed.
 
-I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test counts lines. If recursion did nothing, a gap this large would still turn up about once in 15 tries. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
+I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test counts lines. If recursion did nothing, a gap this large in either direction would still turn up about once in 15 tries. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
 
 @@FRESH@@
 
@@ -30,7 +30,7 @@ I think the reason is visible in the code. The agents had one great idea to find
 
 ### The scorecard
 
-I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION.md) before the main run.
+I wrote these five down [before the main run](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION.md).
 
 | Prediction | Result |
 |---|---|
@@ -39,9 +39,14 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 | Recursion adds nothing on the sealed exam | Wrong by my own rule in the main run, @@p3@@ points, 95% interval @@p3_lo@@ to @@p3_hi@@ |
 | Gains carry over to sealed kinds, but shrink | Right. @@p4_gain@@ points on the judge's kinds, @@p4_exam@@ on the sealed ones |
 | Most of the gain comes early | Right. @@p5@@ in the first three of eight calls |
+
+The other four came later, so they deserve less credit. I wrote the first three [while the main run was going](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION_2.md), after I had seen its first 54 births. I wrote the last one [when most of the main results were in](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION_3.md). In each case I committed the prediction before the new runs began. The skill row also counts the main brains, which were already running.
+
+| Later prediction | Result |
+|---|---|
 | Skill predicts the gain better than size does | Right, but not by much. Rank correlation @@pA_s@@ for skill and @@pA_z@@ for size, over @@pA_n@@ brains |
 | Evolved rewriters do no better than the one I wrote | Right. @@c_gap@@ points, 95% interval @@c_lo@@ to @@c_hi@@ |
 | With 24 rewrites it does not take off. Calls 9 to 24 bring less than half as much per call as calls 1 to 8 | Right. @@b_late@@ points per call after the eighth, @@b_early@@ before, with and without a judge together |
-| My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
+| On 60 fresh lines, the gap from recursion shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 
 Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host seven small ones myself in compressed form. @@incomplete@@ Everything I changed is dated, and I kept the discarded data.

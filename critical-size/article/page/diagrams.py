@@ -48,7 +48,7 @@ ALL = dict(loop=LOOP, ladder=LADDER, self=SELF, swap_dia=SWAP, gate=GATE)
 AGENT = fig("One life of the agent", svg(760, 300, "The agent file has solve and improve. Solve uses the worker model. Improve uses the brain and writes a child. A judge compares child and parent on hidden tasks. The winner becomes the agent.",
     '<rect x="16" y="46" width="236" height="150" rx="8" fill="none" stroke="var(--ink)" stroke-width="1.5"/>' + lab(134, 34, "the agent, one file", w=600)
     + box(32, 62, 204, 54, "solve()", ["answers tasks"]) + box(32, 126, 204, 54, "improve()", ["rewrites this whole file"])
-    + box(318, 62, 170, 54, "Worker, 0.5B", ["frozen, same for all"], stroke="var(--line)") + box(318, 126, 170, 54, "Brain", ["13 sizes, frozen"], fill="var(--wash)", stroke="var(--a)")
+    + box(318, 62, 170, 54, "Worker, 0.5B", ["frozen, same for all"], stroke="var(--line)") + box(318, 126, 170, 54, "Brain", ["12 sizes, frozen"], fill="var(--wash)", stroke="var(--a)")
     + arr("M236,89 L314,89") + arr("M236,153 L314,153", "var(--a)") + box(560, 108, 180, 80, "Child", ["a new agent file"]) + arr("M488,153 L556,150", "var(--a)")
     + box(560, 222, 180, 60, "Judge", ["65 hidden tasks"], stroke="var(--b)") + arr("M650,188 L650,218")
     + arr("M560,254 C340,262 150,262 134,200", "var(--b)") + lab(330, 284, "if the child is better, it becomes the agent"))

@@ -32,7 +32,7 @@ Out of @@without@@ children that lack the idea, none got past @@best_without@@. 
 
 Two brains spoil the simple story that size decides.
 
-**Nemotron 3 Nano** has 33 billion parameters and had the idea once in @@nemo_of@@ births. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in @@mini_of@@. That one child jumped to 43%. Qwen3.5 with 9 billion may sit right on the line. It had the idea in @@q9_had@@ of @@q9_of@@ births, but most of those children carried it out badly, and the provider switched the model off before I could finish its lines.
+**Nemotron 3 Nano** has 33 billion parameters and had the idea once in @@nemo_of@@ births straight from the seed. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in @@mini_of@@ such births. That one child jumped to 43%. Qwen3.5 with 9 billion may sit right on the line. It had the idea in @@q9_had@@ of @@q9_of@@ such births, but most of those children carried it out badly, and the provider switched the model off before I could finish its lines.
 
 ### It is a cliff
 
@@ -44,7 +44,7 @@ Every brain that improved its agent solves at least @@skill_above_min@@ of the t
 
 One dot looks odd. Llama 3.1 8B solves nothing alone. It can write the programs, but it makes them print "The final answer is 42" where the task asks for 42, and my grader takes only the bare answer. So I graded every recorded program again and forgave the extra words. Llama 3.1 8B goes from 0% to @@l8_soft@@ and Llama 3.2 3B from @@l3@@ to @@l3_soft@@. No other brain changes, and the line stays where it was.
 
-What surprises me is the shape. Qwen3 8B solves @@q8@@ of the tasks alone. It can write exactly the kind of program its agent needs. In @@q8_of@@ births it never told its agent to do that, and its agent gained nothing. Skill rises gradually from brain to brain. The ability to improve does not. It is absent, and then it is there.
+What surprises me is the shape. Qwen3 8B solves @@q8@@ of the tasks alone. It can write exactly the kind of program its agent needs. In @@q8_of@@ births straight from the seed it never told its agent to do that, and its agent gained nothing. Skill rises gradually from brain to brain. The ability to improve does not. It is absent, and then it is there.
 
 Skill also places the line better than size does. Nemotron has more parameters than Gemma 4 26B and sits below it on both counts.
 
