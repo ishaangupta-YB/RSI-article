@@ -1,2 +1,29 @@
 llama-3b 0.184 errors 0
 coder-7b 0.605 errors 0
+Traceback (most recent call last):
+  File "/home/user/RSI-article/critical-size/experiments/skill.py", line 23, in <module>
+    with ThreadPoolExecutor(4) as ex: list(ex.map(one, [b for f in ("brains.json", "brains_more.json") for b in json.loads((R / f).read_text())]))
+                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/user/RSI-article/critical-size/experiments/skill.py", line 19, in one
+    else: r = jail.solve(src, T, lambda p, sy, t, m, nth: big(b["id"], p, 0.0, "skill", max_tokens=8000))
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/RSI-article/critical-size/lab/jail.py", line 84, in solve
+    try: r = _run(dict(mode="solve", tasks=[t["task"] for t in tasks], doc=DOC, parallel=parallel, cpu=20, wall=WALL), source, h, wall=WALL + 1500)
+             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/RSI-article/critical-size/lab/jail.py", line 67, in _run
+    if "infra" in res: raise SystemError(res["infra"])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SystemError: brain unreachable: <HTTPError 502: 'Bad Gateway'>
