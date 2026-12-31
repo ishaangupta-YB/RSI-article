@@ -83,3 +83,8 @@ The provider limits how often a free account may wake a sleeping model, and my a
 - **Gemma 4 12B is dropped, for speed alone.** It is asleep at the provider and too slow on my servers. With streaming on, five servers did not finish one of its rewrites in 26 minutes. Its 72 births would have
   taken about 15 of the 17 server hours I can still pay for. It has no births and no score, so no result could have influenced this. The main list has 12 brains instead of 13.
 - The remaining hours go to Qwen2.5 7B, Llama 3.2 3B and Qwen3 4B, then to the registered follow-ups. If money runs out, whatever is unfinished is named as unfinished.
+
+## Sixth amendment, 31 December 2026, 12:50 UTC
+
+- My cost guard stops all hosted brains at 56 server hours. It did so at 12:37 UTC, when Qwen3 4B had one of its 72 possible births and the skill test left. I moved that stage limit to 58 so both can finish.
+  The total limit of 65 hours stays. At that point every judged and frozen line of Qwen3 4B stood where it had started, so this is about completeness and not about the outcome.

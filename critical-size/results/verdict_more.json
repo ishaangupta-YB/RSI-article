@@ -1,12 +1,12 @@
 {
  "A": {
-  "brains": 11,
-  "skill": 0.876,
-  "size": 0.585,
+  "brains": 13,
+  "skill": 0.851,
+  "size": 0.649,
   "difference": [
-   0.2915,
-   0.0,
-   0.8019
+   0.2019,
+   -0.002,
+   0.6165
   ],
   "held": true,
   "above": {
@@ -16,11 +16,23 @@
     0.0,
     -0.056
    ],
+   "llama-3b": [
+    0.184,
+    3.2,
+    0.0,
+    -0.087
+   ],
    "coder-0.5b": [
     0.237,
     0.5,
     0.0,
     -0.036
+   ],
+   "qwen2.5-7b": [
+    0.395,
+    7.6,
+    0.0,
+    -0.026
    ],
    "nemo-12b": [
     0.579,
@@ -107,5 +119,47 @@
   },
   "held": false
  },
- "C": null
+ "C": {
+  "tries": 144,
+  "evolved_minus_seed": [
+   -0.003,
+   -0.0637,
+   0.0566
+  ],
+  "seed_then_evolved": {
+   "DeepSeek-V4.1-Flash-1214, mid parent": [
+    0.391,
+    0.404
+   ],
+   "DeepSeek-V4.1-Flash-1214, seed parent": [
+    0.355,
+    0.424
+   ],
+   "gemma-4-26B-A4B-it, mid parent": [
+    0.424,
+    0.264
+   ],
+   "gemma-4-26B-A4B-it, seed parent": [
+    0.371,
+    0.218
+   ],
+   "GLM-5.3-Flash, mid parent": [
+    0.221,
+    0.315
+   ],
+   "GLM-5.3-Flash, seed parent": [
+    0.286,
+    0.404
+   ]
+  },
+  "calls": {
+   "False": 1.0,
+   "True": 1.0
+  },
+  "trials": {
+   "False": 0.0,
+   "True": 0.0
+  },
+  "held": true
+ }
 }

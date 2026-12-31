@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from e2b import Sandbox, SandboxQuery
 R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R)); from lab import fleet
-STATE = Path("/tmp/critical-size-hours.json"); SOFT, HARD, END, STUCK = 45, 56, 65, 2 * 3600; key = os.environ["SANDBOX_KEY"]
+STATE = Path("/tmp/critical-size-hours.json"); SOFT, HARD, END, STUCK = 45, 58, 65, 2 * 3600; key = os.environ["SANDBOX_KEY"]
 MORE = {b["id"] for b in json.loads((R / "brains_more.json").read_text())}
 rows = lambda: sum(sum(1 for _ in open(f)) for f in [*R.glob("results/*.trace.jsonl"), R / "results/skill.jsonl", *R.glob("results/improver.jsonl")])
 hours = json.loads(STATE.read_text())["hours"] if STATE.exists() else float(sys.argv[1]); last, seen, moved = time.time(), rows(), time.time(); said = ""
