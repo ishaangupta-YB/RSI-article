@@ -33,3 +33,8 @@ Thinking is switched off on my servers too. MiniCPM5 2B lost 15 births to the wa
 - If the provider's free period ends before all 18 lines are done, B is reported with the number of finished, living and dead lines, separately for judged and unjudged. Dead lines finish first, so finished
   unjudged lines alone say nothing about how often lines die.
 - I scored the 38 recursion-test births whose scoring had taken ten minutes or more a second time with the longer limit, from the recorded worker replies. None of the 38 changed, so the old limit had cost no agent a task there.
+
+## Fourth amendment, 31 December 2026, 16:45 UTC
+
+All 18 lines of B finished. The last few births were scored with the one worker on this machine. I scored the 22 births from 15:30 UTC on a second time from the recorded replies, and none changed.
+Follow-up A stays incomplete. Qwen3 VL 4B never ran. Qwen3.5 9B, Qwen3.5 35B and MiniCPM5 2B have unfinished lines. The servers are off and no more runs are planned.

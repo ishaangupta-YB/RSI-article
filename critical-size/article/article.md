@@ -282,7 +282,15 @@ Von Neumann's sentence has two halves. Below the critical size the process is de
 
 I think the reason is visible in the code. The agents had one great idea to find. Once they had it, the next improvement would have needed a better worker, and the worker was the one thing they were not allowed to touch.
 
-Eight rewrites are not many. Lines with 24 are still running, and I will add their result here with its date, whichever way it comes out.
+Eight rewrites are not many, so I gave three brains 24. These runs finished on 31 December 2026, 18 fresh lines with DeepSeek, GLM and Gemma 4 26B.
+
+With a judge, all nine lines lived. In the first eight calls they climbed from 11% to 39% on the judge's tasks. In the next sixteen they reached 43%. That is 3.5 points per call at first and 0.3 per call after that. Of the 144 rewrites after the eighth, the judge accepted seven.
+
+Without a judge, eight of the nine lines died, and none of the nine ended higher than it stood after the eighth call. One DeepSeek agent had held between 46% and 48% for twelve rewrites, and then a single bad one took it to zero. The only survivor, with Gemma, had stopped changing. After its third rewrite its `improve()` handed back its own source code 21 times in a row. It lived because it had stopped trying.
+
+I had predicted that the later calls would bring less than half as much each as the early ones. They did. More time did not make it explosive.
+
+{{fig:long|Twenty-four rewrites instead of eight|Average share of the judge's tasks solved, three lines per curve. A line that died counts as zero from then on.}}
 
 ### The scorecard
 
@@ -297,9 +305,10 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 | Most of the gain comes early | Right. 84% in the first three of eight calls |
 | Skill predicts the gain better than size does | Right, but not by much. Rank correlation 0.84 for skill and 0.66 for size, over 14 brains |
 | Evolved rewriters do no better than the one I wrote | Right. -0.3 points, 95% interval -6.5 to 5.7 |
+| With 24 rewrites it does not take off. Calls 9 to 24 bring less than half as much per call as calls 1 to 8 | Right. -0.2 points per call after the eighth, 1.9 before, with and without a judge together |
 | My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 
-Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host seven small ones myself in compressed form. The first five rows cover the 12 main brains. A thirteenth, Gemma 4 12B, was so slow on my servers that I dropped it before it finished one rewrite. In the follow-up, Qwen3.5 9B, MiniCPM5 2B and Qwen3.5 35B have unfinished lines, so the averages leave them out. The provider had put Qwen3.5 35B to sleep, although the one judged line it finished went up by 26 points. Everything I changed is dated, and I kept the discarded data.
+Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host seven small ones myself in compressed form. The first five rows cover the 12 main brains. A thirteenth, Gemma 4 12B, was so slow on my servers that I dropped it before it finished one rewrite. In the follow-up, Qwen3.5 9B, MiniCPM5 2B and Qwen3.5 35B have unfinished lines, so the averages leave them out. Qwen3 VL 4B was on the list too and never ran. The provider had put Qwen3.5 35B to sleep, although the one judged line it finished went up by 26 points. Everything I changed is dated, and I kept the discarded data.
 
 ## The warm-up that taught me what to measure
 

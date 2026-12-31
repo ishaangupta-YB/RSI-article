@@ -26,6 +26,8 @@ I think the reason is visible in the code. The agents had one great idea to find
 
 @@LONG@@
 
+{{fig:long|Twenty-four rewrites instead of eight|Average share of the judge's tasks solved, three lines per curve. A line that died counts as zero from then on.}}
+
 ### The scorecard
 
 I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/quirky-franklin-er12ss/critical-size/PREREGISTRATION.md) before the main run.
@@ -39,6 +41,7 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 | Most of the gain comes early | Right. @@p5@@ in the first three of eight calls |
 | Skill predicts the gain better than size does | Right, but not by much. Rank correlation @@pA_s@@ for skill and @@pA_z@@ for size, over @@pA_n@@ brains |
 | Evolved rewriters do no better than the one I wrote | Right. @@c_gap@@ points, 95% interval @@c_lo@@ to @@c_hi@@ |
+| With 24 rewrites it does not take off. Calls 9 to 24 bring less than half as much per call as calls 1 to 8 | Right. @@b_late@@ points per call after the eighth, @@b_early@@ before, with and without a judge together |
 | My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 
 Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host seven small ones myself in compressed form. @@incomplete@@ Everything I changed is dated, and I kept the discarded data.
