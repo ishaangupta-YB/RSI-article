@@ -11,7 +11,7 @@ The write-up is in `article/`. Open `article/page/index.html` for the version wi
 
 The current numbers are always in `results/facts.json`, `results/verdict.json` and `results/verdict_more.json`.
 
-- **There is a line.** With a judge that only accepts better children, no agent of a weaker brain gained anything. Every agent of a stronger brain gained 12 points or more on kinds of tasks it never saw.
+- **There is a line.** With a judge that only accepts better children, no agent of a weaker brain gained anything. Every agent of a stronger brain gained 12 points or more on the judge's tasks, which are of kinds the agent never sees.
 - **It is a cliff.** All brains above the line solve at least 79% of the tasks alone, all below at most 71%. That stays true if the grader forgives extra words around the answer (`results/skill_lenient.json`). Above it, more parameters bought nothing extra.
 - **One idea explains it.** "Let the worker write a program, then run it." No child without that idea ever solved more than 12% of the hidden tasks (`experiments/ideas.py`, exploratory).
 - **Without a judge** agents of weak brains decay or die out, and so do some of the capable ones.
@@ -33,15 +33,27 @@ Three ways of living: `unjudged` (every child replaces its parent), `judged` (on
 
 ## Run it
 
+**On a Mac**, follow the [main README](../README.md#run-it-on-a-mac). It covers the scoring scripts, the tests in Docker and a live demo.
+
+**On Linux**, from this folder and as root, because the jail needs `unshare` and `setpriv`:
+
 ```bash
-pip install numpy scipy e2b reasoning-gym pytest
+pip install numpy scipy markdown e2b reasoning-gym==0.1.25 pytest
 ```
 ```bash
 python -m pytest -q tests
 ```
 
-You need Linux with root rights for the jail (`unshare`, `setpriv`), at least one llama.cpp server with Qwen2.5-Coder-0.5B-Instruct Q8_0, and an API with the brains. List worker addresses in `/tmp/critical-size-pool.extra`
-or start sandboxes with `python lab/fleet.py keep 8` (needs `SANDBOX_KEY`). The Sybil API used here was free until 1 January 2027. Any OpenAI-compatible API works after a change of the address in `lab/models.py`.
+The scoring scripts (`analyze*.py`, `ideas.py`, `facts.py`) and `article/page/build.py` need no model, no key and no root rights.
+
+**New runs** need two things.
+
+- **The worker.** Serve Qwen2.5-Coder-0.5B-Instruct Q8_0 with llama.cpp and pass its address to `experiments/sweep.py` with `--urls`. The other scripts that call the worker have no such option. They read the servers that
+  `python lab/fleet.py keep 8` starts in E2B sandboxes, which needs `SANDBOX_KEY`. While that process runs, it also picks up addresses listed in `/tmp/critical-size-pool.extra`.
+- **The brains.** The Sybil API used here was free until 1 January 2027. For another OpenAI-compatible API, change the address in `Big.__call__` in `lab/models.py` and add an `Authorization` header in `_stream()`. The code sends no key,
+  because the machine it ran on added it on the way out. Brains listed in `OWN` in `lab/fleet.py` go to self-hosted servers instead.
+
+Use a new `--out` file, or `sweep.py` will skip the lines that are already finished.
 
 | Step | Script | Result |
 |---|---|---|
@@ -57,10 +69,11 @@ or start sandboxes with `python lab/fleet.py keep 8` (needs `SANDBOX_KEY`). The 
 ## What to know before you trust it
 
 - One worker, one task library, one tool description. Where the line sits will move with all three. The tool description even hints at the winning idea.
+- A simple agent written by hand (`seed/coder.py`) beats the evolved ones on the judge's kinds of tasks, 49% against 42% on average. On the sealed kinds it is the other way round, 11% against 25%.
 - Three lines per brain and way of living in the main run. The skill scores rest on 38 tasks each.
 - "Above the line" is defined by the result, so comparisons inside that group are descriptive.
 - The provider was free but unreliable. Runs were stopped and resumed, some brains were replaced because they were switched off, and seven small ones ran on my own servers, some only in part, in 4 or 8 bits. Qwen3 VL 4B was planned and never ran. All of it is dated in the amendments of
-  `PREREGISTRATION.md` and in `PREREGISTRATION_2.md`. Discarded data are in `results/pilot/`.
+  `PREREGISTRATION.md`, `PREREGISTRATION_2.md` and `PREREGISTRATION_3.md`. Discarded data are in `results/pilot/`.
 - The worker gives slightly different answers on different processors. Each question is asked once and cached, so comparisons inside a run are fair, but a rerun will differ by a task here and there.
 - Every prompt and reply of every brain is in the `*.ledger.jsonl` files, and every version of every agent is in `results/versions/`.
 
