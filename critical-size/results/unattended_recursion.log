@@ -1,2 +1,28 @@
 60 lines to run
 1/60 72.2m GLM-5.3-Flash judged 1 0.1231 -> 0.4154 alive ['better', 'same', 'no child', 'same', 'same', 'worse', 'same', 'same'] small 13472 hits 12091
+Exception in thread Thread-13318 (serve):
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socket.py", line 741, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/RSI-article/critical-size/lab/jail.py", line 38, in serve
+    with c, c.makefile("rw", encoding="utf-8", errors="replace") as f:
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socket.py", line 741, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+2/60 97.4m gemma-4-26B-A4B-it judged 4 0.1077 -> 0.5077 alive ['better', 'same', 'better', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check'] small 16070 hits 12801
+3/60 98.0m Qwen3.8-27B-FP8 judged 0 0.0769 -> 0.2923 alive ['better', 'failed check', 'failed check', 'no child', 'failed check', 'failed check', 'better', 'same'] small 16254 hits 12811
+4/60 102.3m Qwen3.8-27B-FP8 frozen 0 0.0769 -> 0.4 alive ['better', 'failed check', 'failed check', 'no child', 'better', 'no child', 'better', 'failed check'] small 17535 hits 12892
