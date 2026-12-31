@@ -14,7 +14,7 @@ RULES
 - improve(source, report, env) returns the complete source code of the next version. report has "score" (0 to 1), "results" (a list of {"task", "expected", "got", "correct", "error"}) and "history" (earlier attempts, each with "accepted").
 - Only the Python standard library is available. There is no network. Nothing is remembered between tasks."""
 QUEUE = threading.Lock()
-WALL = 900
+WALL = 3600      # per task. Raised from 900 on 31 December 13:35 UTC, so that a slow worker is never counted as a mistake of the agent
 IMPROVE_WALL = 10 * 3600      # waiting for a brain is not the agent's fault. CPU time is what limits a runaway improve()
 GATE = threading.BoundedSemaphore(360)      # processes solving at the same time, over all jails
 

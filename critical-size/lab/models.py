@@ -45,7 +45,7 @@ class Small:
             body = dict(messages=msg, max_tokens=m, temperature=t, seed=int(k[:7], 16), cache_prompt=True)
             for a in range(40):
                 u = self._url()
-                try: v = _post(u + "/v1/chat/completions", body, 180)["choices"][0]["message"]["content"] or ""; self.q.put(u); break
+                try: v = _post(u + "/v1/chat/completions", body, 900)["choices"][0]["message"]["content"] or ""; self.q.put(u); break
                 except urllib.error.HTTPError as e:
                     self.q.put(u)
                     if e.code == 400: v = ""; break                      # prompt longer than the context
