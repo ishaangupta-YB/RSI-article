@@ -15,3 +15,4 @@
 3 lines to run
 1/3 17.7m gemma-4-26B-A4B-it judged 1 0.0615 -> 0.4462 alive ['better', 'better', 'worse', 'worse', 'worse', 'worse', 'worse', 'worse', 'worse', 'worse', 'same', 'same', 'worse', 'worse', 'worse', 'same', 'worse', 'worse', 'worse', 'worse', 'worse', 'same', 'worse', 'same'] small 333 hits 585
 2/3 19.9m GLM-5.3-Flash judged 1 0.0615 -> 0.3846 alive ['same', 'better', 'worse', 'same', 'worse', 'failed check', 'no child', 'same', 'same', 'same', 'worse', 'no child', 'same', 'same', 'worse', 'same', 'same', 'same', 'worse', 'worse', 'failed check', 'worse', 'failed check', 'worse'] small 415 hits 604
+3/3 41.1m GLM-5.3-Flash judged 2 0.0923 -> 0.4308 alive ['better', 'same', 'same', 'worse', 'worse', 'same', 'same', 'worse', 'better', 'worse', 'worse', 'no child', 'same', 'same', 'worse', 'worse', 'failed check', 'worse', 'same', 'worse', 'worse', 'same', 'same', 'worse'] small 973 hits 712
