@@ -1,2 +1,3 @@
 7 lines to run
 1/7 9.4m Llama-3.2-3B-Instruct unjudged 1 0.1231 -> 0.0 DEAD ['same', 'worse'] small 335 hits 771
+2/7 17.0m Llama-3.2-3B-Instruct frozen 1 0.1231 -> 0.1231 alive ['same', 'failed check', 'same', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check'] small 460 hits 892
