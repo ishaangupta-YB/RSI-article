@@ -35,9 +35,9 @@ Above it each one can build something better, and that "can become explosive". I
 
 Anything not listed here is exploratory and will be labelled so.
 
-## Amendment, 31 December 2026, 02:00 UTC, before the final run
+## Amendment, 31 December 2026, 01:57 UTC, before the final run
 
-I stopped the first launch after 109 births, almost all in replicate 0, because of speed. The free API runs 4 requests at once, long thinking held the places, and it would not have finished
+I stopped the first launch after 111 births, almost all in replicate 0, because of speed. The free API runs 4 requests at once, long thinking held the places, and it would not have finished
 while the API is free. The stopped data are in `results/pilot/c_stopped*` and count as a pilot. In them every brain of 26B and up improved the agent and none of 12B or less did. What changed, and nothing else:
 
 - Thinking is off for every brain that allows it. GLM 5.3 Flash only goes down to "low" and stays there.
