@@ -1,17 +1,17 @@
 {
  "P1": {
   "spearman": 0.672,
-  "p": 0.0282,
+  "p": 0.0258,
   "mean_gain": {
    "deepseek-flash": 0.328,
+   "llama-8b": -0.056,
    "gemma-26b": -0.02,
    "qwen3-8b": -0.01,
    "glm-flash": 0.205,
    "qwen3.8-27b": 0.231,
    "mimo-flash": -0.046,
    "nemo-12b": -0.041,
-   "coder-0.5b": -0.036,
-   "llama-3b": -0.082
+   "coder-0.5b": -0.036
   },
   "above_10": [
    "deepseek-flash",
@@ -19,31 +19,31 @@
    "qwen3.8-27b"
   ],
   "degenerate": [
+   "llama-8b",
    "gemma-26b",
    "qwen3-8b",
    "mimo-flash",
    "nemo-12b",
-   "coder-0.5b",
-   "llama-3b"
+   "coder-0.5b"
   ],
   "held": true
  },
  "P2": {
   "judged_minus_unjudged": [
-   0.1276,
-   0.0359,
-   0.2319
+   0.1247,
+   0.0324,
+   0.2307
   ],
   "by_brain": {
    "deepseek-flash": -0.067,
+   "llama-8b": 0.056,
    "gemma-26b": 0.374,
    "qwen3-8b": 0.01,
    "glm-flash": 0.149,
    "qwen3.8-27b": 0.123,
    "mimo-flash": 0.4,
    "nemo-12b": 0.041,
-   "coder-0.5b": 0.036,
-   "llama-3b": 0.082
+   "coder-0.5b": 0.036
   },
   "held": true
  },
@@ -51,24 +51,24 @@
   "judged_minus_frozen_exam": [
    0.0425,
    0.016,
-   0.0684
+   0.0687
   ],
   "by_brain": {
    "deepseek-flash": 0.104,
+   "llama-8b": 0.0,
    "gemma-26b": 0.06,
    "qwen3-8b": 0.0,
    "glm-flash": 0.084,
    "qwen3.8-27b": 0.058,
    "mimo-flash": 0.076,
    "nemo-12b": 0.0,
-   "coder-0.5b": 0.0,
-   "llama-3b": 0.0
+   "coder-0.5b": 0.0
   },
   "spearman_with_skill": 0.869,
   "same_on_judge_kinds": [
-   0.0183,
-   -0.0107,
-   0.0534
+   0.0171,
+   -0.0113,
+   0.053
   ],
   "held": false
  },
@@ -152,6 +152,63 @@
      0.136,
      0.159,
      0.03
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "meta-llama/Llama-3.1-8B-Instruct": {
+   "name": "llama-8b",
+   "label": "Llama 3.1 8B",
+   "params_b": 8,
+   "skill": 0.0,
+   "unjudged": {
+    "gain": [
+     -0.108,
+     0.0,
+     -0.061
+    ],
+    "exam": [
+     -0.045,
+     0.0,
+     -0.045
+    ],
+    "alive": [
+     false,
+     true,
+     true
+    ]
+   },
+   "judged": {
+    "gain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive": [
+     true,
+     true,
+     true
+    ]
+   },
+   "frozen": {
+    "gain": [
+     0.0,
+     0.0,
+     0.031
+    ],
+    "exam": [
+     0.0,
+     0.0,
+     0.0
     ],
     "alive": [
      true,
@@ -558,63 +615,6 @@
      true
     ]
    }
-  },
-  "meta-llama/Llama-3.2-3B-Instruct": {
-   "name": "llama-3b",
-   "label": "Llama 3.2 3B",
-   "params_b": 3.2,
-   "skill": 0.184,
-   "unjudged": {
-    "gain": [
-     -0.061,
-     -0.077,
-     -0.108
-    ],
-    "exam": [
-     -0.045,
-     -0.045,
-     -0.045
-    ],
-    "alive": [
-     false,
-     false,
-     false
-    ]
-   },
-   "judged": {
-    "gain": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "exam": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "alive": [
-     true,
-     true,
-     true
-    ]
-   },
-   "frozen": {
-    "gain": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "exam": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "alive": [
-     true,
-     true,
-     true
-    ]
-   }
   }
  },
  "exam_v0": {
@@ -625,9 +625,9 @@
  "lines": 81,
  "brains": 9,
  "left_out_incomplete": [
-  "llama-8b",
   "qwen2.5-7b",
   "gemma4-12b",
-  "qwen3-4b"
+  "qwen3-4b",
+  "llama-3b"
  ]
 }

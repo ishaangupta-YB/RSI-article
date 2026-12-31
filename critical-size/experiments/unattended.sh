@@ -12,10 +12,13 @@ run() {   # label, test that is true when finished, command
   done; save "$1 finished"; }
 lines() { echo "[ \$(cat $1 2>/dev/null | wc -l) -ge $2 ]"; }
 S="python3 -W ignore -u experiments/sweep.py --rpm 18 --places 4"
-run recursion "$(lines results/lines_recursion.jsonl 60)" $S --reps 6 --seed 500 --brains deepseek-flash,gemma-26b,mimo-flash,qwen3.8-27b,glm-flash --arms judged,frozen --parallel 60 --cache results/small_cache_rec.sqlite --out results/lines_recursion.jsonl
-python3 -W ignore experiments/exam.py --sets sealed2 --lines lines_recursion.jsonl >> results/unattended_exam.log 2>&1; python3 experiments/analyze_recursion.py > results/recursion.log 2>&1; save "recursion test graded"; touch /tmp/recursion.done
-run 35b '[ $(grep -c Qwen3.5-35B results/lines_more.jsonl) -ge 6 ]' $S --list brains_more.json --brains qwen3.5-35b --arms unjudged,judged --reps 3 --seed 100 --parallel 6 --cache results/small_cache_35b.sqlite --out results/lines_more.jsonl
-run skill 'grep -q Qwen3.5-35B results/skill.jsonl' python3 -W ignore -u experiments/skill.py qwen3.5-35b
+# The recursion test and its exam ran first and are done.
+# Qwen3.5 35B falls asleep at the provider and I may not wake it. It runs only while it is awake, within a time limit, once before and once after the other stages.
+live() { curl -s https://api.hub.sybil.com/hub/catalog | python3 -c 'import json,sys; d=json.load(sys.stdin); d=d if isinstance(d,list) else d.get("models") or d.get("data"); sys.exit(not any(m["id"]=="Qwen/Qwen3.5-35B-A3B-FP8" and m.get("serving")=="live" for m in d))'; }
+try35() { live && [ $(grep -c Qwen3.5-35B results/lines_more.jsonl) -lt 6 ] && timeout 3000 $S --list brains_more.json --brains qwen3.5-35b --arms unjudged,judged --reps 3 --seed 100 --parallel 6 --cache results/small_cache_35b.sqlite --out results/lines_more.jsonl >> results/unattended_35b.log 2>&1
+  live && ! grep -q Qwen3.5-35B results/skill.jsonl && timeout 900 python3 -W ignore -u experiments/skill.py qwen3.5-35b >> results/unattended_skill.log 2>&1; save 35b; }
+try35
 run improver '[ -f results/improver.done ]' python3 -W ignore -u experiments/improver.py
 run long "$(lines results/lines_long.jsonl 18)" $S --reps 3 --seed 300 --budget 24 --brains deepseek-flash,gemma-26b,glm-flash --arms unjudged,judged --parallel 18 --cache results/small_cache_long.sqlite --out results/lines_long.jsonl
+try35
 touch /tmp/all.done

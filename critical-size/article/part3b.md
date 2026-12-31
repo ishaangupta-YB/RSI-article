@@ -10,7 +10,7 @@ I did not trust it. The rule counts brains, and each brain had only three lines 
 
 @@FRESH@@
 
-One detail stays with me either way. Most of the improved agents did change their own `improve()`, and they mostly changed its wording. They were also given a real tool for the job, a practice test for their children before release. In @@births@@ births it was used @@trials@@ times, all by GLM. If recursion pays only a little here, that may be because the agents hardly tried.
+One detail may explain it. Most of the improved agents did change their own `improve()`, and they mostly changed its wording. They were also given a real tool for the job, a practice test for their children before release. In @@births@@ births it was used @@trials@@ times, all by GLM. In the 240 births of the new recursive lines it was used 7 times. Recursion may have paid nothing here because the agents hardly tried.
 
 ### Does it take off?
 
@@ -30,7 +30,8 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 |---|---|
 | Without a judge, stronger brains gain more, and weak ones lose or die out | Right. Rank correlation @@p1_r@@ |
 | A judge helps on average | Right. It is worth @@p2@@ points, 95% interval @@p2_lo@@ to @@p2_hi@@ |
-| Recursion adds nothing on the sealed exam | Wrong by my own rule. It added @@p3@@ points, 95% interval @@p3_lo@@ to @@p3_hi@@ |
+| Recursion adds nothing on the sealed exam | Wrong by my own rule in the main run, @@p3@@ points, 95% interval @@p3_lo@@ to @@p3_hi@@ |
+| My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 | Gains carry over to sealed kinds, but shrink | Right. @@p4_gain@@ points on the judge's kinds, @@p4_exam@@ on the sealed ones |
 | Most of the gain comes early | Right. @@p5@@ in the first three of eight calls |
 | Skill predicts the gain better than size does | Right so far, over @@pA_n@@ brains |

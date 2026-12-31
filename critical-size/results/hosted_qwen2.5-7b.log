@@ -1,1 +1,4 @@
 3 lines to run
+5 lines to run
+1/5 4.4m Qwen2.5-7B-Instruct frozen 0 0.0769 -> 0.0769 alive ['same', 'same', 'same', 'worse', 'same', 'same', 'same', 'same'] small 0 hits 698
+2/5 5.7m Qwen2.5-7B-Instruct unjudged 0 0.0769 -> 0.0 DEAD ['worse', 'same'] small 0 hits 698

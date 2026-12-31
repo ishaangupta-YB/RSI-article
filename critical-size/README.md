@@ -16,7 +16,7 @@ The current numbers are always in `results/facts.json`, `results/verdict.json` a
 - **One idea explains it.** "Let the worker write a program, then run it." No child without that idea ever solved more than 12% of the hidden tasks (`experiments/ideas.py`, exploratory).
 - **Without a judge** agents of weak brains decay or die out, and so do some of the capable ones.
 - **It does not take off.** Most of the gain comes from the first rewrite.
-- **Recursion** beat a fixed rewriter on the sealed exam in the main run, against my prediction. A fresh test with 60 new lines decides whether that was luck (`PREREGISTRATION_3.md`, `results/verdict_recursion.json` once it is done).
+- **Recursion** was not shown to pay. It beat a fixed rewriter by about 4 points on the sealed exam in the main run, and by -0.2 points (95% interval -4.0 to +3.6) in a fresh test with 60 new lines (`PREREGISTRATION_3.md`, `results/verdict_recursion.json`). All 60 of those lines did improve the agent.
 
 ## How it works
 

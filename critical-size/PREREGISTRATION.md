@@ -67,3 +67,13 @@ The provider limits how often a free account may wake a sleeping model, and my a
 - **An outage that did no harm.** Around 08:00 UTC my sandbox account reached its spending limit, and for a while only the worker server on this machine was left. Worker calls got slower but none failed.
   I scored all 42 scored births since 07:50 again, and one earlier slow one (`experiments/rescore.py`). All 43 came out identical, so they stay. The outage at 03:00 was handled more strictly, without such a check.
 - **More brains on my own servers**, because they are still asleep at the provider: Gemma 4 12B in Google's own 4 bit build (QAT q4_0) for all its lines, and Llama 3.1 8B in 4 bits for the skill test only.
+
+## Fourth amendment, 31 December 2026, 11:05 UTC, before any birth it affects
+
+- **A second fault of mine.** The way to my own model servers drops a connection that is silent for five minutes, and I waited for whole replies in silence. A long reply was lost and drawn again, so only
+  short replies came back. No call to those servers ever lasted longer than 297 seconds. Lost requests also went on running and blocked the servers, so Gemma 4 12B did not finish one birth in two hours.
+  Replies are now streamed, and one of 321 seconds came through.
+- **What I take back.** `experiments/void_cut.py` looks only at the clock. A birth goes if its brain call needed more than one try and `improve()` ran at least 300 seconds longer than the try that worked,
+  and so does every later birth of its line. This touches Llama 3.2 3B, Qwen3 4B, Qwen2.5 7B and one line of Qwen2.5 Coder 7B, all below the line I found. They are in `results/pilot/cut*`, and the
+  lines go on from the birth before. The provider's brains were always streamed, so the recursion test is not affected.
+- I had seen the results of the births I take back. None of the judged lines among them had gained anything. So the rerun can only leave the picture as it is or make it less clean.

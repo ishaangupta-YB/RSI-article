@@ -8,10 +8,11 @@ one() {   # list, name, id, arms, lines needed (0 for the skill test only), out,
   while ! grep -q "\"brain\": \"$3\"" results/skill.jsonl; do python3 -W ignore -u experiments/skill.py $2 >> results/hosted_$2.log 2>&1; sleep 20; done
   sed -i "\#^$3\$#d" $W; echo "$(date -u +%H:%M) $2 done" >> /tmp/hosted.log; }
 A=unjudged,judged,frozen; B=unjudged,judged
-printf '%s\n' Qwen/Qwen3-4B-Instruct-2507 Qwen/Qwen2.5-7B-Instruct meta-llama/Llama-3.1-8B-Instruct google/gemma-4-12B-it > $W
+printf '%s\n' Qwen/Qwen3-4B-Instruct-2507 Qwen/Qwen2.5-7B-Instruct meta-llama/Llama-3.2-3B-Instruct Qwen/Qwen2.5-Coder-7B-Instruct google/gemma-4-12B-it > $W
 one brains.json qwen3-4b Qwen/Qwen3-4B-Instruct-2507 $A 9 lines small_cache_4b &
 one brains.json qwen2.5-7b Qwen/Qwen2.5-7B-Instruct $A 9 lines small_cache_own &
-one brains.json llama-8b meta-llama/Llama-3.1-8B-Instruct $A 0 lines small_cache_own &
+one brains.json llama-3b meta-llama/Llama-3.2-3B-Instruct $A 9 lines small_cache_l3 &
+one brains_more.json coder-7b Qwen/Qwen2.5-Coder-7B-Instruct $B 6 lines_more small_cache_more &
 one brains.json gemma4-12b google/gemma-4-12B-it $A 9 lines small_cache_g12 & g=$!
 for j in $(jobs -p); do [ $j = $g ] || wait $j; done
 printf '%s\n' openbmb/MiniCPM5-2B Qwen/Qwen3.5-9B Qwen/Qwen3-VL-4B-Instruct >> $W

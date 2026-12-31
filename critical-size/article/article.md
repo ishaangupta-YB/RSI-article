@@ -184,19 +184,19 @@ I ran a pilot on separate tasks, then wrote down five predictions and [committed
 
 ## What happened
 
-Across the main run and its follow-up I watched 921 births. Nobody touched any of them.
+Across the main run and its follow-up I watched 845 births. Nobody touched any of them.
 
 ### There is a line
 
 {{fig:arms|Same seed, same budget, different brains|Points gained on hidden kinds of tasks after eight rewrites, average of three lines. Brains are sorted by how many tasks they solve themselves. The follow-up brains had no frozen runs.}}
 
-Look at the solid blue dots first. Those are agents that rewrote themselves with a judge watching. For the weaker brains they sit on zero, and I mean exactly zero. 24 lines used up their thoughts and not one improved. For the stronger brains every single line improved, 18 out of 18, by 12 to 46 points.
+Look at the solid blue dots first. Those are agents that rewrote themselves with a judge watching. For the weaker brains they sit on zero, and I mean exactly zero. 20 lines used up their thoughts and not one improved. For the stronger brains every single line improved, 18 out of 18, by 12 to 46 points.
 
 There is nothing in between. No brain lifted its agent a little.
 
 And above the line, more brain bought nothing extra. Gemma 4 with 26 billion parameters did as well as GLM with 321 billion. DeepSeek, the largest, had the lowest average of the group.
 
-Now the grey dots, where nobody judges. Below the line this is von Neumann's degenerative case, live. The agents got worse, and 15 of 26 lines died because a version could no longer produce a child.
+Now the grey dots, where nobody judges. Below the line this is von Neumann's degenerative case, live. The agents got worse, and 14 of 23 lines died because a version could no longer produce a child.
 
 ### One idea makes the difference
 
@@ -208,7 +208,7 @@ The worker can't do arithmetic or count letters. It can write a short script tha
 
 {{fig:swarm|One idea separates the winners|Each child of each brain, by its score on the judge's tasks. I sorted them by reading the code automatically. The best child without the idea solves 12%.}}
 
-Out of 310 children that lack the idea, none got past 12%. The idea was never hidden. My tool description says that the worker is "decent at writing short Python programs". Every brain read that sentence every time. The strong ones acted on it almost at once. The weak ones patched the examples in front of them.
+Out of 272 children that lack the idea, none got past 12%. The idea was never hidden. My tool description says that the worker is "decent at writing short Python programs". Every brain read that sentence every time. The strong ones acted on it almost at once. The weak ones patched the examples in front of them.
 
 {{fig:code|Two first rewrites of the same seed|Mistral Nemo 12B. Still at 11%=3a49863af8@def solve(task@def improve;Gemma 4 26B. Up to 48%=6b5f8a338a@def solve(task@    # Attempt 2|Both brains saw the seed, the tool description and four mistakes. Left, a rule for each mistake. Right, a method for any task. The right one goes on with two fallbacks that I left out here.}}
 
@@ -216,7 +216,7 @@ Out of 310 children that lack the idea, none got past 12%. The idea was never hi
 
 Two brains spoil the simple story that size decides.
 
-**Nemotron 3 Nano** has 33 billion parameters and had the idea once in 27 births. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in 17. That one child jumped to 43%. Qwen3.5 with 9 billion may sit right on the line. It had the idea in 7 of 13 births, but most of those children carried it out badly, and the provider switched the model off before I could finish its lines.
+**Nemotron 3 Nano** has 33 billion parameters and had the idea once in 27 births. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in 11. That one child jumped to 43%. Qwen3.5 with 9 billion may sit right on the line. It had the idea in 7 of 13 births, but most of those children carried it out badly, and the provider switched the model off before I could finish its lines.
 
 ### It is a cliff
 
@@ -260,9 +260,13 @@ On the judge's kinds of tasks I looked right. The gap was 2 points. Then I opene
 
 I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test counts lines. If recursion did nothing, a gap this large would still turn up about once in 15 tries. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
 
-That run is still going as I write. The result will be added here with its date, whichever way it comes out.
+**The answer came on 31 December 2026, and it is no.** Over 60 new lines the recursive agents scored 22.1% on the new exam and the frozen ones 22.3%. The gap is -0.2 points, with a 95% interval from -4.0 to +3.6. I had written down that I would say this plainly if the interval included zero, so here it is. **Recursion was not shown to pay.** The lead in the first run may well have been luck.
 
-One detail stays with me either way. Most of the improved agents did change their own `improve()`, and they mostly changed its wording. They were also given a real tool for the job, a practice test for their children before release. In 921 births it was used 4 times, all by GLM. If recursion pays only a little here, that may be because the agents hardly tried.
+It was also not the same story for each brain. The recursive agents were ahead with Qwen3.8 27B, MiMo and by a hair Gemma 4 26B, and behind with GLM and DeepSeek. The interval still leaves room for a small effect either way, up to about four points.
+
+What did hold up is the improvement itself. All 60 new lines got better. They went from 9% to about 42% on the judge's kinds of tasks, and from 5% for the seed to 22% on sealed kinds that nothing in the loop had seen. The agents improved themselves every single time. Letting them improve how they improve added nothing I could measure.
+
+One detail may explain it. Most of the improved agents did change their own `improve()`, and they mostly changed its wording. They were also given a real tool for the job, a practice test for their children before release. In 845 births it was used 4 times, all by GLM. In the 240 births of the new recursive lines it was used 7 times. Recursion may have paid nothing here because the agents hardly tried.
 
 ### Does it take off?
 
@@ -281,8 +285,9 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 | Prediction | Result |
 |---|---|
 | Without a judge, stronger brains gain more, and weak ones lose or die out | Right. Rank correlation 0.67, p = 0.03 |
-| A judge helps on average | Right. It is worth 13 points, 95% interval 4 to 23 |
-| Recursion adds nothing on the sealed exam | Wrong by my own rule. It added 4.2 points, 95% interval 1.6 to 6.8 |
+| A judge helps on average | Right. It is worth 12 points, 95% interval 3 to 23 |
+| Recursion adds nothing on the sealed exam | Wrong by my own rule in the main run, 4.2 points, 95% interval 1.6 to 6.9 |
+| My second guess, for the 60 fresh lines. The gap shrinks but stays above zero | Wrong. -0.2 points, 95% interval -4.0 to +3.6 |
 | Gains carry over to sealed kinds, but shrink | Right. 34 points on the judge's kinds, 21 on the sealed ones |
 | Most of the gain comes early | Right. 84% in the first three of eight calls |
 | Skill predicts the gain better than size does | Right so far, over 11 brains |
@@ -311,7 +316,7 @@ A 40-line agent that solves puzzles is not a frontier lab. The exact position of
 2. **Ask what the improvement consists of.** Every successful agent here found the same idea. They discovered how to use a tool they already had. That is real progress, and it is also a one-time gain.
 3. **The judge matters most in the middle.** The weakest brains can't use one and the strongest can sometimes do without. For everything between, checking each step was the difference between a gain of 35 points and extinction.
 4. **Something always sets the ceiling.** Here it was the worker. A brain with 763 billion parameters hit the same wall as one with 26 billion, because the wall wasn't in the brain. In a real lab the wall might be compute, or data, or experiments that take a month.
-5. **Offered tools go unused.** Every version could try out its children on practice tasks before releasing them. In 921 births, 4 did, all by one brain. An ability to improve the process was sitting there and nearly everyone ignored it.
+5. **Offered tools go unused.** Every version could try out its children on practice tasks before releasing them. In 845 births, 4 did, all by one brain. An ability to improve the process was sitting there and nearly everyone ignored it.
 
 ### What's next
 
@@ -339,7 +344,7 @@ There is also the physical side. Chips, power and factories are part of the loop
 
 I started this wanting to show that humans can be taken out of the loop. In a small way it worked. An agent I wrote in 40 lines was rewritten by a language model, then rewritten again by the result, and it got five times better at problems it had never seen while I did nothing.
 
-But look at what I kept. I chose the tasks. I wrote the judge. I decided what better means and how many thoughts each line would get. And the results say that this part was not a formality. Take the judge away and 21 of 44 lines died.
+But look at what I kept. I chose the tasks. I wrote the judge. I decided what better means and how many thoughts each line would get. And the results say that this part was not a formality. Take the judge away and 20 of 41 lines died.
 
 So I no longer think the interesting question is when humans leave the loop. They are leaving it already, one step at a time, starting with the steps that are easy to check. The question is who owns the judge, and whether that person can still tell a real improvement from a convincing one.
 

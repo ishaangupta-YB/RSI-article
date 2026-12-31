@@ -135,8 +135,9 @@ class Big:
         with turn:
             for a in range(120):
                 try:
-                    H = json.loads(fleet.HOSTS.read_text())[brain]; t = time.time(); d = _post(H[(n + a) % len(H)] + "/v1/chat/completions", dict(body, max_tokens=5000, chat_template_kwargs=self.OFF), 2400); c = d["choices"][0]; v = c["message"].get("content") or ""
-                    self.log(dict(tag=tag, brain=brain, own=True, sec=round(time.time() - t, 1), tries=a + 1, usage=d.get("usage"), finish=c.get("finish_reason"), prompt=body["messages"][0]["content"], reply=v)); return v
+                    H = json.loads(fleet.HOSTS.read_text())[brain]; t = time.time()
+                    v, use, fin, _ = _stream(H[(n + a) % len(H)] + "/v1/chat/completions", dict(body, max_tokens=5000, chat_template_kwargs=self.OFF), 280, 2400)     # streamed, because the way to our servers drops a connection that is silent for five minutes
+                    self.log(dict(tag=tag, brain=brain, own=True, sec=round(time.time() - t, 1), tries=a + 1, usage=use, finish=fin, stream=True, prompt=body["messages"][0]["content"], reply=v)); return v
                 except Exception as e: err = repr(e)[:200]; time.sleep(15)
         self.log(dict(tag=tag, brain=brain, error=err)); raise SystemError(f"brain unreachable: {err}")
 

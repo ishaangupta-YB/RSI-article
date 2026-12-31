@@ -1,24 +1,24 @@
 {
- "births": 921,
- "lines_finished": 119,
- "brains_with_finished_lines": 17,
+ "births": 845,
+ "lines_finished": 109,
+ "brains_with_finished_lines": 16,
  "brains_with_births": 18,
- "versions": 833,
+ "versions": 772,
  "below_unjudged": {
-  "lines": 26,
-  "brains": 11,
-  "dead": 15,
-  "mean_gain": -5.0,
+  "lines": 23,
+  "brains": 10,
+  "dead": 14,
+  "mean_gain": -4.9,
   "min": -12.3,
   "max": 0.0,
   "gained_10": 0,
-  "lost": 18,
-  "start": 7.8,
-  "end": 2.8
+  "lost": 16,
+  "start": 7.6,
+  "end": 2.7
  },
  "below_judged": {
-  "lines": 24,
-  "brains": 8,
+  "lines": 20,
+  "brains": 7,
   "dead": 0,
   "mean_gain": 0.0,
   "min": 0.0,
@@ -29,8 +29,8 @@
   "end": 8.0
  },
  "below_frozen": {
-  "lines": 18,
-  "brains": 6,
+  "lines": 15,
+  "brains": 5,
   "dead": 0,
   "mean_gain": 0.2,
   "min": 0.0,
@@ -123,7 +123,7 @@
    }
   },
   "llama-8b": {
-   "skill": null,
+   "skill": 0.0,
    "unjudged": {
     "gain": [
      -10.8,
@@ -306,26 +306,22 @@
    "skill": null,
    "unjudged": {
     "gain": [
-     -7.7,
-     0.0
+     -7.7
     ],
-    "mean": -3.8,
-    "dead": 0,
+    "mean": -7.7,
+    "dead": 1,
     "exam": [
-     0.0,
-     4.5
+     0.0
     ]
    },
    "judged": {
     "gain": [
-     0.0,
      0.0,
      0.0
     ],
     "mean": 0.0,
     "dead": 0,
     "exam": [
-     4.5,
      4.5,
      4.5
     ]
@@ -525,61 +521,18 @@
     ]
    }
   },
-  "qwen3-4b": {
-   "skill": null,
-   "unjudged": {
-    "gain": [
-     -6.2
-    ],
-    "mean": -6.2,
-    "dead": 1,
-    "exam": [
-     0.0
-    ]
-   }
-  },
   "llama-3b": {
    "skill": 18.4,
    "unjudged": {
     "gain": [
      -6.2,
-     -7.7,
-     -10.8
+     -7.7
     ],
-    "mean": -8.2,
-    "dead": 3,
+    "mean": -6.9,
+    "dead": 2,
     "exam": [
      0.0,
-     0.0,
      0.0
-    ]
-   },
-   "judged": {
-    "gain": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "mean": 0.0,
-    "dead": 0,
-    "exam": [
-     4.5,
-     4.5,
-     4.5
-    ]
-   },
-   "frozen": {
-    "gain": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "mean": 0.0,
-    "dead": 0,
-    "exam": [
-     4.5,
-     4.5,
-     4.5
     ]
    }
   },
@@ -746,18 +699,18 @@
  "ideas": {
   "children_with_idea": 376,
   "mean_score_with": 0.301,
-  "children_without": 310,
-  "mean_score_without": 0.062,
+  "children_without": 272,
+  "mean_score_without": 0.063,
   "best_without": 0.1231,
   "above_20_without": 0,
   "below_10_with": 55
  },
  "own_share_of_calls": {
   "improver.ledger.jsonl": 0,
-  "lines.ledger.jsonl": 841,
+  "lines.ledger.jsonl": 861,
   "lines_long.ledger.jsonl": 38,
-  "lines_more.ledger.jsonl": 214,
-  "lines_recursion.ledger.jsonl": 142,
-  "skill.ledger.jsonl": 477
+  "lines_more.ledger.jsonl": 218,
+  "lines_recursion.ledger.jsonl": 499,
+  "skill.ledger.jsonl": 519
  }
 }
