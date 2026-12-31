@@ -1,2 +1,5 @@
 8 lines to run
 9 lines to run
+1/9 60.6m Qwen3-4B-Instruct-2507 unjudged 2 0.0615 -> 0.0 DEAD ['same', 'same', 'same', 'worse'] small 287 hits 3241
+2/9 71.9m Qwen3-4B-Instruct-2507 frozen 1 0.1231 -> 0.1231 alive ['same', 'same', 'same', 'same', 'same', 'same', 'worse', 'same'] small 408 hits 3741
+3/9 72.1m Qwen3-4B-Instruct-2507 judged 1 0.1231 -> 0.1231 alive ['same', 'same', 'same', 'same', 'failed check', 'same', 'same', 'same'] small 408 hits 3806
