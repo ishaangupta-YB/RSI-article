@@ -17,3 +17,4 @@ FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'frozen', 2) SystemError("brain unreachab
 FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'judged', 2) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
 17/19 68.8m Qwen2.5-7B-Instruct unjudged 0 0.0769 -> 0.0 alive ['worse', 'same', 'same', 'same', 'same', 'same', 'same', 'no child'] small 0 hits 4810
 18/19 86.5m Qwen2.5-7B-Instruct unjudged 1 0.1077 -> 0.1077 alive ['same', 'same', 'same', 'same', 'same', 'same', 'same', 'no child'] small 0 hits 4810
+FAILED ('Qwen/Qwen2.5-7B-Instruct', 'unjudged', 2) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
