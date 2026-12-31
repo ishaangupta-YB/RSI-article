@@ -32,3 +32,4 @@ Thinking is switched off on my servers too. MiniCPM5 2B lost 15 births to the wa
   3 to 15 minutes. Otherwise slow hardware could count as a mistake of the agent. No scoring round of these lines had come near the old limit. The longest took six minutes, queue included.
 - If the provider's free period ends before all 18 lines are done, B is reported with the number of finished, living and dead lines, separately for judged and unjudged. Dead lines finish first, so finished
   unjudged lines alone say nothing about how often lines die.
+- I scored the 38 recursion-test births whose scoring had taken ten minutes or more a second time with the longer limit, from the recorded worker replies. None of the 38 changed, so the old limit had cost no agent a task there.
