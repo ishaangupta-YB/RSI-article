@@ -94,10 +94,10 @@ OWN = {   # small brains that the provider has put to sleep. Open weights, serve
     "meta-llama/Llama-3.2-3B-Instruct": ("unsloth/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf", 2, 4),
     "Qwen/Qwen3-4B-Instruct-2507": ("unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf", 3, 4),
     "Qwen/Qwen2.5-7B-Instruct": ("bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf", 1, 4),
-    "meta-llama/Llama-3.1-8B-Instruct": ("bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf", 1, 4),     # only for the skill test, its lines ran at the provider
+    "meta-llama/Llama-3.1-8B-Instruct": ("bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf", 1, 2),     # only for the skill test, its lines ran at the provider
     "openbmb/MiniCPM5-2B": ("openbmb/MiniCPM5-2B-GGUF/resolve/main/MiniCPM5-2B-Q8_0.gguf", 1, 4),
     "Qwen/Qwen2.5-Coder-7B-Instruct": ("bartowski/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf", 1, 4),
-    "google/gemma-4-12B-it": ("google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf", 4, 2),
+    "google/gemma-4-12B-it": ("google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf", 5, 1, "--no-repack -ub 128"),
     "Qwen/Qwen3.5-9B": ("unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf", 2, 3),
     "Qwen/Qwen3-VL-4B-Instruct": ("unsloth/Qwen3-VL-4B-Instruct-GGUF/resolve/main/Qwen3-VL-4B-Instruct-Q8_0.gguf", 2, 4),
 }
@@ -106,8 +106,8 @@ WANT = Path("/tmp/critical-size-hosts.want")
 
 def _host(b):
     from e2b import Sandbox
-    f, _, n = OWN[b]; s = Sandbox.create(NAME, api_key=os.environ["SANDBOX_KEY"], timeout=3600, metadata={"job": NAME, "brain": b})
-    _detach(s, f"curl -sL -o /home/user/m.gguf https://huggingface.co/{f} && exec /srv/llama.cpp/build/bin/llama-server -m /home/user/m.gguf -c {8192 * n} -np {n} -t 8 --jinja --cache-ram 0 --host 0.0.0.0 --port 8080 --no-webui")
+    f, _, n, *more = OWN[b]; s = Sandbox.create(NAME, api_key=os.environ["SANDBOX_KEY"], timeout=3600, metadata={"job": NAME, "brain": b})
+    _detach(s, f"curl -sL -o /home/user/m.gguf https://huggingface.co/{f} && exec /srv/llama.cpp/build/bin/llama-server -m /home/user/m.gguf -c {8192 * n + 2048 * (n == 1)} -np {n} -t 8 --jinja --cache-ram 0 --host 0.0.0.0 --port 8080 --no-webui {' '.join(more)}")
 
 
 def tend():
