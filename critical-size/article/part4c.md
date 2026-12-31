@@ -12,7 +12,7 @@ A 40-line agent that solves puzzles is not a frontier lab. The exact position of
 
 The agent is version one of something larger, and I built it so that the next parts can be unfrozen one at a time.
 
-- **Unfreeze the worker.** This is the step I want most, because the worker set the ceiling. Every successful run already saves its programs with a verdict, right or wrong. That is training data. First plain fine-tuning (SFT) on the programs that worked. Then reinforcement learning (GRPO), where the reward is whether the answer checks out. The agent would then improve its own code and its own model, and the question becomes whether the two together get past the wall that stopped one alone.
+- **Unfreeze the worker.** This is the step I want most, because the worker set the ceiling. I already collected the programs that the worker wrote for the best agent on 540 tasks, each with a verdict, right or wrong. That is training data. First plain fine-tuning (SFT) on the programs that worked. Then reinforcement learning (GRPO), where the reward is whether the answer checks out. The agent would then improve its own code and its own model, and the question becomes whether the two together get past the wall that stopped one alone.
 - **Judge the rewriter.** My judge only asks whether a child solves more tasks. The next one should also ask whether it has better children.
 - **Hand over the idea.** If a weak brain starts from an agent that already has the big idea, can it improve that? If so, the line is about discovery. If not, it is about everything.
 - **Move the line on purpose.** Better tool descriptions, more examples, a longer memory of past failures. Each should shift it, and it would be good to know by how much.

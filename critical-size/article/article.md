@@ -184,7 +184,7 @@ I ran a pilot on separate tasks, then wrote down five predictions and [committed
 
 ## What happened
 
-Across the main run and its follow-up I watched 919 births. Nobody touched any of them.
+Across the main run and its follow-up I watched 921 births. Nobody touched any of them.
 
 ### There is a line
 
@@ -196,7 +196,7 @@ There is nothing in between. No brain lifted its agent a little.
 
 And above the line, more brain bought nothing extra. Gemma 4 with 26 billion parameters did as well as GLM with 321 billion. DeepSeek, the largest, had the lowest average of the group.
 
-Now the grey dots, where nobody judges. Below the line this is von Neumann's degenerative case, live. The agents got worse, and 15 of 25 lines died because a version could no longer produce a child.
+Now the grey dots, where nobody judges. Below the line this is von Neumann's degenerative case, live. The agents got worse, and 15 of 26 lines died because a version could no longer produce a child.
 
 ### One idea makes the difference
 
@@ -208,7 +208,7 @@ The worker can't do arithmetic or count letters. It can write a short script tha
 
 {{fig:swarm|One idea separates the winners|Each child of each brain, by its score on the judge's tasks. I sorted them by reading the code automatically. The best child without the idea solves 12%.}}
 
-Out of 306 children that lack the idea, none got past 12%. The idea was never hidden. My tool description says that the worker is "decent at writing short Python programs". Every brain read that sentence every time. The strong ones acted on it almost at once. The weak ones patched the examples in front of them.
+Out of 310 children that lack the idea, none got past 12%. The idea was never hidden. My tool description says that the worker is "decent at writing short Python programs". Every brain read that sentence every time. The strong ones acted on it almost at once. The weak ones patched the examples in front of them.
 
 {{fig:code|Two first rewrites of the same seed|Mistral Nemo 12B. Still at 11%=3a49863af8@def solve(task@def improve;Gemma 4 26B. Up to 48%=6b5f8a338a@def solve(task@    # Attempt 2|Both brains saw the seed, the tool description and four mistakes. Left, a rule for each mistake. Right, a method for any task. The right one goes on with two fallbacks that I left out here.}}
 
@@ -216,7 +216,7 @@ Out of 306 children that lack the idea, none got past 12%. The idea was never hi
 
 Two brains spoil the simple story that size decides.
 
-**Nemotron 3 Nano** has 33 billion parameters and had the idea once in 27 births. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in 14. That one child jumped to 43%. Qwen3.5 with 9 billion may sit right on the line. It had the idea in 7 of 13 births, but most of those children carried it out badly, and the provider switched the model off before I could finish its lines.
+**Nemotron 3 Nano** has 33 billion parameters and had the idea once in 27 births. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in 17. That one child jumped to 43%. Qwen3.5 with 9 billion may sit right on the line. It had the idea in 7 of 13 births, but most of those children carried it out badly, and the provider switched the model off before I could finish its lines.
 
 ### It is a cliff
 
@@ -258,11 +258,11 @@ I predicted that it adds nothing. [The strictest study I know](https://arxiv.org
 
 On the judge's kinds of tasks I looked right. The gap was 2 points. Then I opened the sealed exam, and there the recursive agents were ahead for all five brains above the line, by 6 to 10 points. By the rule I had written down beforehand, my prediction failed.
 
-I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test that counts lines gives odds of about 1 in 15 that this is luck. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
+I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test counts lines. If recursion did nothing, a gap this large would still turn up about once in 15 tries. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
 
 That run is still going as I write. The result will be added here with its date, whichever way it comes out.
 
-One detail stays with me either way. Most of the improved agents did change their own `improve()`, and they mostly changed its wording. They were also given a real tool for the job, a practice test for their children before release. In 919 births it was used 4 times, all by GLM. If recursion pays only a little here, that may be because the agents hardly tried.
+One detail stays with me either way. Most of the improved agents did change their own `improve()`, and they mostly changed its wording. They were also given a real tool for the job, a practice test for their children before release. In 921 births it was used 4 times, all by GLM. If recursion pays only a little here, that may be because the agents hardly tried.
 
 ### Does it take off?
 
@@ -272,7 +272,7 @@ Von Neumann's sentence has two halves. Below the critical size the process is de
 
 I think the reason is visible in the code. The agents had one great idea to find. Once they had it, the next improvement would have needed a better worker, and the worker was the one thing they were not allowed to touch.
 
-
+Eight rewrites are not many. Lines with 24 are waiting for free capacity at the provider, and their result will be added here.
 
 ### The scorecard
 
@@ -287,7 +287,7 @@ I [wrote these down](https://github.com/ishaangupta-YB/RSI-article/blob/claude/q
 | Most of the gain comes early | Right. 84% in the first three of eight calls |
 | Skill predicts the gain better than size does | Right so far, over 11 brains |
 
-Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host four small ones myself in compressed form.  Everything I changed is dated, and I kept the discarded data.
+Some things did not go to plan, and the full list is in the repository. I ran on a free service in its last two days, so I had to stop and restart once for speed, change some models because they were asleep, and host four small ones myself in compressed form. The first five rows cover the 9 main brains whose runs and skill test are complete, and 4 are not. None of those has improved a judged agent so far, and Gemma 4 12B never got to start. Everything I changed is dated, and I kept the discarded data.
 
 ## The warm-up that taught me what to measure
 
@@ -295,13 +295,13 @@ Before the language model agent I built something smaller, called Tabletop RSI. 
 
 {{fig:curves|The warm-up. Every loop improves fast, then flattens|64 histories per line. Capability is digits of error removed. The five panels differ in one constant, G, which sets how big a step of self-modification is.}}
 
-**A closed loop can fizzle.** All five versions ran with nobody inside them, and all five flattened. Swapping old and new improvers across old and new targets let me measure the feedback ratio directly. It came out between −0.08 and 0.05, and a takeoff needs more than 1. In December I wrote down seven predictions for that project. Four of them failed.
+**A closed loop can fizzle.** All five versions ran with nobody inside them, and all five flattened. Swapping old and new improvers across old and new targets let me measure the feedback ratio directly. It came out between −0.08 and 0.05, and a takeoff needs more than 1. I had written down seven predictions for that project, and four of them failed.
 
 **Shuffle what was learned.** In one setting the recursive version beat the frozen one, and it looked like clean self-improvement. Then I scrambled the improver's settings so that nothing it had learned survived, and it did just as well. If I had skipped that control I would have published a false success.
 
 **A better product is not a better improver.** In a second stage language models rewrote the optimizer's code. The optimizer improved a lot. Its skill at improving other programs did not move beyond what simple tuning had already given it. The rising curve could not tell me that. I had to measure it separately.
 
-That last one is why the language model agent has a frozen arm, and why I tested its rewriter on its own.
+That last one is why the language model agent has a frozen arm.
 
 ## What this says about real RSI
 
@@ -311,13 +311,13 @@ A 40-line agent that solves puzzles is not a frontier lab. The exact position of
 2. **Ask what the improvement consists of.** Every successful agent here found the same idea. They discovered how to use a tool they already had. That is real progress, and it is also a one-time gain.
 3. **The judge matters most in the middle.** The weakest brains can't use one and the strongest can sometimes do without. For everything between, checking each step was the difference between a gain of 35 points and extinction.
 4. **Something always sets the ceiling.** Here it was the worker. A brain with 763 billion parameters hit the same wall as one with 26 billion, because the wall wasn't in the brain. In a real lab the wall might be compute, or data, or experiments that take a month.
-5. **Offered tools go unused.** Every version could try out its children on practice tasks before releasing them. In 919 births, 4 did, all by one brain. An ability to improve the process was sitting there and nearly everyone ignored it.
+5. **Offered tools go unused.** Every version could try out its children on practice tasks before releasing them. In 921 births, 4 did, all by one brain. An ability to improve the process was sitting there and nearly everyone ignored it.
 
 ### What's next
 
 The agent is version one of something larger, and I built it so that the next parts can be unfrozen one at a time.
 
-- **Unfreeze the worker.** This is the step I want most, because the worker set the ceiling. Every successful run already saves its programs with a verdict, right or wrong. That is training data. First plain fine-tuning (SFT) on the programs that worked. Then reinforcement learning (GRPO), where the reward is whether the answer checks out. The agent would then improve its own code and its own model, and the question becomes whether the two together get past the wall that stopped one alone.
+- **Unfreeze the worker.** This is the step I want most, because the worker set the ceiling. I already collected the programs that the worker wrote for the best agent on 540 tasks, each with a verdict, right or wrong. That is training data. First plain fine-tuning (SFT) on the programs that worked. Then reinforcement learning (GRPO), where the reward is whether the answer checks out. The agent would then improve its own code and its own model, and the question becomes whether the two together get past the wall that stopped one alone.
 - **Judge the rewriter.** My judge only asks whether a child solves more tasks. The next one should also ask whether it has better children.
 - **Hand over the idea.** If a weak brain starts from an agent that already has the big idea, can it improve that? If so, the line is about discovery. If not, it is about everything.
 - **Move the line on purpose.** Better tool descriptions, more examples, a longer memory of past failures. Each should shift it, and it would be good to know by how much.
@@ -339,7 +339,7 @@ There is also the physical side. Chips, power and factories are part of the loop
 
 I started this wanting to show that humans can be taken out of the loop. In a small way it worked. An agent I wrote in 40 lines was rewritten by a language model, then rewritten again by the result, and it got five times better at problems it had never seen while I did nothing.
 
-But look at what I kept. I chose the tasks. I wrote the judge. I decided what better means and how many thoughts each line would get. And the results say that this part was not a formality. Take the judge away and 21 of 43 lines died.
+But look at what I kept. I chose the tasks. I wrote the judge. I decided what better means and how many thoughts each line would get. And the results say that this part was not a formality. Take the judge away and 21 of 44 lines died.
 
 So I no longer think the interesting question is when humans leave the loop. They are leaving it already, one step at a time, starting with the steps that are easy to check. The question is who owns the judge, and whether that person can still tell a real improvement from a convincing one.
 

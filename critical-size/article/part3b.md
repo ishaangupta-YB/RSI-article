@@ -6,7 +6,7 @@ I predicted that it adds nothing. [The strictest study I know](https://arxiv.org
 
 On the judge's kinds of tasks I looked right. The gap was @@rec_judge@@ points. Then I opened the sealed exam, and there the recursive agents were ahead for all five brains above the line, by @@rec_min@@ to @@rec_max@@ points. By the rule I had written down beforehand, my prediction failed.
 
-I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test that counts lines gives odds of about 1 in 15 that this is luck. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
+I did not trust it. The rule counts brains, and each brain had only three lines of each kind. A stricter test counts lines. If recursion did nothing, a gap this large would still turn up about once in 15 tries. So I wrote down a new prediction and started 60 fresh lines, with new tasks and a larger exam.
 
 @@FRESH@@
 
