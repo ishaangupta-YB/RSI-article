@@ -137,3 +137,8 @@
 {"brain": "google/gemma-4-26B-A4B-it", "driver": "d9e411660f", "evolved": true, "parent": "407fb75113", "mid": true, "k": 2, "base": 0.5231, "score": 0.4154, "child": "7bcc716b33", "big": 1, "trial": 0, "error": null}
 {"brain": "google/gemma-4-26B-A4B-it", "driver": "d9e411660f", "evolved": true, "parent": "407fb75113", "mid": true, "k": 1, "base": 0.5231, "score": 0.3077, "child": "9e134d5b6a", "big": 1, "trial": 0, "error": null}
 {"brain": "google/gemma-4-26B-A4B-it", "driver": "d9e411660f", "evolved": true, "parent": "407fb75113", "mid": true, "k": 0, "base": 0.5231, "score": 0.4308, "child": "770e824e5e", "big": 1, "trial": 0, "error": null}
+{"brain": "google/gemma-4-26B-A4B-it", "driver": "407fb75113", "evolved": true, "parent": "407fb75113", "mid": true, "k": 2, "base": 0.5231, "score": 0.4462, "child": "36150d192a", "big": 1, "trial": 0, "error": null}
+{"brain": "google/gemma-4-26B-A4B-it", "driver": "b0ee2c1508", "evolved": false, "parent": "407fb75113", "mid": true, "k": 10, "base": 0.5231, "score": 0.5385, "child": "2dfa5a84a0", "big": 1, "trial": 0, "error": null}
+{"brain": "google/gemma-4-26B-A4B-it", "driver": "407fb75113", "evolved": true, "parent": "407fb75113", "mid": true, "k": 1, "base": 0.5231, "score": 0.3692, "child": "e746bcfc15", "big": 1, "trial": 0, "error": null}
+{"brain": "google/gemma-4-26B-A4B-it", "driver": "407fb75113", "evolved": true, "parent": "407fb75113", "mid": true, "k": 3, "base": 0.5231, "score": 0.2462, "child": "cc43fb0f7c", "big": 1, "trial": 0, "error": null}
+{"brain": "google/gemma-4-26B-A4B-it", "driver": "d9e411660f", "evolved": true, "parent": "407fb75113", "mid": true, "k": 3, "base": 0.5231, "score": 0.5231, "child": "801216867c", "big": 1, "trial": 0, "error": null}
