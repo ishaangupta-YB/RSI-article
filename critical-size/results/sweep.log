@@ -1,0 +1,4 @@
+117 lines to run
+1/117 0.8m local:qwen2.5-coder-0.5b unjudged 0 0.0923 -> 0.0 DEAD ['worse'] small 143 hits 3003
+2/117 0.9m Llama-3.2-3B-Instruct unjudged 0 0.0923 -> 0.0 DEAD ['worse'] small 170 hits 3210
+3/117 1.1m local:qwen2.5-coder-0.5b unjudged 1 0.1385 -> 0.0 DEAD ['worse'] small 177 hits 3333
