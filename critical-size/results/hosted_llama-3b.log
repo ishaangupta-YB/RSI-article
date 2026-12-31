@@ -3,3 +3,6 @@
 2/7 17.0m Llama-3.2-3B-Instruct frozen 1 0.1231 -> 0.1231 alive ['same', 'failed check', 'same', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check'] small 460 hits 892
 3/7 20.4m Llama-3.2-3B-Instruct judged 2 0.0615 -> 0.0615 alive ['same', 'same', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'same'] small 496 hits 985
 4/7 23.5m Llama-3.2-3B-Instruct frozen 2 0.0615 -> 0.0615 alive ['failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'same', 'failed check', 'failed check'] small 554 hits 1013
+5/7 29.7m Llama-3.2-3B-Instruct frozen 0 0.0615 -> 0.0615 alive ['failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check'] small 568 hits 1227
+6/7 31.7m Llama-3.2-3B-Instruct judged 0 0.0615 -> 0.0615 alive ['failed check', 'failed check', 'same', 'failed check', 'same', 'failed check', 'failed check', 'worse'] small 568 hits 1306
+7/7 32.0m Llama-3.2-3B-Instruct judged 1 0.1231 -> 0.1231 alive ['failed check', 'failed check', 'failed check', 'failed check', 'same', 'failed check', 'same', 'failed check'] small 568 hits 1306
