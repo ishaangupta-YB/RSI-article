@@ -1,0 +1,95 @@
+"""Build the page from the text and the result files. No number in a chart is typed by hand. Figures of the older project are read from its own results."""
+import html, importlib.util, json, re, sys
+from pathlib import Path
+import markdown, numpy as np
+from scipy import stats
+H = Path(__file__).resolve().parent; P = H.parents[1]; ROOT = P.parent; R = P / "results"
+sys.path.insert(0, str(H)); import diagrams
+rows = lambda f: [json.loads(l) for l in open(R / f)] if (R / f).exists() else []
+rnd = lambda x, k=4: None if x is None else round(float(x), k)
+TITLE = "How smart must a machine be to improve itself?"
+
+
+def curve(l, n):
+    """Score after each brain call, and the call at which the line died."""
+    y, used = [l["start"]], 0
+    for b in l["births"]: k = max(1, b["big"]); y += [y[-1]] * (k - 1) + [b["now"]]; used += k
+    y = (y + [y[-1]] * n)[:n + 1]; return dict(y=[rnd(v) for v in y], dead=None if l["alive"] else min(used, n), gain=rnd(l["end"] - l["start"]), end=l["end"])
+
+
+def ci(x): x = np.asarray(x, float); h = 1.96 * np.sqrt(max(x.mean() * (1 - x.mean()), 1e-9) / len(x)); return x.mean(), h
+
+
+def data():
+    B = json.loads((P / "brains.json").read_text()) + json.loads((P / "brains_more.json").read_text()); L = rows("lines.jsonl") + rows("lines_more.jsonl"); S = {d["brain"]: d["skill"] for d in rows("skill.jsonl")}; out = []
+    for b in B:
+        mine = [l for l in L if l["brain"] == b["id"]]
+        if not mine: continue
+        f = dict(nofile=0, worse=0, same=0, better=0)
+        for l in mine:
+            for x in l["births"]: f["nofile" if x["fate"] in ("no child", "failed check") or str(x.get("why", "")).startswith("load") else "same" if x["fate"] == "copy" else x["fate"]] += 1
+        out.append(dict(name=b["name"], label=b["label"].replace(" (the worker itself)", ""), params=b["params_b"], skill=rnd(S.get(b["id"])), fates=f, **{k: [curve(l, 8) for l in mine if l["arm"] == a] for k, a in (("un", "unjudged"), ("ju", "judged"), ("fr", "frozen"))}))
+    out.sort(key=lambda b: (b["skill"] if b["skill"] is not None else (b["params"] or 500) / 1e4, b["params"] or 500)); D = dict(brains=out)
+    D["heroStart"] = [b["name"] for b in out if b["un"] and b["ju"]].index("deepseek-flash"); D["heroY"] = round(np.ceil(max(v for b in out for k in ("un", "ju") for l in b[k] for v in l["y"]) * 5) / 5, 1)
+    D["critX"] = round(np.ceil(max([b["skill"] or 0 for b in out] + [.2]) * 5) / 5, 1); D["critLabels"] = json.loads((H / "labels.json").read_text())
+    g = [100 * np.mean([l["gain"] for l in b[k]]) for b in out if b["fr"] for k in ("un", "ju", "fr")]; D["armsX"] = [float(np.floor(min(g) / 10) * 10), float(np.ceil(max(g) / 10) * 10)]
+    E = {(d["version"], d["set"]): d for d in rows("exam.jsonl")}
+    if E and L:
+        bits = lambda v, s="sealed": [int(c) for c in E[v, s]["right"]]; v0 = next(b["parent"] for l in L for b in l["births"] if b["n"] == 0); X = []
+        def add(name, vs, ours):
+            m = np.mean([bits(v) for v in vs], 0); h = 1.96 * m.std(ddof=1) / np.sqrt(len(m)); X.append(dict(name=name, v=rnd(100 * m.mean(), 2), lo=rnd(100 * max(0, m.mean() - h), 2), hi=rnd(100 * (m.mean() + h), 2), ours=ours))
+        add("The seed I wrote", [v0], 0); add("Program-writing agent I wrote by hand", [json.loads((P / "article/refs.json").read_text())["coder"]], 0)
+        for b in out:
+            v = [l["final"] for l in L if l["brain"] == next(q["id"] for q in B if q["name"] == b["name"]) and l["arm"] == "judged"]
+            if v and all((x, "sealed") in E for x in v) and any(x != v0 for x in v): add(b["label"], v, 1)
+        D["exam"] = X; D["examX"] = float(np.ceil(max(x["hi"] for x in X) / 10) * 10)
+    LL = rows("lines_long.jsonl")
+    if LL:
+        D["long"] = [dict(label=b["label"], x=list(range(25)), s=[dict(name=n, c=c, y=[rnd(v) for v in np.mean([curve(l, 24)["y"] for l in LL if l["brain"] == b["id"] and l["arm"] == a], 0)]) for a, c, n in (("unjudged", "c", "no judge"), ("judged", "a", "judged"))]) for b in B if any(l["brain"] == b["id"] for l in LL)]
+        D["longY"] = round(np.ceil(max(max(s["y"]) for w in D["long"] for s in w["s"]) * 5) / 5, 1)
+    I = rows("improver.jsonl")
+    if I:
+        D["improver"] = []
+        for b in B:
+            for mid, pn in ((False, "from the seed"), (True, "from a middling version")):
+                q = {e: np.array([100 * r["score"] for r in I if r["brain"] == b["id"] and r["mid"] == mid and r["evolved"] == e]) for e in (False, True)}
+                if len(q[True]) < 2: continue
+                z = {e: dict(v=rnd(v.mean(), 2), lo=rnd(v.mean() - stats.t.ppf(.975, len(v) - 1) * stats.sem(v), 2), hi=rnd(v.mean() + stats.t.ppf(.975, len(v) - 1) * stats.sem(v), 2)) for e, v in q.items()}
+                D["improver"].append(dict(name=f"{b['label']}, {pn}", seed=z[False], evo=z[True]))
+        D["impX"] = [0, float(np.ceil(max(max(r["seed"]["hi"], r["evo"]["hi"]) for r in D["improver"]) / 10) * 10)]
+    sp = importlib.util.spec_from_file_location("old_build", ROOT / "article/page/build.py"); old = importlib.util.module_from_spec(sp); sp.loader.exec_module(old); q = old.data(); D.update({k: q[k] for k in ("curves", "foreign")})
+    return D
+
+
+def code(v, a=None, z=None):
+    s = (P / v).read_text(encoding="utf-8") if "/" in v else (R / f"versions/{v}.py").read_text(encoding="utf-8")
+    if a: s = s[s.index(a):]
+    if z and z in s[1:]: s = s[:s.index(z, 1)]
+    return "<pre><code>" + html.escape(s.strip()) + "</code></pre>"
+
+
+def page():
+    body = "\n".join((P / "article" / f).read_text() for f in ("part1.md", "part2.md", "part3.md", "part4.md") if (P / "article" / f).exists()); M = json.loads((P / "article/meta.json").read_text()); D = data(); nav = []
+
+    def f(x):
+        k = x.group(1)
+        if k in diagrams.ALL: h = diagrams.ALL[k]
+        elif k.startswith("code|"):                                    # {{fig:code|Title|label=file@from@to;label=file@from@to|Caption}}
+            _, title, parts, cap = k.split("|", 3); h = diagrams.fig(title, '<div class="two">' + "".join(f"<div><h5>{a}</h5>{code(*b.split('@'))}</div>" for a, b in (p.split("=", 1) for p in parts.split(";"))) + "</div>", cap)
+        else: name, title, cap = k.split("|", 2); h = diagrams.fig(title, f'<div data-fig="{name}"></div>', cap)
+        return "\n\n" + h.replace("\n\n", "\n&#8203;\n") + "\n\n"
+    body = re.sub(r"^\{\{fig:(.*?)\}\}$", f, body, flags=re.M); (P / "article/article.md").write_text(f"# {TITLE}\n\n" + "\n".join((P / "article" / x).read_text() for x in ("part1.md", "part2.md", "part3.md", "part4.md") if (P / "article" / x).exists()))
+    h = markdown.markdown(body, extensions=["tables", "fenced_code", "toc", "md_in_html"]).replace("<table>", '<div class="wide"><table class="stack">').replace("</table>", "</table></div>")
+
+    def lab(t):
+        heads = [re.sub("<.*?>", "", x) for x in re.findall(r"<th.*?>(.*?)</th>", t.group(0))]
+        def row(r): it = iter(heads); return re.sub(r"<td(.*?)>", lambda c: f'<td{c.group(1)} data-l="{next(it, "")}">', r.group(0))
+        return re.sub(r"<tr>.*?</tr>", row, t.group(0), flags=re.S)
+    h = re.sub(r"<table.*?</table>", lab, h, flags=re.S)
+    for i, t in re.findall(r'<h2 id="(.*?)">(.*?)</h2>', h): s = M["nav"].get(t, t); nav.append(f'<a href="#{i}">{s}</a>') if s != "-" else None
+    out = (H / "template.html").read_text(); lede = "".join(f"<p>{x}</p>" for x in M["lede"]) + f'<p class="by">{M["by"]}</p>'
+    for k, v in dict(title=TITLE, search=M["search"], lede=lede, nav="".join(nav), body=h, data=json.dumps(D).replace("</", "<\\/"), js=(H / "charts.js").read_text()).items(): out = out.replace("{{%s}}" % k, v)
+    assert not re.search(r"\{\{(fig|title|body|data|js|nav|lede|search)", out); (H / "index.html").write_text(out); print("built", len(out), "words", len(re.sub("<.*?>", " ", re.sub("<pre>.*?</pre>", "", h, flags=re.S)).split()))
+
+
+if __name__ == "__main__": page()

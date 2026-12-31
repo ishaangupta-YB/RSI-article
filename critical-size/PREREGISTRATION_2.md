@@ -1,6 +1,6 @@
 # Three follow-ups, written while the main run was going
 
-Written 31 December 2026 at 01:36 UTC. I had seen the first 54 births of the main run, mostly from replicate 0. In them every brain of 26B and up except one had improved the agent
+Written 31 December 2026 at 01:35 UTC. I had seen the first 54 births of the main run, mostly from replicate 0. In them every brain of 26B and up except one had improved the agent
 and none of 12B or less had. These follow-ups were not in the first plan.
 
 **A. Is it size, or is it skill?** In the main set the small models are mostly old and the large ones new. So I add new small models and old large ones (`brains_more.json`),

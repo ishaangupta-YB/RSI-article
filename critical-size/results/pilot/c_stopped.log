@@ -5,3 +5,4 @@
 4/117 2.3m Qwen3.8-27B-FP8 unjudged 0 0.0923 -> 0.0 DEAD ['worse'] small 494 hits 4045
 5/117 3.5m local:qwen2.5-coder-0.5b frozen 0 0.0923 -> 0.0923 alive ['failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check'] small 1114 hits 4716
 6/117 3.6m local:qwen2.5-coder-0.5b judged 0 0.0923 -> 0.0923 alive ['failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check'] small 1147 hits 4720
+7/117 6.9m Mistral-Nemo-Instruct-2407 unjudged 1 0.1385 -> 0.0 DEAD ['worse'] small 2242 hits 6452

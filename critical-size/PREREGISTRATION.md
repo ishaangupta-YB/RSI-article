@@ -34,3 +34,14 @@ Above it each one can build something better, and that "can become explosive". I
 5. **It still fizzles.** Among judged lines that gain at least 10 points, more than half of the total gain comes from the first 3 of the 8 brain calls.
 
 Anything not listed here is exploratory and will be labelled so.
+
+## Amendment, 31 December 2026, 02:00 UTC, before the final run
+
+I stopped the first launch after 109 births, almost all in replicate 0, because of speed. The free API runs 4 requests at once, long thinking held the places, and it would not have finished
+while the API is free. The stopped data are in `results/pilot/c_stopped*` and count as a pilot. In them every brain of 26B and up improved the agent and none of 12B or less did. What changed, and nothing else:
+
+- Thinking is off for every brain that allows it. GLM 5.3 Flash only goes down to "low" and stays there.
+- MiMo V2.6 Flash replaces MiniMax M3.1 Flash, which cannot go below "low" and took up to 285 seconds per call. MiniMax had improved the agent, so this swap does not favour my predictions.
+- Lines run brain by brain, so that a model stays awake at the provider. All task seeds are new (`--seed 100`).
+
+The predictions, measures and rules above stay as they were.

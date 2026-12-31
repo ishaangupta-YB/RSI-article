@@ -1,5 +1,5 @@
 """The two frozen models. small: an open 0.5B model on our own servers, cached. big: the brain under test, through an API that is free until 1 January 2027."""
-import hashlib, json, os, queue, sqlite3, threading, time, urllib.error, urllib.request
+import collections, hashlib, json, os, queue, sqlite3, threading, time, urllib.error, urllib.request
 from pathlib import Path
 R = Path(__file__).resolve().parents[1] / "results"
 SMALL = "Qwen2.5-Coder-0.5B-Instruct Q8_0"
@@ -60,35 +60,68 @@ class Small:
             with self.lock: self.flight.pop(k).set()
 
 
+def _stream(url, body, timeout, limit):
+    """Read a streamed reply. Closing the stream cancels the request on the server, which plain requests do not."""
+    q = urllib.request.Request(url, json.dumps(dict(body, stream=True, stream_options=dict(include_usage=True))).encode(), {"Content-Type": "application/json", "User-Agent": "python-client"})
+    t, text, use, fin = time.time(), [], None, None
+    with urllib.request.urlopen(q, timeout=timeout) as f:
+        for l in f:
+            if not l.startswith(b"data: ") or b"[DONE]" in l: continue
+            d = json.loads(l[6:]); use = d.get("usage") or use
+            if d.get("error"): raise ConnectionError(str(d["error"])[:200])
+            for c in d.get("choices", []): text.append((c.get("delta") or {}).get("content") or ""); fin = c.get("finish_reason") or fin
+            if time.time() - t > limit: fin = "time"; break
+    if fin is None: raise ConnectionError("the stream ended early")
+    return "".join(text), use, fin
+
+
+class Turns:
+    """n places, handed out strictly in the order people asked."""
+    def __init__(self, n): self.free, self.line, self.lock = n, collections.deque(), threading.Lock()
+    def __enter__(self):
+        with self.lock:
+            if self.free: self.free -= 1; return
+            e = threading.Event(); self.line.append(e)
+        e.wait()
+    def __exit__(self, *a):
+        with self.lock:
+            if self.line: self.line.popleft().set()
+            else: self.free += 1
+
+
 class Big:
-    """One request at a time per tick, below the published 20 a minute. Every prompt and reply goes to the ledger."""
+    """At most 4 requests at once and 19 a minute, below the published limits. Every prompt and reply goes to the ledger.
+    Thinking is off for every brain that allows it, and at the lowest setting for the others."""
+    OFF = dict(thinking=False, enable_thinking=False)
+
     def __init__(self, rpm=19, ledger=None, local=None):
-        self.gap = 60 / rpm; self.next = 0.0; self.lock = threading.Lock(); self.ledger = Path(ledger or R / "brain_ledger.jsonl"); self.local = local; self.slots = threading.BoundedSemaphore(4)      # the free plan runs 4 requests at once
+        self.gap = 60 / rpm; self.next = 0.0; self.lock = threading.Lock(); self.ledger = Path(ledger or R / "brain_ledger.jsonl"); self.local = local; self.turns = Turns(4)
+        self.low = {b["id"] for f in ("brains.json", "brains_more.json") if (R.parent / f).exists() for b in json.loads((R.parent / f).read_text()) if b.get("thinks") == "low"}
 
     def tick(self):
         with self.lock: t = max(time.time(), self.next); self.next = t + self.gap
         time.sleep(max(0, t - time.time()))
 
-    def __call__(self, brain, prompt, temperature=0.7, tag=None, max_tokens=20000):
-        local = brain.startswith("local:"); url = (self.local if local else "https://api.hub.sybil.com") + "/v1/chat/completions"
-        body = dict(messages=[{"role": "user", "content": prompt}], temperature=min(max(temperature, 0.0), 1.5), max_tokens=min(max_tokens, 6000) if local else max_tokens)
-        if not local: body.update(model=brain, reasoning_effort="low", chat_template_kwargs=dict(enable_thinking=False))    # same settings for every brain. With full thinking the large ones spent 9,000 tokens and never wrote the file
-        err = None
-        for a in range(12):
-            t = time.time()
-            try:
-                if local: d = _post(url, body, 900)
-                else:
-                    with self.slots: self.tick(); t = time.time(); d = _post(url, body, 420)
-                c = d["choices"][0]; v = c["message"].get("content") or ""
-                self.log(dict(tag=tag, brain=brain, sec=round(time.time() - t, 1), usage=d.get("usage"), finish=c.get("finish_reason"), prompt=prompt, reply=v)); return v
-            except urllib.error.HTTPError as e:
-                b = e.read()[:300].decode(errors="replace")
-                if e.code == 400 and "reasoning_effort" in b and body.pop("reasoning_effort", None): continue      # some models have no such setting
-                err = f"{e.code} {b}"; wait = float(e.headers.get("Retry-After") or 5 * (a + 1))
-                if e.code in (400, 401, 402, 403, 404, 413): break
-                time.sleep(min(wait, 90))
-            except Exception as e: err = repr(e)[:200]; time.sleep(5 * (a + 1))
+    def __call__(self, brain, prompt, temperature=0.7, tag=None, max_tokens=12000):
+        body = dict(messages=[{"role": "user", "content": prompt}], temperature=min(max(temperature, 0.0), 1.5)); err = None
+        if brain.startswith("local:"):
+            t = time.time(); d = _post(self.local + "/v1/chat/completions", dict(body, max_tokens=min(max_tokens, 6000)), 900); c = d["choices"][0]; v = c["message"].get("content") or ""
+            self.log(dict(tag=tag, brain=brain, sec=round(time.time() - t, 1), usage=d.get("usage"), finish=c.get("finish_reason"), prompt=prompt, reply=v)); return v
+        body.update(model=brain, max_tokens=max_tokens, **(dict(reasoning_effort="low") if brain in self.low else dict(chat_template_kwargs=self.OFF)))
+        for a in range(40):
+            pause = 0
+            with self.turns:
+                self.tick(); t = time.time()
+                try:
+                    v, use, fin = _stream("https://api.hub.sybil.com/v1/chat/completions", body, 90, 240)
+                    self.log(dict(tag=tag, brain=brain, sec=round(time.time() - t, 1), tries=a + 1, usage=use, finish=fin, prompt=prompt, reply=v)); return v
+                except urllib.error.HTTPError as e:
+                    b = e.read()[:300].decode(errors="replace"); err = f"{e.code} {b}"; wait = min(float(e.headers.get("Retry-After") or 5), 30)
+                    if e.code in (400, 401, 402, 403, 404, 413): break
+                    if e.code == 429: time.sleep(wait)               # the limit is ours, so keep the place in the queue
+                    else: pause = wait + 5                           # the model is asleep or busy, so let others go first
+                except Exception as e: err = repr(e)[:200]; pause = 10
+            time.sleep(pause)
         self.log(dict(tag=tag, brain=brain, error=err)); raise SystemError(f"brain unreachable: {err}")
 
     def log(self, d):
