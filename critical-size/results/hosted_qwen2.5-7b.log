@@ -5,3 +5,4 @@
 3/5 36.7m Qwen2.5-7B-Instruct judged 0 0.0769 -> 0.0769 alive ['same', 'same', 'same', 'worse', 'same', 'same', 'same', 'same'] small 0 hits 1748
 4/5 36.7m Qwen2.5-7B-Instruct unjudged 1 0.1077 -> 0.1077 alive ['same', 'same', 'same', 'same', 'same', 'same', 'same', 'same'] small 0 hits 1807
 5/5 38.2m Qwen2.5-7B-Instruct unjudged 2 0.0615 -> 0.0615 alive ['same', 'same', 'same', 'same', 'same', 'same', 'same', 'same'] small 0 hits 1872
+qwen2.5-7b 0.395 errors 0
