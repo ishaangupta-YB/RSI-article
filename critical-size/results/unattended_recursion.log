@@ -38,3 +38,8 @@ BrokenPipeError: [Errno 32] Broken pipe
 14/60 129.6m DeepSeek-V4.1-Flash-1214 frozen 2 0.0923 -> 0.5077 alive ['same', 'better', 'worse', 'better', 'same', 'same', 'worse', 'worse'] small 23826 hits 14087
 15/60 133.1m MiMo-V2.6-Flash-RL judged 5 0.0769 -> 0.2923 alive ['better', 'no child', 'same', 'worse', 'worse', 'same', 'same', 'no child'] small 24270 hits 14206
 16/60 135.1m MiMo-V2.6-Flash-RL frozen 3 0.0769 -> 0.4154 alive ['same', 'same', 'worse', 'same', 'worse', 'same', 'same', 'better'] small 24465 hits 14232
+17/60 136.0m DeepSeek-V4.1-Flash-1214 judged 4 0.1077 -> 0.4 alive ['better', 'same', 'same', 'better', 'same', 'worse', 'same', 'same'] small 24574 hits 14343
+18/60 137.3m Qwen3.8-27B-FP8 frozen 3 0.0769 -> 0.5538 alive ['no child', 'better', 'no child', 'better', 'failed check', 'failed check', 'same', 'failed check'] small 24686 hits 14356
+19/60 141.4m GLM-5.3-Flash judged 3 0.0769 -> 0.5077 alive ['better', 'same', 'better', 'same', 'worse', 'same', 'same', 'worse'] small 25083 hits 14527
+20/60 142.3m DeepSeek-V4.1-Flash-1214 frozen 0 0.0769 -> 0.2154 alive ['better', 'worse', 'better', 'worse', 'same', 'same', 'same', 'same'] small 25168 hits 14587
+21/60 144.3m Qwen3.8-27B-FP8 judged 3 0.0769 -> 0.5231 alive ['better', 'better', 'same', 'worse', 'no child', 'better', 'same', 'worse'] small 25314 hits 14598
