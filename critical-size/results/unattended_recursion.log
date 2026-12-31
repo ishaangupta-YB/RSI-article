@@ -26,3 +26,7 @@ BrokenPipeError: [Errno 32] Broken pipe
 2/60 97.4m gemma-4-26B-A4B-it judged 4 0.1077 -> 0.5077 alive ['better', 'same', 'better', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check'] small 16070 hits 12801
 3/60 98.0m Qwen3.8-27B-FP8 judged 0 0.0769 -> 0.2923 alive ['better', 'failed check', 'failed check', 'no child', 'failed check', 'failed check', 'better', 'same'] small 16254 hits 12811
 4/60 102.3m Qwen3.8-27B-FP8 frozen 0 0.0769 -> 0.4 alive ['better', 'failed check', 'failed check', 'no child', 'better', 'no child', 'better', 'failed check'] small 17535 hits 12892
+5/60 107.9m Qwen3.8-27B-FP8 judged 1 0.1231 -> 0.4769 alive ['better', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check', 'failed check'] small 19145 hits 13577
+6/60 109.0m MiMo-V2.6-Flash-RL judged 3 0.0769 -> 0.5077 alive ['failed check', 'better', 'worse', 'worse', 'worse', 'worse', 'worse', 'same'] small 19425 hits 13585
+7/60 110.9m MiMo-V2.6-Flash-RL judged 4 0.1077 -> 0.1846 alive ['better', 'same', 'worse', 'worse', 'worse', 'worse', 'same', 'worse'] small 19980 hits 13807
+8/60 116.6m DeepSeek-V4.1-Flash-1214 judged 2 0.0923 -> 0.3692 alive ['same', 'better', 'same', 'same', 'same', 'worse', 'same', 'same'] small 21415 hits 13903
