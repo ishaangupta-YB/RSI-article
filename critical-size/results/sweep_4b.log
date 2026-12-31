@@ -1,1 +1,9 @@
 8 lines to run
+FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'frozen', 2) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'judged', 0) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'frozen', 0) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'frozen', 1) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'unjudged', 1) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'judged', 2) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'unjudged', 0) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
+FAILED ('Qwen/Qwen3-4B-Instruct-2507', 'judged', 1) SystemError("brain unreachable: <HTTPError 502: 'Bad Gateway'>")
