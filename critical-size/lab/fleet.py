@@ -6,7 +6,7 @@ LLAMA = "4a1463166047b40dcb533ef91d66d15a485e9f75"      # llama.cpp commit
 MODEL = "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q8_0.gguf"
 SHA = "e1a77721fa97d412f121878223eec81fb4ae6f271e18f922d746711f67b344d1"
 NAME, CPU, MEM, SLOTS = "critical-size-server", 8, 8192, 32
-SERVE = "curl -sL -o /tmp/m.gguf https://huggingface.co/" + MODEL + " && echo " + SHA + " /tmp/m.gguf | sha256sum -c && exec /srv/llama.cpp/build/bin/llama-server -m /tmp/m.gguf -c {c} -np {n} -t {t} -b 512 -ub 512 --host 0.0.0.0 --port 8080 --no-webui"
+SERVE = "curl -sL -o /tmp/m.gguf https://huggingface.co/" + MODEL + " && echo " + SHA + " /tmp/m.gguf | sha256sum -c && exec /srv/llama.cpp/build/bin/llama-server -m /tmp/m.gguf -c {c} -np {n} -t {t} -b 512 -ub 512 --cache-ram 0 --host 0.0.0.0 --port 8080 --no-webui"
 
 
 def build():
@@ -32,11 +32,16 @@ def ready(url, secs=240):
     return False
 
 
+def _detach(sandbox, cmd):
+    """Start a server that does not depend on the connection of whoever started it."""
+    sandbox.files.write("/tmp/run.sh", "#!/bin/bash\n" + cmd + "\n"); sandbox.commands.run("setsid nohup bash /tmp/run.sh > /tmp/log 2>&1 < /dev/null & sleep 0.2", timeout=30)
+
+
 def one(_=0):
     """Start one server. A sandbox may live for one hour."""
     from e2b import Sandbox
     s = Sandbox.create(NAME, api_key=os.environ["SANDBOX_KEY"], timeout=3600, metadata={"job": NAME})
-    s.commands.run("(" + SERVE.format(c=SLOTS * 2048, n=SLOTS, t=CPU) + ") > /tmp/log 2>&1", background=True, timeout=0)
+    _detach(s, SERVE.format(c=SLOTS * 2048, n=SLOTS, t=CPU))
     u = f"https://{s.get_host(8080)}"
     if ready(u): return u
     s.kill(); raise RuntimeError("server did not start")
@@ -50,24 +55,63 @@ POOL = Path("/tmp/critical-size-pool.json")
 
 
 def keep(n, life=3000):
-    """Run as its own process. Keeps n sandbox servers up, swaps each before its hour is over, and lists the live ones in POOL.
-    Write a new number to POOL.n to grow or shrink. Lines in POOL.extra are other servers, such as one on this machine."""
-    want = POOL.with_suffix(".n"); want.write_text(str(n)); live, coming, lock = {}, [0], threading.Lock()
+    """Run as its own process. Keeps n worker servers up and lists in POOL only those that answered a health check just now. It holds no memory of its own,
+    so it can be restarted at any time. Write a new number to POOL.n to grow or shrink. POOL.extra lists other servers, such as one on this machine."""
+    from datetime import datetime, timezone
+    from e2b import Sandbox, SandboxQuery
+    key = os.environ["SANDBOX_KEY"]; want = POOL.with_suffix(".n"); want.write_text(str(n)); coming, lock, pool = [0], threading.Lock(), ThreadPoolExecutor(24)
 
     def add():
-        try: u = one(); live[u] = time.time()
+        try: one()
         except Exception as e: print("fleet:", repr(e)[:150], flush=True); time.sleep(20)
         finally:
             with lock: coming[0] -= 1
+
+    def alive(u):
+        try: return b"ok" in urllib.request.urlopen(u + "/health", timeout=8).read()
+        except Exception: return False
     while True:
-        n = int(want.read_text() or 0); now = time.time(); old = [u for u, t in live.items() if now - t > life]
-        for u in [u for u, t in live.items() if now - t > life + 420]: live.pop(u)
-        while len(live) - len(old) + coming[0] < n:
+        try:
+            q, L = Sandbox.list(api_key=key, query=SandboxQuery(metadata={"job": NAME}), limit=100), []
+            while q.has_next: L += q.next_items()
+        except Exception as e: print("fleet list:", repr(e)[:100], flush=True); time.sleep(10); continue
+        n = int(want.read_text() or 0); age = lambda b: (datetime.now(timezone.utc) - b.started_at).total_seconds()
+        W = sorted((b for b in L if not (b.metadata or {}).get("brain")), key=age); U = [f"https://8080-{b.sandbox_id}.e2b.app" for b in W]; ok = [u for u, k in zip(U, pool.map(alive, U)) if k]
+        up = dict(zip((b.sandbox_id for b in W), (u in ok for u in U)))
+        for b in W:
+            if not up[b.sandbox_id] and age(b) > 240: Sandbox.kill(b.sandbox_id, api_key=key)      # it had time to load and does not answer
+        young = sum(age(b) < life and (up[b.sandbox_id] or age(b) <= 240) for b in W)            # includes servers that are still loading
+        if young + coming[0] < n and len(L) + coming[0] < 20:
             with lock: coming[0] += 1
             threading.Thread(target=add, daemon=True).start()
-        fresh = sorted((u for u in live if u not in old), key=live.get)[-n:] if n else []
-        x = POOL.with_suffix(".extra"); extra = x.read_text().split() if x.exists() else []
-        use = extra + (fresh if len(fresh) >= n else list(live)); POOL.with_suffix(".tmp").write_text(json.dumps(use)); POOL.with_suffix(".tmp").replace(POOL); time.sleep(3)
+        for b in W[n + 2:]: Sandbox.kill(b.sandbox_id, api_key=key)                     # the oldest go once enough younger ones exist
+        x = POOL.with_suffix(".extra"); extra = [u for u in (x.read_text().split() if x.exists() else []) if alive(u)]
+        POOL.with_suffix(".tmp").write_text(json.dumps(extra + ok)); POOL.with_suffix(".tmp").replace(POOL); time.sleep(4)
+
+
+HOSTS = Path("/tmp/critical-size-hosts.json")
+OWN = {   # small brains that the provider has put to sleep. Open weights, served by ourselves in 8 or 4 bits
+    "meta-llama/Llama-3.2-3B-Instruct": ("unsloth/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf", 2),
+    "Qwen/Qwen3-4B-Instruct-2507": ("unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf", 4),
+    "Qwen/Qwen2.5-7B-Instruct": ("bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf", 2),
+    "meta-llama/Llama-3.1-8B-Instruct": ("bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf", 1),     # only for the skill test, its lines ran at the provider
+    "openbmb/MiniCPM5-2B": ("openbmb/MiniCPM5-2B-GGUF/resolve/main/MiniCPM5-2B-Q8_0.gguf", 1),
+    "Qwen/Qwen2.5-Coder-7B-Instruct": ("bartowski/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf", 2),
+}
+
+
+def host(only=()):
+    """Start servers for the brains in OWN and write their addresses to HOSTS. They live for one hour."""
+    from e2b import Sandbox
+    def go(b):
+        s = Sandbox.create(NAME, api_key=os.environ["SANDBOX_KEY"], timeout=3600, metadata={"job": NAME, "brain": b})
+        _detach(s, f"curl -sL -o /home/user/m.gguf https://huggingface.co/{OWN[b][0]} && exec /srv/llama.cpp/build/bin/llama-server -m /home/user/m.gguf -c 32768 -np 4 -t 8 --jinja --cache-ram 0 --host 0.0.0.0 --port 8080 --no-webui")
+        u = f"https://{s.get_host(8080)}"; return b, u if ready(u, 200) else None
+    J = [b for b in OWN if not only or b in only for _ in range(OWN[b][1])]; H = json.loads(HOSTS.read_text()) if HOSTS.exists() and only else {}
+    for b in only: H[b] = []
+    with ThreadPoolExecutor(12) as ex:
+        for b, u in ex.map(go, J): H.setdefault(b, []).append(u) if u else print("failed", b)
+    HOSTS.write_text(json.dumps(H)); print({b: len(v) for b, v in H.items()})
 
 
 class Follow:
@@ -95,4 +139,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "build": print(build())
     if sys.argv[1] == "start": print("\n".join(start(int(sys.argv[2]))))
     if sys.argv[1] == "keep": keep(int(sys.argv[2]))
+    if sys.argv[1] == "host": host(sys.argv[2:])
     if sys.argv[1] == "stop": print("stopped", stop())

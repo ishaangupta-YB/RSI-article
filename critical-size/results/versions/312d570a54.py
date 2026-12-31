@@ -1,0 +1,100 @@
+
+FENCE = "`" * 3
+
+
+def extract(reply):
+    """Find the file in a reply. Try the widest block first, then each block alone."""
+    parts = reply.split(FENCE + "python")[1:]
+    if not parts: raise ValueError("no file in the reply")
+    blocks = [(FENCE + "python").join(parts).rsplit(FENCE, 1)[0]] + [p.split(FENCE, 1)[0] for p in parts]
+    for b in blocks:
+        try: compile(b, "agent.py", "exec")
+        except (SyntaxError, ValueError): continue
+        if "def solve" in b and "def improve" in b: return b
+    return blocks[0]
+
+
+def solve(task, env):
+    """
+    Strategy:
+    1. The small model is very poor at logic and arithmetic.
+    2. Route almost everything to Python, especially if it involves counting, 
+       math, base conversion, string manipulation, or riddles.
+    3. Use a more robust code extraction and execution loop.
+    4. If Python fails or is not routed, use a strict CoT prompt.
+    """
+    
+    # Expanded routing to capture riddles and probability
+    routing_prompt = (
+        "Analyze the task. Reply 'CODE' if it involves: math, probability, base conversion, "
+        "hex, binary, string manipulation, reversing, spelling, ciphers, counting, "
+        "logic puzzles, family relations, or any algorithmic process. "
+        "Reply 'DIRECT' only if it is a simple factual question (e.g., 'Who is the president?'). "
+        "TASK: " + task
+    )
+    route = env.small(routing_prompt, temperature=0.0).strip().upper()
+
+    if "CODE" in route:
+        # More restrictive prompt to force Python to handle the logic
+        prompt_code = (
+            "Write a Python script to solve this task. "
+            "Rules:\n"
+            "1. Print ONLY the final answer to stdout. No explanations, no markdown, no preamble.\n"
+            "2. For probability, output a reduced fraction (e.g., '3/5').\n"
+            "3. For Caesar ciphers, try all 26 shifts and pick the one that looks like English, "
+            "or deduce the shift. Print only the decrypted string.\n"
+            "4. For base conversions, use int(n, base) and a custom function for target base > 10.\n"
+            "5. For logic/riddles, represent the logic in code (e.g., set of siblings).\n"
+            f"TASK: {task}"
+        )
+        code_res = env.small(prompt_code, temperature=0.0).strip()
+        
+        # Robust extraction of code
+        if "```python" in code_res:
+            code = code_res.split("```python")[1].split("```")[0]
+        elif "```" in code_res:
+            code = code_res.split("```")[1].split("```")[0]
+        else:
+            code = code_res
+
+        try:
+            # Run code and get output
+            exec_res = env.python(code)
+            stdout = exec_res.get("stdout", "").strip()
+            if stdout:
+                # Trim quotes and trailing punctuation that might be added by the model
+                return stdout.strip('"').strip("'").strip()
+        except Exception:
+            pass
+
+    # Fallback: Direct answer with a very strict format
+    cot_prompt = (
+        "Solve this task. Think step-by-step, but ensure the very last line "
+        "is exactly 'Answer: <result>'.\n\n"
+        f"TASK: {task}"
+    )
+    
+    res = env.small(cot_prompt, temperature=0.0)
+    if "Answer:" in res:
+        return res.split("Answer:")[-1].strip().strip('"').strip("'")
+    
+    return res.strip().strip('"').strip("'")
+
+
+def improve(source, report, env):
+    """Write a better version of this file. Return its complete source code as a string."""
+    wrong = [r for r in report["results"] if not r["correct"]][:5]
+    cases = "\n\n".join("TASK: " + r["task"] + "\nEXPECTED: " + r["expected"] + "\nGOT: " + r["got"] for r in wrong)
+    
+    prompt = (
+        "You are an agent that improves itself. Your whole program is one Python file. "
+        "The goal is to maximize the score on a set of diverse tasks. "
+        "The small model is weak at mental math/spelling but okay at Python. "
+        "Analyze failure cases: check if routing failed (should have used CODE) or if the generated code was wrong. "
+        "Make prompts more restrictive and precise. Ensure the final answer is trimmed of quotes.\n\n"
+        + env.doc
+        + "\n\nYOUR CURRENT FILE:\n" + source
+        + "\n\nYOUR SCORE: " + str(report["score"]) + "\n\nFAILURE CASES:\n" + cases
+        + "\n\nReply with the complete new file in one " + FENCE + "python code block."
+    )
+    return extract(env.big(prompt))

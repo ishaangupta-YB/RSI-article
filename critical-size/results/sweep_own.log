@@ -1,0 +1,6 @@
+19 lines to run
+1/19 8.5m Qwen3-4B-Instruct-2507 unjudged 2 0.0615 -> 0.0 DEAD ['worse'] small 0 hits 3040
+2/19 20.9m Llama-3.2-3B-Instruct unjudged 1 0.1077 -> 0.0 DEAD ['same', 'worse'] small 0 hits 3362
+3/19 33.2m Llama-3.2-3B-Instruct frozen 1 0.1077 -> 0.1077 alive ['same', 'failed check', 'same', 'worse', 'failed check', 'failed check', 'failed check', 'same'] small 0 hits 4156
+4/19 35.2m Llama-3.2-3B-Instruct judged 0 0.0769 -> 0.0769 alive ['same', 'failed check', 'failed check', 'same', 'failed check', 'failed check', 'failed check', 'worse'] small 0 hits 4212
+5/19 35.3m Llama-3.2-3B-Instruct frozen 0 0.0769 -> 0.0769 alive ['failed check', 'failed check', 'worse', 'same', 'failed check', 'failed check', 'failed check', 'failed check'] small 0 hits 4212

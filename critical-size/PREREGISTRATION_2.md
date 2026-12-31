@@ -14,3 +14,9 @@ with the unjudged and judged ways of living, 3 replicates, 8 brain calls. Any mo
 Both rewrite the same parents, namely the seed and one middling version, with the same tasks shown. Every driver gets 4 tries per parent and at most 3 brain calls per try.
 The middling parent is the version with the median score among all first accepted children in the judged lines of these brains.
 *Prediction.* No clear difference. The 95% interval for evolved minus seed, in the mean score of the child, includes zero. A child that does not load scores 0. No child counts as the parent.
+
+## Amendment, 31 December 2026, 02:35 UTC
+
+The provider will not wake sleeping models for my account today. The list for A changed for that reason alone. Awake and added: Nemotron 3 Nano 30B, Qwen3.5 35B, Gemma 4 31B, Qwen3 VL 4B. Kept: Qwen3.5 9B.
+Hosted by myself: MiniCPM5 2B in 8 bits, Qwen2.5 Coder 7B in 4 bits. Dropped: Granite 3B and 30B, Coder 14B, Gemma 3 27B, Qwen3 30B. Granite 3B had three finished lines without
+a judge. They are set aside in `results/pilot/granite.jsonl`, and not analysed. No old large model is left, so A can show whether a new small brain does better than an old small one, but not whether an old large one keeps up.

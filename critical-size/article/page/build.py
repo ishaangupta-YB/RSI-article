@@ -57,6 +57,9 @@ def data():
                 z = {e: dict(v=rnd(v.mean(), 2), lo=rnd(v.mean() - stats.t.ppf(.975, len(v) - 1) * stats.sem(v), 2), hi=rnd(v.mean() + stats.t.ppf(.975, len(v) - 1) * stats.sem(v), 2)) for e, v in q.items()}
                 D["improver"].append(dict(name=f"{b['label']}, {pn}", seed=z[False], evo=z[True]))
         D["impX"] = [0, float(np.ceil(max(max(r["seed"]["hi"], r["evo"]["hi"]) for r in D["improver"]) / 10) * 10)]
+    f = R / "ideas.json"
+    if f.exists():
+        q = json.loads(f.read_text()); by = {b["name"]: b for b in q["brains"]}; D["ideas"] = dict(w=q["scores_with"], o=q["scores_without"], rows=[dict(label=b["label"], had=by[b["name"]]["had_idea"], of=by[b["name"]]["births_from_seed"]) for b in out if b["name"] in by]); D["ideaX"] = round(float(np.ceil(max(q["scores_with"]) * 10) / 10), 1)
     sp = importlib.util.spec_from_file_location("old_build", ROOT / "article/page/build.py"); old = importlib.util.module_from_spec(sp); sp.loader.exec_module(old); q = old.data(); D.update({k: q[k] for k in ("curves", "foreign")})
     return D
 

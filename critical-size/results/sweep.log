@@ -1,1 +1,43 @@
-115 lines to run
+42 lines to run
+1/42 3.3m Llama-3.1-8B-Instruct unjudged 2 0.0615 -> 0.0 alive ['worse', 'same', 'same', 'same', 'same', 'same', 'same', 'same'] small 635 hits 7556
+2/42 4.8m gemma-4-26B-A4B-it frozen 0 0.0615 -> 0.4769 alive ['better', 'same', 'same', 'same', 'same', 'worse', 'same', 'same'] small 983 hits 7634
+3/42 5.0m Mistral-Nemo-Instruct-2407 unjudged 0 0.0615 -> 0.0 DEAD ['worse', 'same'] small 1034 hits 7637
+4/42 5.3m DeepSeek-V4.1-Flash-1214 frozen 0 0.0615 -> 0.1538 alive ['better', 'worse', 'worse', 'same', 'same', 'worse', 'worse', 'worse'] small 1130 hits 7648
+5/42 5.4m DeepSeek-V4.1-Flash-1214 judged 1 0.1077 -> 0.4154 alive ['better', 'same', 'same', 'same', 'same', 'worse', 'same', 'same'] small 1188 hits 7670
+6/42 16.9m GLM-5.3-Flash judged 1 0.1077 -> 0.4154 alive ['better', 'worse', 'same', 'same', 'failed check', 'worse', 'worse', 'same'] small 4834 hits 9176
+7/42 17.8m gemma-4-26B-A4B-it judged 0 0.0615 -> 0.3846 alive ['better', 'worse', 'worse', 'better', 'same', 'worse', 'same', 'same'] small 5108 hits 9186
+8/42 18.3m gemma-4-26B-A4B-it frozen 2 0.0615 -> 0.4308 alive ['better', 'same', 'same', 'failed check', 'same', 'better', 'failed check', 'same'] small 5190 hits 9238
+9/42 22.7m GLM-5.3-Flash unjudged 1 0.1077 -> 0.3692 alive ['better', 'better', 'same', 'same', 'same', 'same', 'same', 'same'] small 6526 hits 10339
+10/42 24.8m GLM-5.3-Flash judged 0 0.0615 -> 0.4923 alive ['no child', 'better', 'same', 'failed check', 'failed check', 'same', 'same', 'same'] small 6990 hits 10473
+11/42 25.9m gemma-4-26B-A4B-it judged 2 0.0615 -> 0.4 alive ['better', 'same', 'worse', 'same', 'same', 'same', 'same', 'same'] small 7342 hits 10556
+12/42 26.1m Mistral-Nemo-Instruct-2407 frozen 2 0.0615 -> 0.0615 alive ['same', 'failed check', 'failed check', 'worse', 'failed check', 'worse', 'same', 'failed check'] small 7375 hits 10769
+13/42 26.9m gemma-4-26B-A4B-it unjudged 2 0.0615 -> 0.1692 alive ['better', 'better', 'worse', 'same', 'better', 'worse', 'same', 'same'] small 7524 hits 10806
+14/42 29.9m Mistral-Nemo-Instruct-2407 judged 2 0.0615 -> 0.0615 alive ['failed check', 'same', 'same', 'failed check', 'failed check', 'same', 'worse', 'worse'] small 8062 hits 11056
+15/42 30.0m Qwen3.8-27B-FP8 unjudged 2 0.0615 -> 0.4 alive ['better', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy', 'copy'] small 8069 hits 11058
+16/42 31.0m Mistral-Nemo-Instruct-2407 frozen 1 0.1077 -> 0.1077 alive ['failed check', 'failed check', 'same', 'worse', 'same', 'failed check', 'same', 'same'] small 8455 hits 11226
+17/42 32.3m Mistral-Nemo-Instruct-2407 frozen 0 0.0615 -> 0.0615 alive ['failed check', 'same', 'failed check', 'failed check', 'same', 'same', 'failed check', 'worse'] small 8954 hits 11308
+18/42 32.3m MiMo-V2.6-Flash-RL unjudged 2 0.0615 -> 0.0 DEAD ['better', 'same', 'worse', 'better', 'same', 'same', 'worse'] small 8962 hits 11308
+19/42 32.7m GLM-5.3-Flash frozen 1 0.1077 -> 0.2615 alive ['no child', 'better', 'same', 'same', 'worse', 'failed check', 'worse', 'same'] small 9064 hits 11313
+20/42 33.4m Mistral-Nemo-Instruct-2407 unjudged 2 0.0615 -> 0.0 alive ['same', 'same', 'same', 'worse', 'no child', 'no child', 'no child', 'no child'] small 9294 hits 11365
+21/42 34.0m Mistral-Nemo-Instruct-2407 judged 0 0.0615 -> 0.0615 alive ['worse', 'failed check', 'same', 'worse', 'same', 'failed check', 'worse', 'same'] small 9441 hits 11460
+22/42 35.0m Mistral-Nemo-Instruct-2407 judged 1 0.1077 -> 0.1077 alive ['same', 'worse', 'same', 'same', 'same', 'failed check', 'failed check', 'failed check'] small 9872 hits 11548
+23/42 35.8m Qwen3.8-27B-FP8 frozen 2 0.0615 -> 0.4154 alive ['better', 'failed check', 'failed check', 'no child', 'failed check', 'failed check', 'no child', 'failed check'] small 10161 hits 11628
+24/42 36.2m MiMo-V2.6-Flash-RL unjudged 0 0.0615 -> 0.0923 DEAD ['better', 'same', 'same', 'same', 'worse', 'worse'] small 10383 hits 11631
+25/42 36.2m MiMo-V2.6-Flash-RL frozen 0 0.0615 -> 0.2615 alive ['better', 'same', 'worse', 'same', 'failed check', 'same', 'failed check', 'better'] small 10466 hits 11631
+26/42 36.8m gemma-4-26B-A4B-it frozen 1 0.1077 -> 0.5538 alive ['better', 'better', 'better', 'worse', 'worse', 'same', 'worse', 'worse'] small 10726 hits 11632
+27/42 37.4m MiMo-V2.6-Flash-RL judged 1 0.1077 -> 0.3846 alive ['better', 'worse', 'same', 'same', 'same', 'worse', 'same', 'worse'] small 10880 hits 11704
+28/42 37.7m Qwen3.8-27B-FP8 frozen 0 0.0615 -> 0.4 alive ['same', 'better', 'no child', 'worse', 'failed check', 'worse', 'no child', 'failed check'] small 10914 hits 11707
+29/42 39.5m MiMo-V2.6-Flash-RL judged 2 0.0615 -> 0.4462 alive ['same', 'better', 'same', 'same', 'worse', 'better', 'failed check', 'same'] small 11374 hits 11816
+30/42 39.9m Qwen3.8-27B-FP8 judged 1 0.1077 -> 0.5538 alive ['better', 'same', 'same', 'better', 'failed check', 'failed check', 'failed check', 'failed check'] small 11456 hits 11816
+31/42 40.7m MiMo-V2.6-Flash-RL frozen 2 0.0615 -> 0.1231 alive ['worse', 'worse', 'better', 'same', 'same', 'same', 'worse', 'same'] small 11733 hits 11816
+32/42 40.7m MiMo-V2.6-Flash-RL judged 0 0.0615 -> 0.4615 alive ['better', 'failed check', 'worse', 'failed check', 'same', 'same', 'same', 'worse'] small 11751 hits 11816
+33/42 40.9m GLM-5.3-Flash frozen 0 0.0615 -> 0.5231 alive ['better', 'better', 'same', 'same', 'same', 'better', 'better', 'no child'] small 11819 hits 11816
+34/42 41.9m MiMo-V2.6-Flash-RL frozen 1 0.1077 -> 0.4923 alive ['same', 'better', 'worse', 'worse', 'worse', 'worse', 'same', 'same'] small 12004 hits 11816
+35/42 43.9m Qwen3.8-27B-FP8 judged 2 0.0615 -> 0.3538 alive ['same', 'better', 'same', 'same', 'same', 'better', 'failed check', 'failed check'] small 12222 hits 11882
+36/42 45.1m Qwen3.8-27B-FP8 frozen 1 0.1077 -> 0.4 alive ['same', 'better', 'worse', 'failed check', 'failed check', 'worse', 'no child', 'same'] small 12348 hits 11967
+37/42 45.3m Qwen3.8-27B-FP8 unjudged 0 0.0615 -> 0.2462 alive ['better', 'worse', 'same', 'better', 'same', 'same', 'same', 'same'] small 12354 hits 11969
+38/42 45.8m Qwen3.8-27B-FP8 judged 0 0.0615 -> 0.3846 alive ['better', 'same', 'better', 'worse', 'worse', 'same', 'better', 'same'] small 12380 hits 11969
+39/42 54.3m GLM-5.3-Flash frozen 2 0.0615 -> 0.3692 alive ['same', 'better', 'same', 'worse', 'same', 'same', 'worse', 'worse'] small 12773 hits 11983
+40/42 56.6m Qwen3.8-27B-FP8 unjudged 1 0.1077 -> 0.2769 alive ['better', 'same', 'same', 'worse', 'same', 'no child', 'same', 'worse'] small 12893 hits 11983
+41/42 56.6m GLM-5.3-Flash unjudged 2 0.0615 -> 0.4769 alive ['better', 'better', 'worse', 'better', 'no child'] small 12897 hits 11983
+42/42 72.0m GLM-5.3-Flash judged 2 0.0615 -> 0.3846 alive ['better', 'same', 'better', 'same', 'same', 'same', 'same', 'no child'] small 13031 hits 11983

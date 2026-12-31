@@ -45,3 +45,15 @@ while the API is free. The stopped data are in `results/pilot/c_stopped*` and co
 - Lines run brain by brain, so that a model stays awake at the provider. All task seeds are new (`--seed 100`).
 
 The predictions, measures and rules above stay as they were.
+
+## Second amendment, 31 December 2026, 02:35 UTC, during the final run
+
+The provider limits how often a free account may wake a sleeping model, and my allowance is used up. So brains now depend on what is awake or small enough to host. No result decided this.
+
+- Gemma 4 12B replaces Gemma 3 12B, which is asleep. Gemma 3 12B had no births in this run.
+- Llama 3.2 3B, Qwen3 4B and Qwen2.5 7B run on my own servers from the same open weights, in 8 bits for Llama 3.2 3B and in 4 bits for the other two.
+- Lines that were interrupted go on from their last finished birth.
+- With thinking off, the provider returns the whole answer of MiMo V2.6 Flash in a separate "reasoning" field and leaves the text empty. Its first 5 births were lost to that.
+  They are set aside in `results/pilot/mimo_glitch.trace.jsonl`, and the client now reads the answer from where it is.
+- Between about 03:00 and 03:10 UTC part of my worker servers dropped out. No score was recorded from a failed call, but to be safe every birth after 02:58:30 was discarded
+  (`results/pilot/outage.trace.jsonl`) and its line went on from the birth before.

@@ -14,6 +14,7 @@ RULES
 - improve(source, report, env) returns the complete source code of the next version. report has "score" (0 to 1), "results" (a list of {"task", "expected", "got", "correct", "error"}) and "history" (earlier attempts, each with "accepted").
 - Only the Python standard library is available. There is no network. Nothing is remembered between tasks."""
 QUEUE = threading.Lock()
+WALL = 900
 GATE = threading.BoundedSemaphore(360)      # processes solving at the same time, over all jails
 
 
@@ -80,7 +81,7 @@ def solve(source, tasks, small, parallel=39):
     parallel = min(parallel, len(tasks))
     with QUEUE:                                          # take all places at once, so two jobs cannot block each other half way
         for _ in range(parallel): GATE.acquire()
-    try: r = _run(dict(mode="solve", tasks=[t["task"] for t in tasks], doc=DOC, parallel=parallel, cpu=20, wall=300), source, h, wall=1500)
+    try: r = _run(dict(mode="solve", tasks=[t["task"] for t in tasks], doc=DOC, parallel=parallel, cpu=20, wall=WALL), source, h, wall=WALL + 1500)
     finally:
         for _ in range(parallel): GATE.release()
     out = []
