@@ -32,7 +32,7 @@ def data():
     out.sort(key=lambda b: (b["skill"] if b["skill"] is not None else (b["params"] or 500) / 1e4, b["params"] or 500)); D = dict(brains=out)
     D["heroStart"] = [b["name"] for b in out if b["un"] and b["ju"]].index("deepseek-flash"); D["heroY"] = round(np.ceil(max(v for b in out for k in ("un", "ju") for l in b[k] for v in l["y"]) * 5) / 5, 1)
     D["critX"] = round(np.ceil(max([b["skill"] or 0 for b in out] + [.2]) * 5) / 5, 1); D["critLabels"] = json.loads((H / "labels.json").read_text())
-    g = [100 * np.mean([l["gain"] for l in b[k]]) for b in out if b["fr"] for k in ("un", "ju", "fr")]; D["armsX"] = [float(np.floor(min(g) / 10) * 10), float(np.ceil(max(g) / 10) * 10)]
+    g = [100 * np.mean([l["gain"] for l in b[k]]) for b in out for k in ("un", "ju", "fr") if b[k]]; D["armsX"] = [float(np.floor(min(g) / 10) * 10), float(np.ceil(max(g) / 10) * 10)]
     E = {(d["version"], d["set"]): d for d in rows("exam.jsonl")}
     if E and L:
         bits = lambda v, s="sealed": [int(c) for c in E[v, s]["right"]]; v0 = next(b["parent"] for l in L for b in l["births"] if b["n"] == 0); X = []
@@ -45,8 +45,8 @@ def data():
         D["exam"] = X; D["examX"] = float(np.ceil(max(x["hi"] for x in X) / 10) * 10)
     LL = rows("lines_long.jsonl")
     if LL:
-        D["long"] = [dict(label=b["label"], x=list(range(25)), s=[dict(name=n, c=c, y=[rnd(v) for v in np.mean([curve(l, 24)["y"] for l in LL if l["brain"] == b["id"] and l["arm"] == a], 0)]) for a, c, n in (("unjudged", "c", "no judge"), ("judged", "a", "judged"))]) for b in B if any(l["brain"] == b["id"] for l in LL)]
-        D["longY"] = round(np.ceil(max(max(s["y"]) for w in D["long"] for s in w["s"]) * 5) / 5, 1)
+        D["long"] = [dict(label=b["label"], x=list(range(25)), s=[dict(name=n, c=c, y=[rnd(v) for v in np.mean([curve(l, 24)["y"] for l in LL if l["brain"] == b["id"] and l["arm"] == a], 0)]) for a, c, n in (("unjudged", "c", "no judge"), ("judged", "a", "judged"))]) for b in B if all(sum(l["brain"] == b["id"] and l["arm"] == a for l in LL) >= 3 for a in ("unjudged", "judged"))]
+        if D["long"]: D["longY"] = round(np.ceil(max(max(s["y"]) for w in D["long"] for s in w["s"]) * 5) / 5, 1)
     I = rows("improver.jsonl")
     if I:
         D["improver"] = []
@@ -71,8 +71,27 @@ def code(v, a=None, z=None):
     return "<pre><code>" + html.escape(s.strip()) + "</code></pre>"
 
 
+PARTS = [f for f in ("part1.md", "part2.md", "part3.md", "part3b.md", "part4.md", "part4c.md", "part4b.md", "part4d.md") if (P / "article" / f).exists()]
+
+
+def slots():
+    """Numbers for the text. Everything comes from facts.json and the other result files."""
+    F = json.loads((R / "facts.json").read_text()); I = {b["name"]: b for b in json.loads((R / "ideas.json").read_text())["brains"]}; t = json.loads((R / "ideas.json").read_text())["total"]; O = json.loads((R / "one_line.json").read_text()); b = F["by_brain"]
+    p = lambda x: f"{x:.0f}%"; pts = lambda x: f"{abs(x):.0f}"; e = F["exam"]; fam = e["families"]; S = {d["name"]: 100 * d["skill"] for d in rows("skill.jsonl")}; above = [n for n in b if np.mean(b[n].get("judged", dict(gain=[0]))["gain"]) >= 10]; low = [n for n in b if "judged" in b[n] and n not in above]
+    bu, au = F["below_unjudged"], F["above_unjudged"]
+    return dict(births=F["births"], brains=F["brains_with_finished_lines"], versions=F["versions"], bj_lines=F["below_judged"]["lines"], aj_lines=F["above_judged"]["lines"], aj_min=pts(F["above_judged"]["min"]), aj_max=pts(F["above_judged"]["max"]), bu_dead=bu["dead"], bu_lines=bu["lines"], all_dead=bu["dead"] + au["dead"], all_un=bu["lines"] + au["lines"],
+                best_without=p(100 * t["best_without"]), without=t["children_without"], with_idea=t["children_with_idea"], nemo_of=I["nemotron-30b"]["births_from_seed"], mini_of=I["minicpm5-2b"]["births_from_seed"], q8_of=I["qwen3-8b"]["births_from_seed"], q8=p(S["qwen3-8b"]), ds=p(S["deepseek-flash"]),
+                skill_above_min=p(min(S[n] for n in above if n in S)), skill_below_max=p(max(S[n] for n in low if n in S)), gemma_j=pts(b["gemma-26b"]["judged"]["mean"]), mimo_j=pts(b["mimo-flash"]["judged"]["mean"]), gemma_u=pts(b["gemma-26b"]["unjudged"]["mean"]), mimo_u=pts(b["mimo-flash"]["unjudged"]["mean"]), fragile_dead=b["gemma-26b"]["unjudged"]["dead"] + b["mimo-flash"]["unjudged"]["dead"],
+                ex_judge=p(e["above_judged_mean"]["judge"]), ex_sealed=p(e["above_judged_mean"]["sealed"]), ex_seed=p(e["seed"]["sealed"]), ex_hand=p(e["by_hand"]["sealed"]), fam_arith=p(np.mean([fam["basic_arithmetic"], fam["chain_sum"]])), one_bad=O["agents"] - O["kept_both_lines"], one_n=O["agents"], trials=F["births_with_a_trial"], first1=p(100 * F["share_in_first_call"]), first3=p(100 * F["share_of_gain_in_first_3_calls"]))
+
+
 def page():
-    body = "\n".join((P / "article" / f).read_text() for f in ("part1.md", "part2.md", "part3.md", "part4.md") if (P / "article" / f).exists()); M = json.loads((P / "article/meta.json").read_text()); D = data(); nav = []
+    body = "\n".join((P / "article" / f).read_text() for f in PARTS); sl = slots()
+    for k, v in sl.items(): body = body.replace(f"@@{k}@@", str(v))
+    if "@@" in body: print("OPEN SLOTS", sorted(set(re.findall(r"@@\w+@@", body))))
+    M = json.loads((P / "article/meta.json").read_text()); D = data(); nav = []
+
+    text = body
 
     def f(x):
         k = x.group(1)
@@ -81,7 +100,7 @@ def page():
             _, title, parts, cap = k.split("|", 3); h = diagrams.fig(title, '<div class="two">' + "".join(f"<div><h5>{a}</h5>{code(*b.split('@'))}</div>" for a, b in (p.split("=", 1) for p in parts.split(";"))) + "</div>", cap)
         else: name, title, cap = k.split("|", 2); h = diagrams.fig(title, f'<div data-fig="{name}"></div>', cap)
         return "\n\n" + h.replace("\n\n", "\n&#8203;\n") + "\n\n"
-    body = re.sub(r"^\{\{fig:(.*?)\}\}$", f, body, flags=re.M); (P / "article/article.md").write_text(f"# {TITLE}\n\n" + "\n".join((P / "article" / x).read_text() for x in ("part1.md", "part2.md", "part3.md", "part4.md") if (P / "article" / x).exists()))
+    body = re.sub(r"^\{\{fig:(.*?)\}\}$", f, body, flags=re.M); (P / "article/article.md").write_text(f"# {TITLE}\n\n" + text)
     h = markdown.markdown(body, extensions=["tables", "fenced_code", "toc", "md_in_html"]).replace("<table>", '<div class="wide"><table class="stack">').replace("</table>", "</table></div>")
 
     def lab(t):

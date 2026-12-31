@@ -15,7 +15,8 @@ if __name__ == "__main__":
     def one(b):
         if b["id"] in have or (only and b["name"] not in only): return
         from lab import fleet
-        r = jail.solve(src, T, lambda p, sy, t, m, nth: big(b["id"], p, 0.0, "skill", max_tokens=8000))
+        if b["id"].startswith("local:"): small = models.Small(); fleet.Follow(small); r = jail.solve(src, T, small)      # the worker as its own brain runs on the worker servers
+        else: r = jail.solve(src, T, lambda p, sy, t, m, nth: big(b["id"], p, 0.0, "skill", max_tokens=8000))
         d = dict(brain=b["id"], name=b["name"], n=len(T), skill=sum(x["correct"] for x in r) / len(T), solved=[t["family"] for t, x in zip(T, r) if x["correct"]], errors=sum(x["error"] is not None for x in r))
         with open(out, "a") as f: f.write(json.dumps(d) + "\n")
         print(d["name"], round(d["skill"], 3), "errors", d["errors"], flush=True)

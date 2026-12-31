@@ -1,0 +1,19 @@
+{
+ "agents": 31,
+ "kept_both_lines": 14,
+ "one_line": 14,
+ "other": {
+  "4a79abede3": [
+   "```python\nprint('1 2')\nprint('3 4')\n```",
+   null
+  ],
+  "5459625e3e": [
+   "print('3 4')",
+   null
+  ],
+  "af20126549": [
+   "1",
+   null
+  ]
+ }
+}

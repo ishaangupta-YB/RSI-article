@@ -92,11 +92,11 @@ def keep(n, life=3000):
 HOSTS = Path("/tmp/critical-size-hosts.json")
 OWN = {   # small brains that the provider has put to sleep. Open weights, served by ourselves in 8 or 4 bits
     "meta-llama/Llama-3.2-3B-Instruct": ("unsloth/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf", 2),
-    "Qwen/Qwen3-4B-Instruct-2507": ("unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf", 4),
-    "Qwen/Qwen2.5-7B-Instruct": ("bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf", 2),
+    "Qwen/Qwen3-4B-Instruct-2507": ("unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf", 3),
+    "Qwen/Qwen2.5-7B-Instruct": ("bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf", 1),
     "meta-llama/Llama-3.1-8B-Instruct": ("bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf", 1),     # only for the skill test, its lines ran at the provider
     "openbmb/MiniCPM5-2B": ("openbmb/MiniCPM5-2B-GGUF/resolve/main/MiniCPM5-2B-Q8_0.gguf", 1),
-    "Qwen/Qwen2.5-Coder-7B-Instruct": ("bartowski/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf", 2),
+    "Qwen/Qwen2.5-Coder-7B-Instruct": ("bartowski/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf", 1),
 }
 
 

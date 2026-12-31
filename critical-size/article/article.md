@@ -184,11 +184,71 @@ I ran a pilot on separate tasks, then wrote down five predictions and [committed
 
 ## What happened
 
-{{fig:swarm|One idea separates them|x}}
+Across the main run and its follow-up I watched 916 births. Nobody touched any of them.
 
-{{fig:share|Who had it|x}}
+### There is a line
 
-{{fig:crit|Skill decides it|x}}
+{{fig:arms|Same seed, same budget, different brains|Points gained on hidden kinds of tasks after eight rewrites, average of three lines. Brains are sorted by how many tasks they solve themselves. The follow-up brains had no frozen runs.}}
+
+Look at the solid blue dots first. Those are agents that rewrote themselves with a judge watching. For the weaker brains they sit on zero, and I mean exactly zero. 24 lines used up their thoughts and not one improved. For the stronger brains every single line improved, 18 out of 18, by 12 to 46 points.
+
+There is nothing in between. No brain lifted its agent a little.
+
+And above the line, more brain bought nothing extra. Gemma 4 with 26 billion parameters did as well as GLM with 321 billion. DeepSeek, the largest, had the lowest average of the group.
+
+Now the grey dots, where nobody judges. Below the line this is von Neumann's degenerative case, live. The agents got worse, and 15 of 25 lines died because a version could no longer produce a child.
+
+### One idea makes the difference
+
+I expected the line to be about coding skill. It is more specific than that. I read the code of every child, and almost everything comes down to one idea.
+
+> Ask the worker to write a program, then run the program.
+
+The worker can't do arithmetic or count letters. It can write a short script that does. An agent that knows this goes from about 8% to over 40% with the same worker.
+
+{{fig:swarm|One idea separates the winners|Each child of each brain, by its score on the judge's tasks. I sorted them by reading the code automatically. The best child without the idea solves 12%.}}
+
+Out of 306 children that lack the idea, none got past 12%. The idea was never hidden. My tool description says that the worker is "decent at writing short Python programs". Every brain read that sentence every time. The strong ones acted on it almost at once. The weak ones patched the examples in front of them.
+
+{{fig:code|Two first rewrites of the same seed|Mistral Nemo 12B. Still at 11%=3a49863af8@def solve@def improve;Gemma 4 26B. Up to 48%=6b5f8a338a@def solve@    # Attempt 2|Both brains saw the seed, the tool description and four mistakes. Left, a rule for each mistake. Right, a method for any task. The right one goes on with two fallbacks that I left out here.}}
+
+{{fig:share|How often each brain has the idea|Births straight from the seed, where the idea is still missing.}}
+
+Two brains spoil the simple story that size decides.
+
+**Nemotron 3 Nano** has 33 billion parameters and had the idea once in 27 births. It stayed below the line. **MiniCPM5** has two and a half billion and also had it once, in 14. That one child jumped to 43%.
+
+### It is a cliff
+
+I also tested the brains themselves. Each one got 38 fresh tasks and wrote one program per task, with no agent around it. That gives every brain a skill score, and it lets me place the line.
+
+{{fig:crit|Seven points of skill, and everything changes|Each large dot is one brain. Across, the share of tasks it solves alone. Up, what its judged agents gained on average. The skill scores rest on 38 tasks, so each is uncertain by about 7 points either way.}}
+
+Every brain that improved its agent solves at least 79% of the tasks alone. Every brain that didn't solves at most 71%. Von Neumann's critical size, for this agent and these tasks, lies somewhere in that gap.
+
+What surprises me is the shape. Qwen3 8B solves 71% of the tasks alone. It can write exactly the kind of program its agent needs. In 51 births it never told its agent to do that, and its agent gained nothing. Skill rises gradually from brain to brain. The ability to improve does not. It is absent, and then it is there.
+
+Skill also places the line better than size does. Nemotron has more parameters than Gemma 4 26B and sits below it on both counts.
+
+### What the judge is worth
+
+The judge looks harmless in the first chart. It isn't. Take two brains above the line, Gemma 4 26B and MiMo. With a judge their agents gained 35 and 35 points. Without one they ended 2 and 5 points down, and 5 of those 6 lines died.
+
+{{fig:fates|What the births looked like|Every birth of every brain, judged on 65 hidden tasks against its parent. "No usable file" means that the file did not load or that its improve() could not hand back a file.}}
+
+These brains find the big idea at once. They also break things about as often as they fix them. Without a judge the first bad child undoes everything, and it only takes one. With a judge the good idea stays and the bad children disappear.
+
+So there are really three zones. Weak brains can't improve the agent, with or without a judge. The strongest can afford to live without one, most of the time. In the middle sit capable brains that either succeed or go extinct depending on whether someone checks their work. I suspect that is where most AI systems live today.
+
+### Does the improvement carry over?
+
+{{fig:finals|The final exam, on kinds of tasks nobody trained on|132 tasks on grids and arithmetic. Averages of three judged agents per brain, 95% intervals over tasks. Brains whose agents never changed are left out, since they score the same as the seed.}}
+
+Yes, and it shrinks. On the judge's kinds of tasks the improved agents solve 42%. On the sealed kinds they solve 25%, up from 4% for the seed. My own quick attempt at a program-writing agent, which I wrote by hand for comparison, gets 11% there.
+
+The average hides a split. Arithmetic works and grids don't. Agents solve 62% of the simple sums and almost none of the matrix tasks. I thought I knew why. Many agents keep only the first line of the program's output, which is fine for a number and fatal for a grid. So I tested it, and 17 of 31 improved agents do ruin a correct answer with two lines. But the agents that keep both lines score zero on grids as well. The real reason is simpler. The half-billion worker can't write those programs, and no scaffold can lend it a skill it doesn't have.
+
+That is the ceiling of this whole exercise. The agent can only organise what its worker is able to do.
 
 ## The warm-up that taught me what to measure
 
@@ -203,3 +263,55 @@ Before the language model agent I built something smaller, called Tabletop RSI. 
 **A better product is not a better improver.** In a second stage language models rewrote the optimizer's code. The optimizer improved a lot. Its skill at improving other programs did not move beyond what simple tuning had already given it. The rising curve could not tell me that. I had to measure it separately.
 
 That last one is why the language model agent has a frozen arm, and why I tested its rewriter on its own.
+
+## What this says about real RSI
+
+A 40-line agent that solves puzzles is not a frontier lab. The exact position of the line means nothing outside my setup. Give the agent an easier job or a better tool description and it will move. What I'd carry over is the shape of what happened.
+
+1. **Expect a cliff.** If a system needs one key idea to improve itself, progress looks like nothing at all until the model is good enough to have that idea. Then most of the gain arrives at once. A flat curve is weak evidence that the next model will be flat too.
+2. **Ask what the improvement consists of.** Every successful agent here found the same idea. They discovered how to use a tool they already had. That is real progress, and it is also a one-time gain.
+3. **The judge matters most in the middle.** The weakest brains can't use one and the strongest can sometimes do without. For everything between, checking each step was the difference between a gain of 35 points and extinction.
+4. **Something always sets the ceiling.** Here it was the worker. A brain with 763 billion parameters hit the same wall as one with 26 billion, because the wall wasn't in the brain. In a real lab the wall might be compute, or data, or experiments that take a month.
+5. **Offered tools go unused.** Every version could try out its children on practice tasks before releasing them. In 916 births, 4 did, all by one brain. An ability to improve the process was sitting there and nearly everyone ignored it.
+
+### What's next
+
+The agent is version one of something larger, and I built it so that the next parts can be unfrozen one at a time.
+
+- **Unfreeze the worker.** This is the step I want most, because the worker set the ceiling. Every successful run already saves its programs with a verdict, right or wrong. That is training data. First plain fine-tuning (SFT) on the programs that worked. Then reinforcement learning (GRPO), where the reward is whether the answer checks out. The agent would then improve its own code and its own model, and the question becomes whether the two together get past the wall that stopped one alone.
+- **Judge the rewriter.** My judge only asks whether a child solves more tasks. The next one should also ask whether it has better children.
+- **Hand over the idea.** If a weak brain starts from an agent that already has the big idea, can it improve that? If so, the line is about discovery. If not, it is about everything.
+- **Move the line on purpose.** Better tool descriptions, more examples, a longer memory of past failures. Each should shift it, and it would be good to know by how much.
+- **Let someone else break it.** The code, every version of every agent, all prompts and replies, and the predictions with their dates are in [the repository](https://github.com/ishaangupta-YB/RSI-article/tree/claude/quirky-franklin-er12ss/critical-size).
+
+## Where RSI goes from here
+
+I'd put the near future in three steps, and they are not equally certain.
+
+**Already happening.** Loops with a fixed judge spread everywhere a computer can check the answer. Kernels, prompts, agent code, detection rules, schedules. Google's six patterns are a good preview. This is useful, and it will mostly be boring.
+
+**Plausible within a couple of years.** AI does most of the hours in AI research, with people choosing the questions. OpenAI's own target for an automated researcher is March 2028. The bottleneck moves to taste, compute and experiments that take real time. The loop then speeds things up without running away, unless the hardest step gets automated too.
+
+**Unknown.** Whether the feedback ratio ever passes one, and stays there. The best public data fit both answers. Anyone who gives you a confident date is reading one curve from a family of curves.
+
+There is also the physical side. Chips, power and factories are part of the loop. A model that designs a better chip waits months or years to run on it. If robots and automated fabs shorten that, the loop gets a second engine. Until then the slowest part of RSI is made of concrete.
+
+## My thoughts
+
+I started this wanting to show that humans can be taken out of the loop. In a small way it worked. An agent I wrote in 40 lines was rewritten by a language model, then rewritten again by the result, and it got five times better at problems it had never seen while I did nothing.
+
+But look at what I kept. I chose the tasks. I wrote the judge. I decided what better means and how many thoughts each line would get. And the results say that this part was not a formality. Take the judge away and 21 of 43 lines died.
+
+So I no longer think the interesting question is when humans leave the loop. They are leaving it already, one step at a time, starting with the steps that are easy to check. The question is who owns the judge, and whether that person can still tell a real improvement from a convincing one.
+
+The cliff worries me more than anything else here. We like to imagine that we will see self-improvement coming, as a line that bends upward and gives us time to talk. In my small world there was no bend. Models got better and better at the task, and their agents got nothing from it. The next model up, everything. If the real thing has that shape, the warning won't be in the curve we are watching.
+
+I'd like machines to do most of the improving. I think that is worth building, for the same reason Good did, because our problems are bigger than we are. I want the ruler to stay in human hands until we understand the thing being measured much better than we do now.
+
+Good put a condition at the end of his most famous sentence, and people keep cutting it off. Von Neumann put one in the middle of his. The process can become explosive "if properly arranged". The arranging is still our job.
+
+### Sources, code and corrections
+
+The texts that started this were the Anthropic Institute [working paper](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf), Google's [six patterns](https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/), Prime Intellect's [Prime Agent](https://www.primeintellect.ai/blog/prime-agent) and [this video](https://youtu.be/dPesXIRFC2U). The closest experiments to mine are [Waiting for Gödel](https://arxiv.org/abs/2612.06167), which swaps old and new editors, and [Self-Modification Without Self-Improvement?](https://arxiv.org/abs/2612.04773), which compares a self-rewriting improver with a fixed one. [RSIFlow](https://arxiv.org/abs/2610.21791) tried three brains on one benchmark and found that the stronger one gained more. I found no earlier study that sweeps the brain from tiny to very large with the unjudged and frozen controls at each step. If you know one, tell me and I will correct this paragraph.
+
+Claims by labs about their own systems are their claims. I did this project with an AI system. It wrote most of the code, ran the experiments and drafted the text, and where I say I ran or read something, it often did that part under my direction. That seems worth saying in an article about AI doing research. If something here is wrong, open an issue and I will fix it with a dated note.

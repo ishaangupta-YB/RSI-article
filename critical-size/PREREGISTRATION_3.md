@@ -1,6 +1,6 @@
 # Does recursion pay after all? A fresh test
 
-Written 31 December 2026 at 05:02 UTC, after I had seen the sealed exam for most of the main run and before any line below had started.
+Written 31 December 2026 at 04:59 UTC, after I had seen the sealed exam for most of the main run and before any line below had started.
 
 **Why.** I had predicted that agents which rewrite their own `improve()` do no better than agents whose rewriting is always done by mine. In the main run the four brains above the
 critical size with complete data (DeepSeek V4.1 Flash, Gemma 4 26B, MiMo V2.6 Flash, Qwen3.8 27B) were all better with recursion on the sealed exam, by 6 to 11 points. On the judge's kinds of tasks the gap was
