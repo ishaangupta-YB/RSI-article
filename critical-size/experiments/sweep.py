@@ -5,15 +5,15 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R))
 from lab import fleet, loop, models, tasks
-BRAINS = json.loads((R / "brains.json").read_text())
+
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--out", default="results/lines.jsonl"); a.add_argument("--brains", default=""); a.add_argument("--arms", default="unjudged,judged,frozen"); a.add_argument("--reps", type=int, default=3)
-    a.add_argument("--first", type=int, default=0); a.add_argument("--seed", type=int, default=0); a.add_argument("--budget", type=int, default=loop.BUDGET); a.add_argument("--servers", type=int, default=8); a.add_argument("--parallel", type=int, default=24); a.add_argument("--urls", default="")
+    a.add_argument("--list", default="brains.json"); a.add_argument("--first", type=int, default=0); a.add_argument("--seed", type=int, default=0); a.add_argument("--budget", type=int, default=loop.BUDGET); a.add_argument("--servers", type=int, default=8); a.add_argument("--parallel", type=int, default=24); a.add_argument("--urls", default="")
     a = a.parse_args(); out = R / a.out; out.parent.mkdir(exist_ok=True); trace = out.with_suffix(".trace.jsonl")
     done = {(d["brain"], d["arm"], d["rep"]) for d in map(json.loads, open(out))} if out.exists() else set()
     small = models.Small(a.urls.split(",") if a.urls else ()); big = models.Big(local="http://127.0.0.1:8099", ledger=out.with_suffix(".ledger.jsonl")); k = fleet.Keeper(small, a.servers) if a.servers else None
-    names = [b["id"] for b in BRAINS if not a.brains or b["name"] in a.brains.split(",")]
+    names = [b["id"] for b in json.loads((R / a.list).read_text()) if not a.brains or b["name"] in a.brains.split(",")]
     J = [(b, m, r) for r in range(a.first, a.first + a.reps) for m in a.arms.split(",") for b in names if (b, m, r) not in done]
     for s in ("open", "judge"): tasks.make(s, 1, 1)                      # import the task library before threads start
     lk = __import__("threading").Lock()

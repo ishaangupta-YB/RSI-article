@@ -1,0 +1,16 @@
+# Three follow-ups, written while the main run was going
+
+Written 31 December 2026 at 01:36 UTC. I had seen the first 54 births of the main run, mostly from replicate 0. In them every brain of 26B and up except one had improved the agent
+and none of 12B or less had. These follow-ups were not in the first plan.
+
+**A. Is it size, or is it skill?** In the main set the small models are mostly old and the large ones new. So I add new small models and old large ones (`brains_more.json`),
+with the unjudged and judged ways of living, 3 replicates, 8 brain calls. Any model that the API cannot serve is dropped before its results are seen.
+*Prediction.* Over all brains, judged gain follows measured skill more closely than it follows the number of parameters (higher Spearman correlation).
+
+**B. Does it become explosive above the critical size?** The brains `deepseek-flash`, `glm-flash` and `gemma-26b` get 24 brain calls instead of 8, judged and unjudged, 3 replicates, new task seeds.
+*Prediction.* No. The average gain per call over calls 9 to 24 is less than half of that over calls 1 to 8.
+
+**C. Did the rewriting make a better rewriter?** For the same three brains, take the `improve()` of each final judged version from the main run and the `improve()` of the seed.
+Both rewrite the same parents, namely the seed and one middling version, with the same tasks shown. Every driver gets 4 tries per parent and at most 3 brain calls per try.
+The middling parent is the version with the median score among all first accepted children in the judged lines of these brains.
+*Prediction.* No clear difference. The 95% interval for evolved minus seed, in the mean score of the child, includes zero. A child that does not load scores 0. No child counts as the parent.
