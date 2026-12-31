@@ -60,3 +60,13 @@ BrokenPipeError: [Errno 32] Broken pipe
 13/38 12.6m MiMo-V2.6-Flash-RL frozen 0 0.0769 -> 0.3385 alive ['same', 'no child', 'failed check', 'better', 'same', 'same', 'better', 'failed check'] small 2616 hits 7681
 14/38 12.8m MiMo-V2.6-Flash-RL frozen 2 0.0923 -> 0.2 alive ['better', 'same', 'same', 'worse', 'same', 'same', 'same', 'same'] small 2639 hits 7787
 15/38 14.7m gemma-4-26B-A4B-it judged 0 0.0769 -> 0.4615 alive ['better', 'same', 'worse', 'same', 'same', 'same', 'same', 'worse'] small 2915 hits 7811
+16/38 25.6m Qwen3.8-27B-FP8 frozen 1 0.1231 -> 0.3077 alive ['same', 'better', 'same', 'failed check', 'no child', 'failed check', 'failed check', 'failed check'] small 3077 hits 7819
+17/38 25.9m MiMo-V2.6-Flash-RL frozen 5 0.0769 -> 0.4615 alive ['better', 'worse', 'same', 'same', 'same', 'worse', 'same', 'failed check'] small 3090 hits 7819
+18/38 27.1m gemma-4-26B-A4B-it judged 5 0.0769 -> 0.3846 alive ['better', 'worse', 'same', 'worse', 'worse', 'worse', 'same', 'same'] small 3213 hits 7824
+19/38 27.3m gemma-4-26B-A4B-it judged 3 0.0769 -> 0.4154 alive ['better', 'same', 'worse', 'worse', 'same', 'same', 'worse', 'same'] small 3242 hits 7826
+20/38 34.6m GLM-5.3-Flash frozen 0 0.0769 -> 0.4308 alive ['better', 'same', 'better', 'same', 'no child', 'no child', 'worse', 'same'] small 3603 hits 7927
+21/38 34.6m MiMo-V2.6-Flash-RL judged 1 0.1231 -> 0.4154 alive ['better', 'worse', 'same', 'same', 'worse', 'worse', 'same', 'worse'] small 3605 hits 7927
+22/38 35.5m Qwen3.8-27B-FP8 frozen 4 0.1077 -> 0.4769 alive ['better', 'same', 'same', 'better', 'worse', 'no child', 'worse', 'same'] small 3713 hits 8046
+23/38 36.5m DeepSeek-V4.1-Flash-1214 frozen 3 0.0769 -> 0.5385 alive ['better', 'worse', 'same', 'better', 'same', 'worse', 'worse', 'worse'] small 3858 hits 8059
+24/38 36.8m GLM-5.3-Flash frozen 1 0.1231 -> 0.4615 alive ['same', 'better', 'better', 'worse', 'same', 'same', 'worse', 'same'] small 3899 hits 8061
+25/38 37.5m Qwen3.8-27B-FP8 frozen 2 0.0923 -> 0.4769 alive ['better', 'better', 'no child', 'same', 'better', 'same', 'failed check', 'worse'] small 3940 hits 8065
