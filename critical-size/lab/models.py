@@ -16,7 +16,7 @@ class Small:
         self.q = queue.Queue(); self.n = slots; self.calls = self.hits = 0; self.lock = threading.Lock(); self.flight = {}; self.gone = set(); self.bad = {}
         for u in urls: self.add(u)
         cache = Path(cache or R / "small_cache.sqlite"); cache.parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(cache, check_same_thread=False, isolation_level=None); self.db.execute("pragma journal_mode=wal"); self.db.execute("pragma synchronous=off")
+        self.db = sqlite3.connect(cache, timeout=60, check_same_thread=False, isolation_level=None); self.db.execute("pragma journal_mode=wal"); self.db.execute("pragma synchronous=off")
         self.db.execute("create table if not exists c(k text primary key, v text)")
 
     def add(self, url):
@@ -94,8 +94,8 @@ class Big:
     Thinking is off for every brain that allows it, and at the lowest setting for the others."""
     OFF = dict(thinking=False, enable_thinking=False)
 
-    def __init__(self, rpm=19, ledger=None, local=None):
-        self.gap = 60 / rpm; self.next = 0.0; self.lock = threading.Lock(); self.ledger = Path(ledger or R / "brain_ledger.jsonl"); self.local = local; self.turns = Turns(4)
+    def __init__(self, rpm=19, ledger=None, local=None, places=4):
+        self.gap = 60 / rpm; self.next = 0.0; self.lock = threading.Lock(); self.ledger = Path(ledger or R / "brain_ledger.jsonl"); self.local = local; self.turns = Turns(places)
         self.low = {b["id"] for f in ("brains.json", "brains_more.json") if (R.parent / f).exists() for b in json.loads((R.parent / f).read_text()) if b.get("thinks") == "low"}
 
     def tick(self):

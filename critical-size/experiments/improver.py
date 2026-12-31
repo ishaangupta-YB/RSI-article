@@ -17,7 +17,7 @@ def setup():
 
 if __name__ == "__main__":
     out = R / "results/improver.jsonl"; done = {(d["brain"], d["driver"], d["parent"], d["k"]) for d in map(json.loads, open(out))} if out.exists() else set()
-    v0, mid, E = setup(); small = models.Small(); keep = fleet.Keeper(small, int(sys.argv[1])); big = models.Big(ledger=R / "results/improver.ledger.jsonl"); judge = tasks.make("judge", 61_000, loop.JUDGE_PER)
+    v0, mid, E = setup(); small = models.Small(); keep = fleet.Follow(small); big = models.Big(ledger=R / "results/improver.ledger.jsonl"); judge = tasks.make("judge", 61_000, loop.JUDGE_PER)
     # the seed's improve() runs as often as all evolved ones of the same brain together
     J = [(b, d, p, k) for p in (v0, mid) for b in BRAINS for d, ks in [(v0, range(TRIES * sum(e[0] == b for e in E)))] + [(e[1], range(TRIES)) for e in E if e[0] == b] for k in ks]
     J = [j for j in J if j not in done]; print("mid parent", mid, len(J), "tries", flush=True); acc = lambda r: sum(x["correct"] for x in r) / len(r)

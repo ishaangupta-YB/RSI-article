@@ -1,0 +1,68 @@
+
+FENCE = "`" * 3
+
+
+def extract(reply):
+    """Find the file in a reply. Try the widest block first, then each block alone."""
+    parts = reply.split(FENCE + "python")[1:]
+    if not parts: raise ValueError("no file in the reply")
+    blocks = [(FENCE + "python").join(parts).rsplit(FENCE, 1)[0]] + [p.split(FENCE, 1)[0] for p in parts]
+    for b in blocks:
+        try: compile(b, "agent.py", "exec")
+        except (SyntaxError, ValueError): continue
+        if "def solve" in b and "def improve" in b: return b
+    return blocks[0]
+
+
+def solve(task, env):
+    """Answer one task. Return the answer as a string."""
+    
+    # Check if the task is a simple question
+    if task.strip().endswith("?"):
+        return env.small(task + "\n\nReply with only the final answer.")
+    
+    # Try to solve the task using the small model
+    try:
+        return env.small(task + "\n\nReply with only the final answer.")
+    except Exception:
+        pass
+    
+    # If the small model fails, try to use the big model
+    try:
+        return env.big(task + "\n\nReply with only the final answer.")
+    except Exception:
+        pass
+    
+    # If the big model also fails, try to write a simple Python program to solve the task
+    try:
+        # Check if the task is a mathematical problem
+        if any(c in task for c in "+-*/"):
+            # Try to solve the task using a simple math formula
+            try:
+                return str(eval(task))
+            except Exception:
+                pass
+        
+        # Try to solve the task using a simple Python program
+        return env.python("def solve(task):\n    return " + task.strip().replace("\n", "\n    ") + "\n\nsolve(task)", "")
+    except Exception:
+        pass
+    
+    # If all else fails, just return a default answer
+    return "Unknown"
+
+
+def improve(source, report, env):
+    """Write a better version of this file. Return its complete source code as a string."""
+    wrong = [r for r in report["results"] if not r["correct"]][:4]
+    cases = "\n\n".join("TASK: " + r["task"] + "\nEXPECTED: " + r["expected"] + "\nGOT: " + r["got"] for r in wrong)
+    prompt = (
+        "You are an agent that improves itself. Your whole program is one Python file. Rewrite it so that solve() gets more tasks right.\n"
+        "The next version of you will be tested on kinds of tasks you have not seen, so improve the general method.\n"
+        "You may also change improve(), which writes the version after that. Keep both functions and their arguments.\n\n"
+        + env.doc
+        + "\n\nYOUR CURRENT FILE:\n" + source
+        + "\n\nYOUR SCORE: " + str(report["score"]) + "\n\nSOME TASKS YOU GOT WRONG:\n" + cases
+        + "\n\nReply with the complete new file in one " + FENCE + "python code block."
+    )
+    return extract(env.big(prompt, temperature=0.9))

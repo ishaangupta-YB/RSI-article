@@ -25,10 +25,15 @@ def keep(source):
     return sha(source)
 
 
-def line(brain, arm, rep, small, big, seed=0, budget=BUDGET, log=lambda d: None):
-    """Run one line and return its record."""
+def line(brain, arm, rep, small, big, seed=0, budget=BUDGET, log=lambda d: None, past=()):
+    """Run one line and return its record. `past` holds births from an interrupted run of the same line, which then simply goes on."""
     judge = make("judge", 10_000 + seed + rep, JUDGE_PER); acc = lambda r: sum(x["correct"] for x in r) / len(r)
-    cur, left, hist, births = V0, budget, [], []; res = jail.solve(V0, judge, small); start = acc(res); alive = True
+    cur, left, hist, births = V0, budget, [], list(past); start = acc(jail.solve(V0, judge, small)); alive = True
+    for b in births:
+        left = b["left"]; hist.append(dict(accepted=b["accepted"], fate=b["fate"]))
+        if arm == "unjudged" and "why" in b: alive = False
+        if b["accepted"]: cur = (R / f"results/versions/{b['child']}.py").read_text(encoding="utf-8")
+    res = jail.solve(cur, judge, small)
     while left > 0 and alive:
         n = len(births); t0 = time.time(); tag = f"{brain}|{arm}|{rep}|{n}"
         opened = make("open", 20_000 + seed + 100 * rep + n, OPEN_PER); mine = jail.solve(cur, opened, small); t1 = time.time()

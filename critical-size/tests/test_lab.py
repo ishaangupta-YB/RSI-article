@@ -139,3 +139,18 @@ def test_frozen_arm_never_runs_the_childs_improver(monkeypatch, quick):
     big = lambda b, p, t, tag: seen.append(p.startswith("MARK")) or f"{f}python\n{kid}{f}"
     loop.line("b", "frozen", 0, _world(monkeypatch), big, budget=3); assert seen == [False] * 3
     seen.clear(); loop.line("b", "judged", 0, _world(monkeypatch), big, budget=3); assert seen == [False, True, True]
+
+
+def test_an_interrupted_line_goes_on_where_it_stopped(monkeypatch, quick):
+    f = "`" * 3; w = _world(monkeypatch); n = [0]; kids = [ORACLE, "def solve(:", V0 + "# c", V0 + "# d"]
+    def big(*a): n[0] += 1; return f"{f}python\n{kids[(n[0] - 1) % 4]}{f}"
+    whole = loop.line("b", "judged", 0, w, big, budget=4); n[0] = 2
+    rest = loop.line("b", "judged", 0, w, big, budget=4, past=whole["births"][:2]); strip = lambda r: [{k: v for k, v in b.items() if k != "sec"} for b in r["births"]]
+    assert n[0] == 4 and strip(rest) == strip(whole) and rest["final"] == whole["final"] and rest["end"] == whole["end"]
+
+
+def test_pool_follows_the_file(monkeypatch, tmp_path):
+    from lab import fleet, models
+    import time
+    monkeypatch.setattr(fleet, "POOL", tmp_path / "p"); (tmp_path / "p").write_text('["http://a"]'); m = models.Small(slots=2, cache=tmp_path / "c.sqlite"); fo = fleet.Follow(m); time.sleep(0.5)
+    assert m._url() == "http://a"; (tmp_path / "p").write_text('["http://b"]'); time.sleep(3.5); assert m._url() == "http://b"; fo.on = False

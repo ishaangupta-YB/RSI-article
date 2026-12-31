@@ -1,6 +1,7 @@
 """Model servers for the small frozen model. Local, plus optional E2B sandboxes that hold no keys and see only prompts."""
-import os, sys, threading, time, urllib.request
+import json, os, sys, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 LLAMA = "4a1463166047b40dcb533ef91d66d15a485e9f75"      # llama.cpp commit
 MODEL = "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q8_0.gguf"
 SHA = "e1a77721fa97d412f121878223eec81fb4ae6f271e18f922d746711f67b344d1"
@@ -45,21 +46,41 @@ def start(n):
     with ThreadPoolExecutor(8) as ex: return list(ex.map(one, range(n)))
 
 
-class Keeper:
-    """Keeps n servers behind a Small client, and swaps each one before its hour is over."""
-    def __init__(self, small, n, life=3000):
-        self.small, self.life, self.on, self.count = small, life, True, 0
-        self.t = [threading.Thread(target=self._keep, args=(i,), daemon=True) for i in range(n)]; [t.start() for t in self.t]
+POOL = Path("/tmp/critical-size-pool.json")
 
-    def _keep(self, i):
-        old = None; time.sleep(i * 0.5)
+
+def keep(n, life=3000):
+    """Run as its own process. Keeps n sandbox servers up, swaps each before its hour is over, and lists the live ones in POOL.
+    Write a new number to POOL.n to grow or shrink. Lines in POOL.extra are other servers, such as one on this machine."""
+    want = POOL.with_suffix(".n"); want.write_text(str(n)); live, coming, lock = {}, [0], threading.Lock()
+
+    def add():
+        try: u = one(); live[u] = time.time()
+        except Exception as e: print("fleet:", repr(e)[:150], flush=True); time.sleep(20)
+        finally:
+            with lock: coming[0] -= 1
+    while True:
+        n = int(want.read_text() or 0); now = time.time(); old = [u for u, t in live.items() if now - t > life]
+        for u in [u for u, t in live.items() if now - t > life + 420]: live.pop(u)
+        while len(live) - len(old) + coming[0] < n:
+            with lock: coming[0] += 1
+            threading.Thread(target=add, daemon=True).start()
+        fresh = sorted((u for u in live if u not in old), key=live.get)[-n:] if n else []
+        x = POOL.with_suffix(".extra"); extra = x.read_text().split() if x.exists() else []
+        use = extra + (fresh if len(fresh) >= n else list(live)); POOL.with_suffix(".tmp").write_text(json.dumps(use)); POOL.with_suffix(".tmp").replace(POOL); time.sleep(3)
+
+
+class Follow:
+    """Adds and retires servers of a Small client as POOL changes."""
+    def __init__(self, small): self.small, self.on, self.have = small, True, set(); threading.Thread(target=self._go, daemon=True).start()
+
+    def _go(self):
         while self.on:
-            try: u = one()
-            except Exception as e: print("fleet:", repr(e)[:150], flush=True); time.sleep(20); continue
-            self.small.add(u); self.count += 1; born = time.time()
-            if old: self.small.retire(old)
-            old = u
-            while self.on and time.time() - born < self.life + 40 * i and u not in self.small.gone: time.sleep(2)
+            try: now = set(json.loads(POOL.read_text()))
+            except (OSError, ValueError): now = self.have
+            for u in now - self.have: self.small.gone.discard(u); self.small.bad.pop(u, None); self.small.add(u)
+            for u in self.have - now: self.small.retire(u)
+            self.have = now; time.sleep(3)
 
 
 def stop():
@@ -73,4 +94,5 @@ def stop():
 if __name__ == "__main__":
     if sys.argv[1] == "build": print(build())
     if sys.argv[1] == "start": print("\n".join(start(int(sys.argv[2]))))
+    if sys.argv[1] == "keep": keep(int(sys.argv[2]))
     if sys.argv[1] == "stop": print("stopped", stop())
